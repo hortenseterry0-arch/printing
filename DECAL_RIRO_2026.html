@@ -1,0 +1,2536 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">BÁO GIÁ DECAL TEM NHÃN – Báo Giá Decal Tem Nhãn</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#1a3a6b;--brand-mid:#2856a3;--brand-dark:#0f2347;
+  --accent:#0ea5e9;--accent2:#f97316;
+  --green:#16a34a;--red:#dc2626;--amber:#d97706;
+  --bg:#f4f6f9;--surface:#fff;--surface2:#f8fafc;
+  --border:#e2e8f0;--text1:#0f172a;--text2:#334155;--text3:#64748b;
+  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:22px;
+  --shadow-sm:0 1px 4px rgba(0,0,0,.06);--shadow-lg:0 12px 40px rgba(0,0,0,.14);
+  --font:'Be Vietnam Pro',sans-serif;--topbar-h:68px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:16px;}
+body{font-family:var(--font);background:var(--bg);color:var(--text1);min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;}
+button,input,select,textarea{font-family:var(--font);}
+
+/* ── TOPBAR (giống PB V6) ── */
+.topbar{position:sticky;top:0;z-index:200;height:var(--topbar-h);background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:0 20px;}
+.tb-brand{display:flex;align-items:center;gap:10px;cursor:pointer;position:absolute;left:50%;transform:translateX(-50%);}
+.tb-name{font-size:1.35rem;font-weight:800;color:var(--brand);letter-spacing:.6px;line-height:1.25;text-align:center;}
+.tb-name small{display:block;font-size:.82rem;font-weight:400;color:var(--text3);letter-spacing:.2px;margin-top:2px;}
+.tb-right{display:flex;align-items:center;gap:8px;}
+.tb-ver{font-size:.68rem;color:var(--text3);background:var(--surface);padding:2px 8px;border-radius:20px;border:1px solid var(--border);}
+.tb-btn{height:32px;padding:0 12px;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);border-radius:var(--r-sm);font-size:.78rem;font-weight:600;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:5px;}
+.tb-btn:hover{background:var(--surface2);border-color:var(--brand);color:var(--brand);}
+
+/* ── BODY ── */
+.mod-body{max-width:860px;margin:0 auto;padding:18px 14px 56px;}
+.mod-title{font-size:1.2rem;font-weight:800;color:var(--brand);display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.mod-sub{font-size:.78rem;color:var(--text3);margin-bottom:16px;}
+
+/* ── CARD ── */
+.card{background:var(--surface);border-radius:var(--r-lg);padding:20px 22px;box-shadow:0 1px 3px rgba(0,0,0,.05);border:1px solid #dde3ec;margin-bottom:12px;}
+.card-hd{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:11px;border-bottom:1px solid var(--border);}
+.card-ico{width:28px;height:28px;border-radius:6px;background:#dbeafe;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;}
+.card-ttl{font-size:.9rem;font-weight:700;color:var(--brand);}
+.card-dsc{font-size:.73rem;color:var(--text3);margin-top:1px;}
+
+/* ── FORM ── */
+.fg{display:flex;flex-direction:column;gap:7px;}
+.fg label{font-size:.82rem;font-weight:700;color:var(--brand);letter-spacing:.2px;margin-bottom:2px;}
+.ub{font-size:.65rem;background:#dbeafe;color:var(--brand-mid);padding:1px 5px;border-radius:8px;font-weight:600;vertical-align:middle;margin-left:3px;}
+.fg input,.fg select,.fg textarea{padding:13px 16px;border:2px solid #bdc9de;border-radius:var(--r-sm);font-size:1rem;color:var(--text1);background:var(--surface);transition:.18s;width:100%;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(26,58,107,.12);}
+.fg input:disabled{background:var(--surface2);color:var(--text3);cursor:not-allowed;border-style:dashed;}
+.req{color:#dc2626;font-size:.85rem;font-weight:900;margin-left:2px;}
+.fg .hint{font-size:.7rem;color:var(--text3);}
+.fg .hint.warn{color:var(--amber);font-weight:600;}
+.input-wrap{position:relative;}.input-wrap input{padding-right:48px;}
+.isuf{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:.78rem;color:var(--text3);font-weight:600;pointer-events:none;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.section-sep{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin:14px 0 10px;display:flex;align-items:center;gap:7px;}
+.section-sep::after{content:'';flex:1;border-top:1px solid var(--border);}
+
+/* ── RESULT STRIP ── */
+.res-strip{background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1.5px solid #bfdbfe;border-radius:var(--r-md);padding:13px 16px;margin-bottom:12px;}
+.res-strip-ttl{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:9px;}
+.res-grid{display:grid;gap:10px;}
+.ri .ri-l{font-size:.68rem;color:var(--text3);line-height:1.3;}
+.ri .ri-v{font-size:.86rem;font-weight:700;color:var(--brand);}
+.ri .ri-v.g{color:var(--green);}.ri .ri-v.a{color:var(--amber);}
+
+/* ── PRICE BOX ── */
+.price-display{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:13px;}
+.pbox{border-radius:var(--r-md);padding:14px 17px;text-align:center;}
+.pbox.unit{background:#eff6ff;border:2px solid #bfdbfe;}
+.pbox.total{background:linear-gradient(135deg,var(--brand),var(--brand-mid));color:#fff;box-shadow:0 4px 16px rgba(26,58,107,.3);}
+.pbox .pb-l{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-bottom:5px;}
+.pbox.unit .pb-l{color:var(--brand-mid);}.pbox.total .pb-l{color:rgba(255,255,255,.72);}
+.pbox .pb-v{font-size:1.55rem;font-weight:900;line-height:1;}
+.pbox.unit .pb-v{color:var(--brand);}.pbox.total .pb-v{color:#fff;}
+.pbox .pb-s{font-size:.71rem;margin-top:4px;}.pbox.total .pb-s{color:rgba(255,255,255,.65);}
+
+/* ── NOTICE ── */
+.notice{border-radius:var(--r-sm);padding:10px 13px;font-size:.81rem;display:flex;align-items:flex-start;gap:7px;margin-bottom:11px;}
+.notice.warn{background:#fffbeb;border:1.5px solid #fde68a;color:#92400e;}
+.notice.ok{background:#f0fdf4;border:1.5px solid #86efac;color:#15803d;}
+.notice.info{background:#f0f9ff;border:1.5px solid #bae6fd;color:#0369a1;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 18px;height:40px;border:none;border-radius:var(--r-sm);font-size:.85rem;font-weight:700;cursor:pointer;transition:.18s;white-space:nowrap;}
+.btn-p{background:linear-gradient(135deg,var(--brand),var(--brand-mid));color:#fff;box-shadow:0 3px 12px rgba(26,58,107,.25);}
+.btn-p:hover{transform:translateY(-1px);}
+.btn-accent{background:var(--accent2);color:#fff;box-shadow:0 3px 12px rgba(249,115,22,.25);}
+.btn-accent:hover{opacity:.9;transform:translateY(-1px);}
+.btn-green{background:var(--green);color:#fff;}
+.btn-green:hover{opacity:.9;transform:translateY(-1px);}
+.btn-ghost{background:var(--surface2);color:var(--text2);border:1.5px solid var(--border);}
+.btn-ghost:hover{background:var(--border);}
+.btn-red{background:#fee2e2;color:var(--red);border:1px solid #fca5a5;}
+.btn-red:hover{background:#fecaca;}
+.btn-out{background:var(--surface);color:var(--brand);border:1.5px solid var(--brand);}
+.btn-out:hover{background:#eff6ff;}
+.btn-sm{height:32px;padding:0 12px;font-size:.78rem;}
+.btn-lg{height:46px;padding:0 26px;font-size:.92rem;}
+.btn-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.save-msg{display:none;background:#dcfce7;border:1px solid #86efac;color:var(--green);padding:7px 13px;border-radius:var(--r-sm);font-size:.8rem;font-weight:600;text-align:center;margin-top:9px;}
+
+/* ── TABLES ── */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r-sm);border:1px solid var(--border);margin-bottom:10px;}
+.st-tbl{width:100%;border-collapse:collapse;font-size:.81rem;}
+.st-tbl thead th{background:var(--brand);color:#fff;padding:9px 11px;text-align:center;font-weight:700;white-space:nowrap;}
+.st-tbl thead th:first-child{text-align:left;padding-left:14px;}
+.st-tbl tbody td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:center;vertical-align:middle;}
+.st-tbl tbody td:first-child{text-align:left;padding-left:14px;font-weight:600;color:var(--brand);font-size:.82rem;}
+.st-tbl tbody tr:last-child td{border-bottom:none;}
+.st-tbl tbody tr:hover td{background:var(--surface2);}
+.st-tbl input[type=number]{width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;text-align:center;font-family:var(--font);}
+.st-tbl input[type=number]:focus{border-color:var(--accent);outline:none;}
+.st-tbl input[type=text]{width:100%;min-width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-family:var(--font);}
+.st-tbl input[type=text]:focus{border-color:var(--accent);outline:none;}
+.st-tbl select{padding:4px 6px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;font-family:var(--font);background:var(--surface);}
+
+/* ── SETTINGS TABS ── */
+.st-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:2px solid var(--border);}
+.st-tab{padding:6px 14px;border-radius:20px;border:2px solid var(--border);background:var(--surface);font-size:.8rem;font-weight:700;color:var(--text3);cursor:pointer;transition:.15s;}
+.st-tab:hover{border-color:var(--brand);color:var(--brand);}
+.st-tab.active{border-color:var(--brand);background:#eff6ff;color:var(--brand);}
+.st-panel{display:none;}.st-panel.active{display:block;}
+.st-sec{font-size:.75rem;font-weight:800;color:var(--brand);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 10px;display:flex;align-items:center;gap:8px;}
+.st-sec::after{content:'';flex:1;border-top:1.5px solid var(--border);}
+.st-sec:first-child{margin-top:0;}
+.fc-grid{display:grid;gap:10px;margin-bottom:12px;}
+.fc-grid.col2{grid-template-columns:1fr 1fr;}
+.fc-box{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:11px 13px;}
+.fc-box label{font-size:.72rem;font-weight:700;color:var(--text2);display:block;margin-bottom:6px;}
+.fc-box input,.fc-box select{width:100%;padding:7px 9px;border:1.5px solid var(--border);border-radius:6px;font-size:.88rem;font-weight:700;text-align:center;font-family:var(--font);color:var(--brand);background:var(--surface);}
+.fc-box input:focus,.fc-box select:focus{border-color:var(--accent);outline:none;}
+.fc-box .fc-note{font-size:.66rem;color:var(--text3);margin-top:4px;line-height:1.4;}
+
+/* ── OVERLAY / MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(10,20,40,.58);display:none;align-items:center;justify-content:center;z-index:500;padding:14px;}
+.overlay.open{display:flex;}
+.modal{background:var(--surface);border-radius:var(--r-xl);width:100%;max-width:560px;max-height:95vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);}
+.modal-lg{max-width:960px;}
+.modal-hd{display:flex;justify-content:space-between;align-items:flex-start;padding:17px 22px 13px;border-bottom:2px solid var(--brand);}
+.mhd-l h3{font-size:.98rem;font-weight:800;color:var(--brand);}
+.mhd-l p{font-size:.74rem;color:var(--text3);margin-top:2px;}
+.mhd-r{text-align:right;}
+.mhd-r strong{font-size:.88rem;color:var(--brand);font-weight:800;display:block;}
+.mhd-r span{font-size:.72rem;color:var(--text3);}
+.modal-body{flex:1;overflow-y:auto;padding:16px 22px;}
+.modal-ft{display:flex;justify-content:flex-end;gap:8px;padding:12px 22px;border-top:1px solid var(--border);}
+
+/* ── POPUP BÁO GIÁ STANDARD ── */
+.q-info-list{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;margin-bottom:13px;}
+.q-info-list .qi-row{display:flex;align-items:center;justify-content:space-between;padding:8px 13px;border-bottom:1px solid var(--border);gap:10px;}
+.q-info-list .qi-row:last-child{border-bottom:none;}
+.q-info-list .qi-row:nth-child(odd){background:var(--surface2);}
+.q-info-list .qi-l{font-size:.76rem;color:var(--text3);white-space:nowrap;}
+.q-info-list .qi-v{font-size:.85rem;font-weight:600;color:var(--text1);text-align:right;}
+.q-price-stack{border:1.5px solid #86efac;border-radius:var(--r-md);overflow:hidden;margin-bottom:13px;}
+.q-price-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:10px;}
+.q-price-row+.q-price-row{border-top:1px solid var(--border);}
+.q-price-row.unit-row{background:#f0fdf4;}
+.q-price-row.qty-row{background:var(--surface2);}
+.q-price-row.total-row{background:#f0fdf4;border-top:2px solid #86efac;}
+.q-price-lbl{font-size:.8rem;font-weight:600;color:var(--text3);}
+.q-price-row.unit-row .q-price-lbl{color:#15803d;}
+.q-price-row.total-row .q-price-lbl{color:#15803d;font-size:.85rem;font-weight:700;}
+.q-price-val{font-size:1.05rem;font-weight:800;color:var(--brand);}
+.q-price-row.unit-row .q-price-val{font-size:1.1rem;color:#15803d;}
+.q-price-row.total-row .q-price-val{font-size:1.5rem;font-weight:900;color:#15803d;}
+.qref-tbl{width:100%;border-collapse:collapse;font-size:.8rem;}
+.qref-tbl th{background:var(--brand);color:#fff;padding:8px 10px;text-align:center;border:none;font-weight:700;font-size:.75rem;letter-spacing:.3px;}
+.qref-tbl th:first-child{text-align:left;padding-left:12px;}
+.qref-tbl td{padding:7px 10px;text-align:center;border-bottom:1px solid var(--border);font-size:.82rem;}
+.qref-tbl td:first-child{text-align:left;padding-left:12px;font-weight:600;color:var(--text2);}
+.qref-tbl td:last-child{font-weight:600;color:var(--text2);}
+.qref-tbl tbody tr:nth-child(even) td{background:#f8fafc;}
+.qref-tbl tbody tr:last-child td{border-bottom:none;}
+.qref-tbl tbody tr:hover td{background:#eff6ff;}
+.qref-tbl tr.cur td{background:linear-gradient(90deg,#eff6ff,#f0fdf4)!important;font-weight:800;}
+.qref-tbl tr.cur td:first-child{color:var(--brand);}
+.qref-tbl tr.cur td:nth-child(2){color:var(--green);font-size:.9rem;}
+.qref-tbl tr.cur td:last-child{color:var(--green);font-size:.9rem;}
+.qref-tbl tr.cur td:first-child::before{content:'▶ ';font-size:.65rem;color:var(--accent2);}
+
+/* ── BRAND PREVIEW ── */
+.brand-preview{background:linear-gradient(135deg,var(--brand-dark),var(--brand));border-radius:var(--r-md);padding:14px 18px;display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.brand-preview-logo{width:40px;height:40px;border-radius:var(--r-sm);background:var(--accent2);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:900;color:#fff;flex-shrink:0;}
+.brand-preview-text .bp-name{font-size:1.1rem;font-weight:800;color:#fff;}
+.brand-preview-text .bp-tagline{font-size:.75rem;color:rgba(255,255,255,.65);margin-top:1px;}
+
+/* ── CALC METHOD ── */
+.calc-method-bar{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;margin-bottom:14px;}
+.cm-lbl{font-size:.78rem;font-weight:700;color:var(--text2);display:block;margin-bottom:8px;}
+.cm-opts{display:flex;gap:8px;flex-wrap:wrap;}
+.cm-opt{display:flex;align-items:center;gap:6px;padding:6px 14px;border:1.5px solid var(--border);border-radius:20px;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--text3);transition:.15s;}
+.cm-opt:hover{border-color:var(--brand);color:var(--brand);}
+.cm-opt.active{border-color:var(--brand);background:#eff6ff;color:var(--brand);}
+.cm-opt input{display:none;}
+.cm-desc{font-size:.72rem;color:var(--text3);margin-top:8px;line-height:1.5;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:7px 10px;}
+
+/* ── PRICING TABLE ── */
+.mode-toggle{display:flex;gap:6px;margin-bottom:12px;}
+.mode-btn{padding:6px 16px;border-radius:20px;border:2px solid var(--border);background:var(--surface);font-size:.82rem;font-weight:700;color:var(--text3);cursor:pointer;transition:.15s;}
+.mode-btn:hover{border-color:var(--brand);color:var(--brand);}
+.mode-btn.active{border-color:var(--brand);background:#eff6ff;color:var(--brand);}
+.ptbl-wrap{overflow-x:auto;border-radius:var(--r-sm);border:1px solid var(--border);margin-bottom:10px;}
+.ptbl{width:100%;border-collapse:collapse;font-size:.8rem;}
+.ptbl th{background:var(--brand);color:#fff;padding:9px 10px;text-align:center;font-weight:700;white-space:nowrap;}
+.ptbl th:first-child{text-align:left;padding-left:12px;}
+.ptbl td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:center;vertical-align:middle;}
+.ptbl td:first-child{text-align:left;padding-left:12px;}
+.ptbl tr:last-child td{border-bottom:none;}
+.ptbl tr.base-row td{background:#fffbeb;}
+.ptbl .mat-lbl{font-size:.8rem;font-weight:700;color:var(--brand);}
+.ptbl .mat-sub{font-size:.65rem;color:var(--text3);margin-top:2px;}
+.ptbl .auto-cell{font-size:.78rem;color:var(--text2);}
+.ptbl input.base-inp{width:72px;padding:4px 6px;border:1.5px solid var(--amber);border-radius:5px;font-size:.78rem;text-align:center;font-family:var(--font);background:#fffbeb;color:var(--text1);}
+.ptbl input.manual-inp{width:72px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.78rem;text-align:center;font-family:var(--font);}
+.ptbl input:focus{border-color:var(--accent);outline:none;}
+.sheet-tbl{width:100%;border-collapse:collapse;font-size:.82rem;}
+.sheet-tbl th{background:var(--brand-mid);color:#fff;padding:8px 11px;text-align:center;font-weight:700;}
+.sheet-tbl th:first-child{text-align:left;padding-left:12px;}
+.sheet-tbl td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:center;vertical-align:middle;}
+.sheet-tbl td:first-child{text-align:left;padding-left:12px;}
+.sheet-tbl tr:last-child td{border-bottom:none;}
+.sheet-tbl input[type=number]{width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;text-align:center;font-family:var(--font);}
+.sheet-tbl input:focus{border-color:var(--accent);outline:none;}
+.fee-tbl-wrap{overflow-x:auto;border-radius:var(--r-sm);border:1px solid var(--border);margin-bottom:8px;}
+.fee-tbl{width:100%;border-collapse:collapse;font-size:.8rem;}
+.fee-tbl th{background:var(--brand);color:#fff;padding:8px 10px;text-align:center;font-weight:700;white-space:nowrap;}
+.fee-tbl th:first-child{text-align:left;padding-left:12px;}
+.fee-tbl td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:center;vertical-align:middle;}
+.fee-tbl td:first-child{text-align:left;padding-left:12px;}
+.fee-tbl tr:last-child td{border-bottom:none;}
+.fee-tbl input[type=number]{width:90px;padding:4px 7px;border:1.5px solid var(--border);border-radius:5px;font-size:.8rem;text-align:center;font-family:var(--font);}
+.fee-tbl input[type=text]{width:100%;min-width:120px;padding:4px 7px;border:1.5px solid var(--border);border-radius:5px;font-size:.8rem;font-family:var(--font);}
+.fee-tbl input:focus{border-color:var(--accent);outline:none;}
+.fee-tbl select{padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.78rem;font-family:var(--font);}
+
+/* ── FEE SECTION HEADERS ── */
+.fee-sec-hd{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(135deg,#eff6ff,#f0f9ff);border:1px solid #bfdbfe;border-radius:var(--r-sm);margin-bottom:8px;}
+.fee-sec-ico{font-size:1.1rem;flex-shrink:0;}
+.fee-sec-ttl{font-size:.82rem;font-weight:700;color:var(--brand);}
+.fee-sec-sub{font-size:.68rem;color:var(--text3);margin-top:1px;}
+.fee-tbl-mat thead th{background:#1e40af;}
+.fee-tbl-adv thead th{background:var(--brand-mid);font-size:.72rem;}
+.fee-tbl-adv thead th:first-child{padding-left:10px;}
+.fee-tbl-adv td{padding:5px 7px;}
+.fee-tbl-adv input[type=number]{width:80px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.78rem;text-align:center;font-family:var(--font);}
+.fee-tbl-adv input[type=text]{width:100%;min-width:110px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.78rem;font-family:var(--font);}
+.fee-tbl-adv input:focus{border-color:var(--accent);outline:none;}
+.fee-tbl-adv select{padding:3px 5px;border:1.5px solid var(--border);border-radius:5px;font-size:.75rem;font-family:var(--font);}
+
+@media(max-width:640px){
+  .g2,.g3,.g4{grid-template-columns:1fr 1fr;}
+  .res-grid{grid-template-columns:1fr 1fr 1fr;}
+  .price-display{grid-template-columns:1fr;}
+  .card{padding:14px;}.mod-body{padding:13px 11px 40px;}
+  .two-col-form{grid-template-columns:1fr!important;}
+  .col-divider{display:none!important;}
+}
+@media(max-width:380px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+@media print{body *{visibility:hidden;}.modal,.modal *{visibility:visible;}.modal{position:fixed;inset:0;max-height:none;overflow:visible;border-radius:0;box-shadow:none;}.modal-ft{display:none;}}
+
+/* RIRO RESPONSIVE SAFETY v2 */
+@media(max-width:640px){
+  html,body{overflow-x:hidden;max-width:100%;}
+  .modal{max-width:100%!important;border-radius:14px!important;max-height:94vh!important;}
+  .modal-lg{max-width:100%!important;}
+  .overlay{padding:6px!important;}
+  .modal-hd{padding:12px 14px 10px!important;flex-wrap:wrap;gap:6px;}
+  .modal-body{padding:12px 14px!important;}
+  .modal-ft{padding:10px 14px!important;flex-wrap:wrap;}
+  .mhd-l h3{font-size:.9rem!important;}
+  .tb-name{font-size:1.05rem!important;line-height:1.2!important;}
+  .tb-name small{font-size:.68rem!important;line-height:1.2;}
+  .tb-ver{position:absolute!important;top:6px!important;right:8px!important;font-size:.6rem!important;padding:1px 6px!important;}
+  .tb-brand{padding:0 60px;}
+  /* Fix inline 2-col grid trong quote popup → 1 cột */
+  .modal-body>div>div[style*="grid-template-columns"]{grid-template-columns:1fr!important;}
+  /* Fix res-grid inline repeat(4/5 cột) → 2 cột */
+  .res-grid[style]{grid-template-columns:repeat(2,1fr)!important;}
+  /* Tables: scroll ngang */
+  table{font-size:.76rem!important;}
+  .st-panel table,.modal-body table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
+  .tbl-wrap,.ptbl-wrap,.fee-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .q-info-list{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .btn-row{flex-direction:column;align-items:stretch;}
+  .btn-row .btn{width:100%!important;}
+  .st-tabs{gap:4px;flex-wrap:wrap;}
+  .st-tab{padding:5px 10px!important;font-size:.72rem!important;}
+  /* iOS: ngăn auto-zoom khi focus vào input/select */
+  input,select,textarea{font-size:16px!important;}
+}
+@media(max-width:380px){
+  .pbox .pb-v{font-size:1.15rem!important;}
+  .modal-body{padding:10px 12px!important;}
+  .card{padding:12px!important;}
+  .mod-body{padding:12px 9px 36px!important;}
+  .g2,.g3{grid-template-columns:1fr!important;}
+  .res-grid[style]{grid-template-columns:1fr 1fr!important;}
+  input,select,textarea{font-size:16px!important;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ── TOPBAR (giống PB V6) ── -->
+<header class="topbar">
+  <div class="tb-brand">
+    <div class="tb-name"><span id="topName">BÁO GIÁ DECAL TEM NHÃN </span><small id="topTagline">Hệ thống báo giá in ấn chuyên nghiệp</small></div>
+  </div>
+  <div class="tb-right" style="display:flex;align-items:center;gap:6px;">
+    <button onclick="openSettings()" title="Cài Đặt" style="background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; cursor: pointer; padding: 6px 8px; border-radius: var(--r-sm); color: var(--text3); font-size: 1.1rem; transition: 0.15s;" onmouseover="this.style.background='var(--border)';this.style.color='var(--brand)'" onmouseout="this.style.background='none';this.style.color='var(--text3)'">⚙️</button>
+    <span class="tb-ver">v8.0</span>
+  </div>
+</header>
+
+<!-- ── BODY ── -->
+<div class="mod-body">
+
+  <!-- CARD FORM 2 CỘT (giống PB V6) -->
+  <div class="card">
+    <div style="display:grid;grid-template-columns:1fr 1px 1fr;gap:0;align-items:start;" class="two-col-form">
+
+      <!-- CỘT TRÁI: Tên · Loại KH · Kích thước · Số lượng -->
+      <div style="display:flex;flex-direction:column;gap:14px;padding-right:20px;">
+        <div class="fg">
+          <label>Tên khách hàng / Đơn hàng</label>
+          <input type="text" id="dc_name" placeholder="VD: Công ty ABC – Tem nhãn hộp quà...">
+        </div>
+        <div class="fg">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+            <label style="margin:0;">Nhóm báo giá</label>
+            <span id="custLockBadge" style="font-size: 0.72rem; background: var(--brand); color: rgb(255, 255, 255); padding: 1px 7px; border-radius: 99px; font-weight: 600; display: none;">🔒 Đã khoá</span>
+          </div>
+          <select id="dc_custType" onchange="DC.onCustChange()" style="">
+            <option value="normal">Khách thường</option>
+            <option value="agency">Khách đại lý</option>
+          </select>
+        </div>
+        <div class="g2">
+          <div class="fg">
+            <label>Rộng tem <span class="ub">mm</span> <span class="req">*</span></label>
+            <div class="input-wrap"><input type="number" id="dc_w" min="5" max="450" oninput="DC.calc()"><span class="isuf">mm</span></div>
+          </div>
+          <div class="fg">
+            <label>Cao tem <span class="ub">mm</span> <span class="req">*</span></label>
+            <div class="input-wrap"><input type="number" id="dc_h" min="5" max="550" oninput="DC.calc()"><span class="isuf">mm</span></div>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Số lượng <span class="ub">tem</span> <span class="req">*</span></label>
+          <input type="number" id="dc_qty" min="1" step="1" oninput="DC.calc()" class="input-qty" placeholder="Nhập số lượng tem...">
+        </div>
+        <!-- MINI SHEET INFO — hiện khi toggle bật -->
+        <div id="dc_sheetInfoMini" style="background: rgb(239, 246, 255); border: 1.5px solid rgb(191, 219, 254); border-radius: var(--r-sm); padding: 8px 12px;">
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <span style="font-size:.65rem;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.3px;">Số tem / tờ</span>
+              <span id="dc_mini_persheet" style="font-size:1.1rem;font-weight:800;color:var(--green);">—</span>
+            </div>
+            <div style="width:1px;height:32px;background:var(--border);"></div>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <span style="font-size:.65rem;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.3px;">Số tờ cần in</span>
+              <span id="dc_mini_sheets" style="font-size:1.1rem;font-weight:800;color:var(--brand);">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ĐƯỜNG KẺ DỌC -->
+      <div class="col-divider" style="background:var(--border);align-self:stretch;"></div>
+
+      <!-- CỘT PHẢI: Hình dạng · Vật liệu · Cán màng · Gia công -->
+      <div style="display:flex;flex-direction:column;gap:14px;padding-left:20px;">
+        <div class="fg">
+          <label>Hình dạng</label>
+          <select id="dc_shape" onchange="DC.onShapeChange()">
+            <option value="circle">Tròn / Hình đặc biệt</option>
+            <option value="rect">Vuông / Chữ nhật</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Loại vật liệu <span class="req">*</span></label>
+          <select id="dc_mat" onchange="DC.calc()">
+            <option value="paper">Decal giấy thường</option>
+            <option value="kraft">Decal giấy Kraft</option>
+            <option value="matte">Decal nhựa mờ (PP)</option>
+            <option value="glossy">Decal nhựa bóng (PVC)</option>
+            <option value="clear">Decal trong suốt</option>
+            <option value="silver">Decal bạc (Silver)</option>
+            <option value="7color">Decal 7 màu Hologram</option>
+            <option value="destroy">Decal tem bể (Bảo hành)</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Cán màng / Lớp phủ</label>
+          <select id="dc_lam" onchange="DC.calc()">
+            <option value="none">Không cán màng</option>
+            <option value="matte_lam">Cán mờ (Matte)</option>
+            <option value="glossy_lam">Cán bóng (Glossy)</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Gia công thêm</label>
+          <select id="dc_proc" onchange="DC.calc()">
+            <option value="none">Không</option>
+            <option value="foil">Ép kim (Hot foil)</option>
+            <option value="vardata1">Data biến đổi – 1 vị trí</option>
+            <option value="vardata2">Data biến đổi – 2 vị trí</option>
+            <option value="vardataM">Data biến đổi – Nhiều vị trí</option>
+          </select>
+        </div>
+        <!-- Action buttons ngay dưới gia công -->
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button class="btn btn-accent" style="flex:1;height:44px;font-size:.88rem;" onclick="DC.openQuote()">📄 Xuất Báo Giá</button>
+          <button class="btn btn-ghost" style="height:44px;padding:0 14px;white-space:nowrap;" onclick="DC.clearForm()">🔄 Làm mới</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- GỘP NỘI DUNG CARD -->
+    <div style="margin-top:14px;padding:12px 14px;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--r-md);">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <span style="font-size:.82rem;font-weight:700;color:var(--brand);">🗂️ Gộp mẫu cùng kích thước</span>
+        <span style="font-size:.7rem;color:var(--text3);margin-left:auto;">Bấm chọn – bấm lại để bỏ</span>
+      </div>
+      <div id="dc_gopnd_btns" style="display:flex;flex-wrap:wrap;gap:6px;"><button onclick="DC.selectGopNd(null)" style="padding:6px 12px;border-radius:var(--r-sm);border:2px solid var(--brand);
+             background:#eff6ff;color:var(--brand);
+             font-size:.78rem;font-weight:800;cursor:pointer;white-space:nowrap;font-family:var(--font);
+             transition:.15s;">1 mẫu</button><button onclick="DC.selectGopNd(0)" style="padding:6px 12px;border-radius:var(--r-sm);border:2px solid var(--border);
+               background:var(--surface);color:var(--text2);
+               font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap;font-family:var(--font);
+               transition:.15s;">2 mẫu</button><button onclick="DC.selectGopNd(1)" style="padding:6px 12px;border-radius:var(--r-sm);border:2px solid var(--border);
+               background:var(--surface);color:var(--text2);
+               font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap;font-family:var(--font);
+               transition:.15s;">3–5 mẫu</button><button onclick="DC.selectGopNd(2)" style="padding:6px 12px;border-radius:var(--r-sm);border:2px solid var(--border);
+               background:var(--surface);color:var(--text2);
+               font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap;font-family:var(--font);
+               transition:.15s;">6–10 mẫu</button><button onclick="DC.selectGopNd(3)" style="padding:6px 12px;border-radius:var(--r-sm);border:2px solid var(--border);
+               background:var(--surface);color:var(--text2);
+               font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap;font-family:var(--font);
+               transition:.15s;">11–20</button><button onclick="DC.selectGopNd(4)" style="padding:6px 12px;border-radius:var(--r-sm);border:2px solid var(--border);
+               background:var(--surface);color:var(--text2);
+               font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap;font-family:var(--font);
+               transition:.15s;">21–50</button><button onclick="DC.selectGopNd(5)" style="padding:6px 12px;border-radius:var(--r-sm);border:2px solid var(--border);
+               background:var(--surface);color:var(--text2);
+               font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap;font-family:var(--font);
+               transition:.15s;">51–100</button></div>
+    </div>
+
+    <!-- Agency notice -->
+    <div id="dc_agNote" class="notice ok" style="display:none;margin-top:14px;">
+      <span>🎯</span><span><strong>Đang áp dụng giảm giá đại lý.</strong> Mức giảm cố định theo cài đặt.</span>
+    </div>
+  </div>
+
+  <!-- THÔNG SỐ NỘI BỘ -->
+  <div class="res-strip" id="dc_internalStrip" style="display: none;">
+    <div class="res-strip-ttl">⚙ Thông số kỹ thuật – Nội bộ</div>
+    <div class="res-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px;">
+      <div class="ri"><div class="ri-l">Kích thước sau tràn lề</div><div class="ri-v" id="dc_r_bleed">—</div></div>
+      <div class="ri"><div class="ri-l">Khổ sấp file thực tế</div><div class="ri-v" id="dc_r_spread">—</div></div>
+      <div class="ri"><div class="ri-l">Số tem / tờ</div><div class="ri-v g" id="dc_r_persheet">—</div></div>
+      <div class="ri"><div class="ri-l">Số tờ cần in</div><div class="ri-v" id="dc_r_sheets">—</div></div>
+    </div>
+    <div style="border-top:1px dashed #bfdbfe;margin-bottom:8px;"></div>
+    <div class="res-grid" style="grid-template-columns:repeat(5,1fr);">
+      <div class="ri"><div class="ri-l">Giá tờ decal</div><div class="ri-v" id="dc_r_pp">—</div></div>
+      <div class="ri"><div class="ri-l">Phí cán màng</div><div class="ri-v a" id="dc_r_lf">—</div></div>
+      <div class="ri"><div class="ri-l">Phí gia công</div><div class="ri-v a" id="dc_r_proc">—</div></div>
+      <div class="ri"><div class="ri-l">VAT</div><div class="ri-v" style="color:var(--amber);" id="dc_r_vat">—</div></div>
+      <div class="ri"><div class="ri-l">Giảm giá đại lý</div><div class="ri-v g" id="dc_r_disc">—</div></div>
+    </div>
+  </div>
+
+  <!-- GIÁ HIỂN THỊ -->
+  <div class="price-display" id="dc_priceDisplay">
+    <div class="pbox unit"><div class="pb-l">💲 Giá / 1 tem</div><div class="pb-v" id="dc_p_unit">—</div><div class="pb-s" id="dc_p_unit_s"></div></div>
+    <div class="pbox total"><div class="pb-l">💰 Tổng tiền</div><div class="pb-v" id="dc_p_total">—</div><div class="pb-s" id="dc_p_total_s"></div></div>
+  </div>
+  <div class="notice warn" id="dc_notice" style="display:none;"><span>⚠️</span><span id="dc_notice_txt"></span></div>
+
+  <!-- TOGGLE GIÁ ĐÃ BAO GỒM VAT -->
+  <div id="dc_vatToggleRow" style="margin-bottom: 6px;">
+    <button id="dc_vatToggleBtn" onclick="DC.toggleVatLabel()" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 14px; background: var(--surface); border-color: rgb(134, 239, 172); border-radius: var(--r-sm); cursor: pointer; font-family: var(--font); transition: 0.15s;" onmouseover="this.style.borderColor='#86efac'" onmouseout="this.style.borderColor='var(--border)'">
+      <span id="dc_vatToggleIcon" style="font-size:.95rem;">☑️</span>
+      <span style="font-size:.82rem;font-weight:700;color:var(--text2);">Hiển thị "Giá đã bao gồm VAT"</span>
+      <span id="dc_vatToggleState" style="margin-left:auto;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;background:#dcfce7;color:#15803d;">BẬT</span>
+    </button>
+  </div>
+
+  <!-- TOGGLE ĐIỀU CHỈNH GIÁ -->
+  <div id="dc_adjToggleRow" style="margin-bottom: 6px; display: none;">
+    <button id="dc_adjToggleBtn" onclick="DC.toggleAdjPanel()" style="display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 14px; background: var(--surface); border: 1.5px solid rgb(191, 219, 254); border-radius: var(--r-sm); cursor: pointer; font-family: var(--font); transition: 0.15s;" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background='var(--surface)'">
+      <span style="font-size:.82rem;font-weight:700;color:var(--brand);">⚙️ Điều Chỉnh Giá Xuất</span>
+      <span style="margin-left:auto;font-size:.72rem;color:var(--text3);" id="dc_adjToggleHint">Bấm để mở</span>
+      <span id="dc_adjToggleArrow" style="font-size: 0.8rem; color: var(--brand); transition: 0.2s; transform: rotate(0deg);">▼</span>
+    </button>
+  </div>
+
+  <div class="card" id="dc_adjustCard" style="display:none;padding:14px 18px;margin-bottom:12px;background:linear-gradient(135deg,#f0fdf4,#eff6ff);border:1.5px solid #bfdbfe;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div>
+        <div style="font-size:.75rem;font-weight:700;color:var(--brand);margin-bottom:7px;">📈 Lợi Nhuận (%)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
+          <button class="adj-profit-btn btn btn-sm" onclick="DC.setProfit(-15,this)" style="background:#fee2e2;color:#dc2626;border:1.5px solid #fca5a5;height:30px;padding:0 8px;font-size:.75rem;">−15%</button>
+          <button class="adj-profit-btn btn btn-sm" onclick="DC.setProfit(-10,this)" style="background:#fee2e2;color:#dc2626;border:1.5px solid #fca5a5;height:30px;padding:0 8px;font-size:.75rem;">−10%</button>
+          <button class="adj-profit-btn btn btn-sm" onclick="DC.setProfit(-5,this)" style="background:#fff7ed;color:#ea580c;border:1.5px solid #fed7aa;height:30px;padding:0 8px;font-size:.75rem;">−5%</button>
+          <button class="adj-profit-btn btn btn-sm" onclick="DC.setProfit(0,this)" style="background:#f8fafc;color:var(--text2);border:1.5px solid var(--border);height:30px;padding:0 8px;font-size:.75rem;">0%</button>
+          <button class="adj-profit-btn btn btn-sm" onclick="DC.setProfit(5,this)" style="background:#f0fdf4;color:#15803d;border:1.5px solid #86efac;height:30px;padding:0 8px;font-size:.75rem;">+5%</button>
+          <button class="adj-profit-btn btn btn-sm" onclick="DC.setProfit(10,this)" style="background:#f0fdf4;color:#15803d;border:1.5px solid #86efac;height:30px;padding:0 8px;font-size:.75rem;">+10%</button>
+          <button class="adj-profit-btn btn btn-sm" onclick="DC.setProfit(15,this)" style="background:#f0fdf4;color:#15803d;border:1.5px solid #86efac;height:30px;padding:0 8px;font-size:.75rem;">+15%</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <input type="number" id="dc_adj_profit_custom" placeholder="Nhập %" step="1" min="-50" max="100" oninput="DC.setCustomProfit(+this.value)" style="width:80px;padding:5px 8px;border:1.5px solid #bfdbfe;border-radius:6px;font-size:.88rem;font-weight:700;text-align:center;font-family:var(--font);color:var(--brand);background:#fff;">
+          <span style="font-size:.72rem;color:var(--text3);">%  →  LN: <strong id="dc_adj_profit_lbl" style="color:var(--brand);">+0%</strong></span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:.75rem;font-weight:700;color:var(--brand);margin-bottom:7px;">💲 Điều Chỉnh Giá (đ)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+          <div>
+            <div style="font-size:.68rem;color:var(--text3);margin-bottom:3px;font-weight:600;">🔼 Tăng (đ/tem)</div>
+            <input type="number" id="dc_adj_inc" min="0" step="5" placeholder="0" oninput="DC.applyAdj()" style="width:100%;padding:7px 10px;border:1.5px solid #86efac;border-radius:6px;font-size:.9rem;font-weight:700;text-align:center;font-family:var(--font);color:#15803d;background:#f0fdf4;">
+          </div>
+          <div>
+            <div style="font-size:.68rem;color:var(--text3);margin-bottom:3px;font-weight:600;">🔽 Giảm (đ/tem)</div>
+            <input type="number" id="dc_adj_dec" min="0" step="5" placeholder="0" oninput="DC.applyAdj()" style="width:100%;padding:7px 10px;border:1.5px solid #fca5a5;border-radius:6px;font-size:.9rem;font-weight:700;text-align:center;font-family:var(--font);color:#dc2626;background:#fee2e2;">
+          </div>
+        </div>
+        <div style="font-size:.7rem;color:var(--text3);">Điều chỉnh: <strong id="dc_adj_price_lbl" style="color:var(--brand);">+0đ</strong></div>
+      </div>
+    </div>
+    <div style="margin-top:12px;padding:10px 14px;background:#fff;border-radius:var(--r-sm);border:1.5px solid #bfdbfe;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div style="font-size:.75rem;color:var(--text3);font-weight:600;">Giá / tem sau điều chỉnh</div>
+      <div style="font-size:1.35rem;font-weight:900;color:var(--brand);" id="dc_adj_unit_out">—</div>
+      <div style="font-size:.75rem;color:var(--text3);font-weight:600;">Tổng tiền</div>
+      <div style="font-size:1.1rem;font-weight:800;color:var(--green);" id="dc_adj_total_out">—</div>
+      <button class="btn btn-ghost btn-sm" onclick="DC.resetAdj()">↩ Reset</button>
+    </div>
+  </div>
+
+
+</div>
+
+<!-- ──────── POPUP BÁO GIÁ (2 cột giống PB V6) ──────── -->
+<div class="overlay" id="dc_quoteOv">
+  <div class="modal modal-lg" id="dc_quoteMod" style="max-width:880px;">
+
+    <div class="modal-hd">
+      <div class="mhd-l">
+        <h3 id="dc_q_brand">🏷 BÁO GIÁ DECAL TEM NHÃN FASTPRINT</h3>
+        <p id="dc_q_address" style="font-size:.72rem;color:var(--text3);margin-top:2px;">📍 38CT Tam Đảo, Phườnng Hòa Hưng, TP.HCM</p>
+        <p id="dc_q_phone" style="font-size:.72rem;color:var(--text3);margin-top:1px;">📞 0888 368 478 - 0949 44 99 14</p>
+      </div>
+      <div class="mhd-r">
+        <strong id="dc_q_code">BG-DC-2605-0009</strong>
+        <span id="dc_q_date">18/5/2026</span>
+        <span style="display:block;margin-top:1px;">Hiệu lực: 15 ngày</span>
+      </div>
+    </div>
+
+    <div class="modal-body" style="padding:18px 22px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;">
+
+        <!-- CỘT TRÁI: thông tin + kết quả giá -->
+        <div>
+          <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:8px;">📋 Thông tin đơn hàng</div>
+          <div class="q-info-list" id="dc_q_info"><div class="qi-row"><span class="qi-l">Kích thước</span><span class="qi-v">50 × 50 mm</span></div><div class="qi-row"><span class="qi-l">Vật liệu</span><span class="qi-v">Decal giấy thường</span></div><div class="qi-row"><span class="qi-l">Hình dạng</span><span class="qi-v">Tròn / Hình đặc biệt</span></div><div class="qi-row"><span class="qi-l">Số lượng</span><span class="qi-v">20.000 tem</span></div></div>
+          <div class="q-price-stack" style="margin-top:4px;">
+            <div class="q-price-row unit-row"><span class="q-price-lbl">💲 Giá / 1 tem</span><span class="q-price-val" id="dc_q_unit">175đ</span></div>
+            <div class="q-price-row total-row"><span class="q-price-lbl">💰 Tổng tiền</span><span class="q-price-val" id="dc_q_total">3.500.000đ</span></div>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI: bảng tham chiếu style Folder -->
+        <div>
+          <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:8px;">📊 Giá tham khảo theo số lượng</div>
+          <div id="dc_q_ref"><table style="width:100%;border-collapse:separate;border-spacing:0 5px;">
+      <thead><tr>
+        <th style="background:var(--brand);color:#fff;padding:8px 12px;text-align:left;font-size:.75rem;font-weight:700;border-radius:var(--r-sm) 0 0 var(--r-sm);">Số lượng</th>
+        <th style="background:var(--brand);color:#fff;padding:8px 12px;text-align:center;font-size:.75rem;font-weight:700;">Giá / tem</th>
+        <th style="background:var(--brand);color:#fff;padding:8px 12px;text-align:right;font-size:.75rem;font-weight:700;border-radius:0 var(--r-sm) var(--r-sm) 0;">Thành tiền</th>
+      </tr></thead>
+      <tbody><tr>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:600;color:var(--text2);background:var(--surface2);border:1.5px solid var(--border);border-right:none;border-radius:var(--r-sm) 0 0 var(--r-sm);">100 tem</td>
+          <td style="padding:9px 12px;font-size:.9rem;font-weight:800;color:var(--text1);text-align:center;background:var(--surface2);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);">1.145đ</td>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:700;color:var(--text2);text-align:right;background:var(--surface2);border:1.5px solid var(--border);border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;">114.500đ</td>
+        </tr><tr>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:600;color:var(--text2);background:var(--surface2);border:1.5px solid var(--border);border-right:none;border-radius:var(--r-sm) 0 0 var(--r-sm);">200 tem</td>
+          <td style="padding:9px 12px;font-size:.9rem;font-weight:800;color:var(--text1);text-align:center;background:var(--surface2);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);">740đ</td>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:700;color:var(--text2);text-align:right;background:var(--surface2);border:1.5px solid var(--border);border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;">148.000đ</td>
+        </tr><tr>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:600;color:var(--text2);background:var(--surface2);border:1.5px solid var(--border);border-right:none;border-radius:var(--r-sm) 0 0 var(--r-sm);">300 tem</td>
+          <td style="padding:9px 12px;font-size:.9rem;font-weight:800;color:var(--text1);text-align:center;background:var(--surface2);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);">440đ</td>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:700;color:var(--text2);text-align:right;background:var(--surface2);border:1.5px solid var(--border);border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;">132.000đ</td>
+        </tr><tr>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:600;color:var(--text2);background:var(--surface2);border:1.5px solid var(--border);border-right:none;border-radius:var(--r-sm) 0 0 var(--r-sm);">500 tem</td>
+          <td style="padding:9px 12px;font-size:.9rem;font-weight:800;color:var(--text1);text-align:center;background:var(--surface2);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);">415đ</td>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:700;color:var(--text2);text-align:right;background:var(--surface2);border:1.5px solid var(--border);border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;">207.500đ</td>
+        </tr><tr>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:600;color:var(--text2);background:var(--surface2);border:1.5px solid var(--border);border-right:none;border-radius:var(--r-sm) 0 0 var(--r-sm);">1.000 tem</td>
+          <td style="padding:9px 12px;font-size:.9rem;font-weight:800;color:var(--text1);text-align:center;background:var(--surface2);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);">340đ</td>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:700;color:var(--text2);text-align:right;background:var(--surface2);border:1.5px solid var(--border);border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;">340.000đ</td>
+        </tr><tr>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:600;color:var(--text2);background:var(--surface2);border:1.5px solid var(--border);border-right:none;border-radius:var(--r-sm) 0 0 var(--r-sm);">2.000 tem</td>
+          <td style="padding:9px 12px;font-size:.9rem;font-weight:800;color:var(--text1);text-align:center;background:var(--surface2);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);">255đ</td>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:700;color:var(--text2);text-align:right;background:var(--surface2);border:1.5px solid var(--border);border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;">510.000đ</td>
+        </tr><tr>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:600;color:var(--text2);background:var(--surface2);border:1.5px solid var(--border);border-right:none;border-radius:var(--r-sm) 0 0 var(--r-sm);">3.000 tem</td>
+          <td style="padding:9px 12px;font-size:.9rem;font-weight:800;color:var(--text1);text-align:center;background:var(--surface2);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);">235đ</td>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:700;color:var(--text2);text-align:right;background:var(--surface2);border:1.5px solid var(--border);border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;">705.000đ</td>
+        </tr><tr>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:600;color:var(--text2);background:var(--surface2);border:1.5px solid var(--border);border-right:none;border-radius:var(--r-sm) 0 0 var(--r-sm);">5.000 tem</td>
+          <td style="padding:9px 12px;font-size:.9rem;font-weight:800;color:var(--text1);text-align:center;background:var(--surface2);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);">220đ</td>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:700;color:var(--text2);text-align:right;background:var(--surface2);border:1.5px solid var(--border);border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;">1.100.000đ</td>
+        </tr><tr>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:600;color:var(--text2);background:var(--surface2);border:1.5px solid var(--border);border-right:none;border-radius:var(--r-sm) 0 0 var(--r-sm);">10.000 tem</td>
+          <td style="padding:9px 12px;font-size:.9rem;font-weight:800;color:var(--text1);text-align:center;background:var(--surface2);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);">195đ</td>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:700;color:var(--text2);text-align:right;background:var(--surface2);border:1.5px solid var(--border);border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;">1.950.000đ</td>
+        </tr><tr>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:600;color:var(--text2);background:var(--surface2);border:1.5px solid var(--border);border-right:none;border-radius:var(--r-sm) 0 0 var(--r-sm);">15.000 tem</td>
+          <td style="padding:9px 12px;font-size:.9rem;font-weight:800;color:var(--text1);text-align:center;background:var(--surface2);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);">185đ</td>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:700;color:var(--text2);text-align:right;background:var(--surface2);border:1.5px solid var(--border);border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;">2.775.000đ</td>
+        </tr><tr>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:800;color:var(--brand);background:#eff6ff;border:1.5px solid var(--brand);border-right:none;border-radius:var(--r-sm) 0 0 var(--r-sm);">▶ 20.000 tem</td>
+          <td style="padding:9px 12px;font-size:.9rem;font-weight:800;color:var(--green);text-align:center;background:#eff6ff;border-top:1.5px solid var(--brand);border-bottom:1.5px solid var(--brand);">175đ</td>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:700;color:var(--green);text-align:right;background:#eff6ff;border:1.5px solid var(--brand);border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;">3.500.000đ</td>
+        </tr></tbody></table></div>
+        </div>
+
+      </div>
+      <div id="dc_vat_note" style="padding: 7px 16px; background: rgb(240, 253, 244); border: 1px solid rgb(134, 239, 172); border-radius: var(--r-sm); margin-top: 4px; margin-bottom: 4px;">
+        <span style="font-size:.72rem;color:#15803d;font-weight:700;">✅ Giá đã bao gồm VAT</span>
+      </div>
+      <div id="dc_q_note" style="margin-top:10px;font-size:.78rem;color:var(--text3);line-height:1.6;"></div>
+    </div>
+
+    <div class="modal-ft">
+      <button class="btn btn-green btn-sm" onclick="DC.copyImage()" title="Chụp &amp; Copy vào clipboard – Ctrl+V để dán">📋 Copy Ảnh</button>
+      <button class="btn btn-accent btn-sm" onclick="DC.capture()">📸 Lưu Ảnh</button>
+      <button class="btn btn-ghost btn-sm" onclick="DC.closeQuote()">✕ Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- ──────── PASSWORD ──────── -->
+<div class="overlay" id="pwOv">
+  <div class="modal" style="max-width:360px;">
+    <div class="modal-hd"><div class="mhd-l"><h3>🔐 Xác Nhận Mật Khẩu</h3><p>Nhập mật khẩu để vào Cài Đặt</p></div></div>
+    <div class="modal-body" style="padding:20px 24px;">
+      <div class="fg" style="margin-bottom:14px;"><label>Mật khẩu</label>
+        <input type="password" id="pwInput" placeholder="••••••" autocomplete="off" onkeydown="if(event.key==='Enter')AUTH.check()">
+      </div>
+      <div class="notice warn" id="pwError" style="display: none; margin-bottom: 0px;"><span>⚠️</span><span>Mật khẩu không đúng!</span></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-p btn-sm" onclick="AUTH.check()">🔓 Xác Nhận</button>
+      <button class="btn btn-ghost btn-sm" onclick="AUTH.cancel()">✕ Huỷ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ──────── SETTINGS ──────── -->
+<div class="overlay" id="settingsOv">
+  <div class="modal modal-lg">
+    <div class="modal-hd">
+      <div class="mhd-l"><h3>⚙ Cài Đặt – Decal Tem Nhãn v8</h3><p>Thương hiệu · Bảng giá · Phụ phí · Giảm giá · Mốc tham chiếu</p></div>
+      <button class="btn btn-ghost btn-sm" onclick="closeSettings()">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- TABS -->
+      <div class="st-tabs">
+        <button class="st-tab" id="stb_brand" onclick="switchST('brand',this)">🏢 Thương Hiệu</button>
+        <button class="st-tab" id="stb_method" onclick="switchST('method',this)">🔧 Tính Giá</button>
+        <button class="st-tab" id="stb_sheet" onclick="switchST('sheet',this)">📐 Sấp File</button>
+        <button class="st-tab" id="stb_pricing" onclick="switchST('pricing',this)">📊 Bảng Giá</button>
+        <button class="st-tab" id="stb_fees" onclick="switchST('fees',this)">➕ Phụ Phí</button>
+        <button class="st-tab" id="stb_agency" onclick="switchST('agency',this)">🎯 Giảm Giá ĐL</button>
+        <button class="st-tab" id="stb_refqtys" onclick="switchST('refqtys',this)">📋 Mốc Tham Chiếu</button>
+        <button class="st-tab" id="stb_gopnd" onclick="switchST('gopnd',this)">🗂️ Gộp Mẫu</button>
+        <button class="st-tab active" id="stb_sync" onclick="switchST('sync',this)">🔄 Đồng Bộ</button>
+      </div>
+
+      <!-- THƯƠNG HIỆU -->
+      <div class="st-panel" id="sp_brand">
+        <div class="brand-preview">
+          <div class="brand-preview-logo" id="prevLogo">BG</div>
+          <div class="brand-preview-text"><div class="bp-name" id="prevName">BÁO GIÁ DECAL TEM NHÃN </div><div class="bp-tagline" id="prevTagline">Hệ thống báo giá in ấn chuyên nghiệp</div></div>
+        </div>
+        <div class="g2">
+          <div class="fg"><label>Báo Giá Decal Tem Nhãn</label><input type="text" id="bf_name" value="RIRO PRINT" oninput="BRAND.preview()"></div>
+          <div class="fg"><label>Slogan / Tagline</label><input type="text" id="bf_tagline" value="Hệ thống báo giá in ấn chuyên nghiệp" oninput="BRAND.preview()"></div>
+        </div>
+        <div class="g2" style="margin-top:10px;">
+          <div class="fg" style="grid-column:span 2;"><label>📍 Địa chỉ</label><input type="text" id="bf_address" placeholder="61 Phạm Thanh, P. Đạo Thạnh, Đồng Tháp"></div>
+          <div class="fg" style="grid-column:span 2;"><label>📞 Điện thoại</label><input type="text" id="bf_phone" placeholder="08.1234.3639 – 082.974.0168 – 0334.642.639"></div>
+        </div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn btn-p btn-sm" onclick="BRAND.save()">💾 Lưu</button>
+          <button class="btn btn-red btn-sm" onclick="BRAND.reset()">↩ Reset</button>
+        </div>
+        <div class="save-msg" id="brandSaveMsg" style="display: none;">✅ Đã lưu thông tin thương hiệu!</div>
+
+        <!-- TOGGLE NỘI BỘ -->
+        <div style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--border);">
+          <div style="font-size:.82rem;font-weight:700;color:var(--brand);margin-bottom:10px;">🔧 Hiển thị</div>
+
+          <!-- Toggle thông số nội bộ -->
+          <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:11px 14px;margin-bottom:8px;">
+            <div>
+              <div style="font-size:.85rem;font-weight:600;color:var(--text1);">Thông số kỹ thuật nội bộ</div>
+              <div style="font-size:.73rem;color:var(--text3);margin-top:2px;">Hiện/ẩn dải thông số bên dưới form nhập liệu</div>
+            </div>
+            <label style="position:relative;display:inline-block;width:44px;height:24px;cursor:pointer;flex-shrink:0;">
+              <input type="checkbox" id="toggleInternal" style="opacity:0;width:0;height:0;position:absolute;" onchange="BRAND.toggleInternal(this.checked)" checked="">
+              <span id="toggleTrack" style="position:absolute;inset:0;background:#cbd5e1;border-radius:24px;transition:.2s;"></span>
+              <span id="toggleThumb" style="position:absolute;left:3px;top:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.2);"></span>
+            </label>
+          </div>
+
+          <!-- Toggle ẩn giá -->
+          <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:11px 14px;margin-bottom:8px;">
+            <div>
+              <div style="font-size:.85rem;font-weight:600;color:var(--text1);">Ẩn Giá / 1 tem &amp; Tổng tiền</div>
+              <div style="font-size:.73rem;color:var(--text3);margin-top:2px;">Che giá khi đang tư vấn trước mặt khách</div>
+            </div>
+            <label style="position:relative;display:inline-block;width:44px;height:24px;cursor:pointer;flex-shrink:0;">
+              <input type="checkbox" id="toggleHidePrice" style="opacity:0;width:0;height:0;position:absolute;" onchange="BRAND.toggleHidePrice(this.checked)">
+              <span id="hidePriceTrack" style="position:absolute;inset:0;background:#cbd5e1;border-radius:24px;transition:.2s;"></span>
+              <span id="hidePriceThumb" style="position:absolute;left:3px;top:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.2);"></span>
+            </label>
+          </div>
+
+          <!-- Toggle số tem/tờ -->
+          <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:11px 14px;">
+            <div>
+              <div style="font-size:.85rem;font-weight:600;color:var(--text1);">Hiển thị Số tem/tờ &amp; Số tờ</div>
+              <div style="font-size:.73rem;color:var(--text3);margin-top:2px;">Hiện 2 giá trị này dưới ô Số lượng khi đã nhập kích thước</div>
+            </div>
+            <label style="position:relative;display:inline-block;width:44px;height:24px;cursor:pointer;flex-shrink:0;">
+              <input type="checkbox" id="toggleSheetInfo" style="opacity:0;width:0;height:0;position:absolute;" onchange="BRAND.toggleSheetInfo(this.checked)">
+              <span id="sheetInfoTrack" style="position: absolute; inset: 0px; background: var(--brand); border-radius: 24px; transition: 0.2s;"></span>
+              <span id="sheetInfoThumb" style="position: absolute; left: 23px; top: 3px; width: 18px; height: 18px; background: rgb(255, 255, 255); border-radius: 50%; transition: 0.2s; box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px;"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- KHOÁ LOẠI KHÁCH HÀNG -->
+        <div style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--border);">
+          <div style="font-size:.82rem;font-weight:700;color:var(--brand);margin-bottom:10px;">🔒 Khoá loại khách hàng</div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;">
+            <div style="font-size:.78rem;color:var(--text3);margin-bottom:10px;">Khoá cố định loại khách — form báo giá sẽ tự điền và không cho thay đổi. Dùng khi làm báo giá riêng cho đại lý hoặc khách thường.</div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;">
+              <div class="fg" style="margin:0;">
+                <label style="font-size:.78rem;">Chế độ khoá</label>
+                <select id="cfg_custLock" style="font-size:.85rem;">
+                  <option value="none">🔓 Không khoá (tự chọn)</option>
+                  <option value="normal">🔒 Khoá – Khách thường</option>
+                  <option value="agency">🔒 Khoá – Khách đại lý</option>
+                </select>
+              </div>
+              <button class="btn btn-p btn-sm" onclick="BRAND.saveCustLock()" style="height:36px;white-space:nowrap;">💾 Áp dụng</button>
+            </div>
+            <div class="save-msg" id="custLockSaveMsg" style="margin-top: 8px; display: none;">✅ Đã lưu! Form báo giá đã được cập nhật.</div>
+          </div>
+        </div>
+
+        <!-- ĐỔI MẬT KHẨU -->
+        <div style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--border);">
+          <div style="font-size:.82rem;font-weight:700;color:var(--brand);margin-bottom:10px;">🔐 Đổi mật khẩu cài đặt</div>
+          <div class="g3">
+            <div class="fg"><label>Mật khẩu hiện tại</label><input type="password" id="pw_cur" placeholder="••••••" autocomplete="new-password"></div>
+            <div class="fg"><label>Mật khẩu mới</label><input type="password" id="pw_new" placeholder="••••••" autocomplete="new-password"></div>
+            <div class="fg"><label>Xác nhận mới</label><input type="password" id="pw_cfm" placeholder="••••••" autocomplete="new-password"></div>
+          </div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn btn-p btn-sm" onclick="AUTH.changePass()">💾 Đổi Mật Khẩu</button>
+          </div>
+          <div class="save-msg" id="passSaveMsg">✅ Đã đổi mật khẩu!</div>
+          <div class="notice warn" id="passErrMsg" style="display:none;margin-top:8px;"><span>⚠️</span><span id="passErrTxt"></span></div>
+        </div>
+      </div>
+
+      <!-- PHƯƠNG PHÁP TÍNH -->
+      <div class="st-panel" id="sp_method">
+        <div class="section-sep">Phương pháp nội suy</div>
+        <div class="calc-method-bar">
+          <span class="cm-lbl">🔧 Cách tính:</span>
+          <div class="cm-opts">
+            <label class="cm-opt active" id="cm_interp" onclick="DC.setCalcMethod('interp',this)"><input type="radio" name="dcCalcM" value="interp"> 📈 Nội suy tuyến tính</label>
+            <label class="cm-opt" id="cm_fixed" onclick="DC.setCalcMethod('fixed',this)"><input type="radio" name="dcCalcM" value="fixed"> 📌 Mốc cố định</label>
+          </div>
+          <div class="cm-desc" id="cm_desc"><strong>Nội suy tuyến tính:</strong> Giá trơn giữa 2 mốc, chính xác.</div>
+        </div>
+        <div class="section-sep">Thuế &amp; Làm tròn</div>
+        <div class="g3" style="margin-bottom:13px;">
+          <div class="fg"><label>VAT (%)</label>
+            <select id="cfg_vat">
+              <option value="0">Không VAT (0%)</option>
+              <option value="8">VAT 8%</option>
+              <option value="10" selected="">VAT 10%</option>
+            </select>
+            <div class="hint">Áp dụng cho tất cả khách hàng</div>
+          </div>
+          <div class="fg"><label>Làm tròn đơn giá</label>
+            <select id="cfg_round">
+              <option value="1">1đ (không làm tròn)</option>
+              <option value="5" selected="">5đ</option>
+              <option value="10">10đ</option>
+              <option value="100">100đ</option>
+              <option value="500">500đ</option>
+              <option value="1000">1.000đ</option>
+            </select>
+            <div class="hint">Làm tròn giá/tem → tổng = giá × SL</div>
+          </div>
+          <div class="fg"><label>Đơn vị tiền tệ</label>
+            <select id="cfg_unit"><option value="d">đ</option><option value="vnd">VNĐ</option></select>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:11px;">
+          <button class="btn btn-p btn-sm" onclick="DC.saveDisplayCfg()">💾 Lưu</button>
+          <button class="btn btn-red btn-sm" onclick="DC.resetDisplayCfg()">↩ Reset</button>
+        </div>
+        <div class="save-msg" id="displayCfgSaveMsg">✅ Đã lưu!</div>
+      </div>
+
+      <!-- SẤP FILE -->
+      <div class="st-panel" id="sp_sheet">
+        <div class="notice info" style="margin-bottom:12px;">
+          <span>💡</span><span>Mỗi loại vật liệu có thể dùng khổ giấy riêng. Khổ sấp file = Khổ giấy − 10mm mỗi cạnh.</span>
+        </div>
+        <div class="g3" style="margin-bottom:13px;">
+          <div class="fg"><label>Tràn lề mặc định (mm)</label>
+            <input type="number" id="sf_bleed" min="0" max="20" step="0.5" value="1">
+            <div class="hint" id="sf_bleedHint">Áp dụng cho hình tròn/đặc biệt</div>
+          </div>
+        </div>
+        <div class="ptbl-wrap">
+          <table class="sheet-tbl">
+            <thead><tr><th>Loại vật liệu</th><th>Khổ giấy W (mm)</th><th>Khổ giấy H (mm)</th><th>Khổ sấp file</th></tr></thead>
+            <tbody id="sheetSizeBody"><tr><td><strong style="color:var(--brand);font-size:.82rem;">Decal giấy thường</strong></td>
+          <td><input type="number" data-mat="paper" data-dim="sw" value="330" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><input type="number" data-mat="paper" data-dim="sh" value="360" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><span id="spread_paper" style="font-size:.82rem;font-weight:600;color:var(--green);">310×340 mm</span></td></tr><tr><td><strong style="color:var(--brand);font-size:.82rem;">Decal giấy Kraft</strong></td>
+          <td><input type="number" data-mat="kraft" data-dim="sw" value="330" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><input type="number" data-mat="kraft" data-dim="sh" value="353" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><span id="spread_kraft" style="font-size:.82rem;font-weight:600;color:var(--green);">310×333 mm</span></td></tr><tr><td><strong style="color:var(--brand);font-size:.82rem;">Decal nhựa mờ (PP)</strong></td>
+          <td><input type="number" data-mat="matte" data-dim="sw" value="330" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><input type="number" data-mat="matte" data-dim="sh" value="360" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><span id="spread_matte" style="font-size:.82rem;font-weight:600;color:var(--green);">310×340 mm</span></td></tr><tr><td><strong style="color:var(--brand);font-size:.82rem;">Decal nhựa bóng (PVC)</strong></td>
+          <td><input type="number" data-mat="glossy" data-dim="sw" value="330" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><input type="number" data-mat="glossy" data-dim="sh" value="360" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><span id="spread_glossy" style="font-size:.82rem;font-weight:600;color:var(--green);">310×340 mm</span></td></tr><tr><td><strong style="color:var(--brand);font-size:.82rem;">Decal trong suốt</strong></td>
+          <td><input type="number" data-mat="clear" data-dim="sw" value="330" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><input type="number" data-mat="clear" data-dim="sh" value="360" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><span id="spread_clear" style="font-size:.82rem;font-weight:600;color:var(--green);">310×340 mm</span></td></tr><tr><td><strong style="color:var(--brand);font-size:.82rem;">Decal bạc (Silver)</strong></td>
+          <td><input type="number" data-mat="silver" data-dim="sw" value="330" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><input type="number" data-mat="silver" data-dim="sh" value="360" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><span id="spread_silver" style="font-size:.82rem;font-weight:600;color:var(--green);">310×340 mm</span></td></tr><tr><td><strong style="color:var(--brand);font-size:.82rem;">Decal 7 màu Hologram</strong></td>
+          <td><input type="number" data-mat="7color" data-dim="sw" value="330" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><input type="number" data-mat="7color" data-dim="sh" value="353" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><span id="spread_7color" style="font-size:.82rem;font-weight:600;color:var(--green);">310×333 mm</span></td></tr><tr><td><strong style="color:var(--brand);font-size:.82rem;">Decal tem bể (Bảo hành)</strong></td>
+          <td><input type="number" data-mat="destroy" data-dim="sw" value="330" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><input type="number" data-mat="destroy" data-dim="sh" value="353" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><span id="spread_destroy" style="font-size:.82rem;font-weight:600;color:var(--green);">310×333 mm</span></td></tr></tbody>
+          </table>
+        </div>
+        <div class="btn-row" style="margin-top:11px;">
+          <button class="btn btn-p btn-sm" onclick="DC.Config.saveSheet()">💾 Lưu Quy Cách</button>
+          <button class="btn btn-out btn-sm" onclick="DC.Config.addMaterial()">➕ Thêm loại giấy</button>
+          <button class="btn btn-red btn-sm" onclick="DC.Config.resetSheet()">↩ Reset</button>
+        </div>
+        <div class="save-msg" id="sheetSaveMsg">✅ Đã lưu quy cách sấp file!</div>
+      </div>
+
+      <!-- BẢNG GIÁ -->
+      <div class="st-panel" id="sp_pricing">
+        <div class="section-sep">Chế độ bảng giá</div>
+        <div class="mode-toggle">
+          <button class="mode-btn active" id="pm_auto" onclick="DC.Config.setPricingMode('auto',this)">📊 Giá chuẩn + Phụ phí</button>
+          <button class="mode-btn" id="pm_manual" onclick="DC.Config.setPricingMode('manual',this)">✏️ Nhập tay từng loại</button>
+        </div>
+        <div class="notice info" id="pm_note" style="margin-bottom:11px;"><span>💡</span><span>Chỉ nhập cột <strong style="color:var(--amber);">Decal giấy thường</strong>. Các loại khác = Giấy thường + Phụ phí vật liệu.</span></div>
+        <div class="ptbl-wrap"><table class="ptbl"><thead id="dc_pt_head"><tr><th>Loại vật liệu</th><th>1</th><th>5</th><th>10</th><th>50</th><th>100</th><th>200</th><th>300</th><th>500</th><th>700</th><th>1.000</th><th>2.000</th><th>3.000</th><th>5.000</th><th>10.000</th><th>20.000</th></tr></thead><tbody id="dc_pt_body"><tr class="base-row"><td><div class="mat-lbl">Decal giấy thường</div><div class="mat-sub">★ Giá gốc</div></td><td><input class="base-inp" type="number" min="0" step="100" value="40000" data-qty="1" onchange="DC.Config.setBase(1,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td><td><input class="base-inp" type="number" min="0" step="100" value="30000" data-qty="5" onchange="DC.Config.setBase(5,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td><td><input class="base-inp" type="number" min="0" step="100" value="15000" data-qty="10" onchange="DC.Config.setBase(10,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td><td><input class="base-inp" type="number" min="0" step="100" value="9000" data-qty="50" onchange="DC.Config.setBase(50,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td><td><input class="base-inp" type="number" min="0" step="100" value="8000" data-qty="100" onchange="DC.Config.setBase(100,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td><td><input class="base-inp" type="number" min="0" step="100" value="7200" data-qty="200" onchange="DC.Config.setBase(200,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td><td><input class="base-inp" type="number" min="0" step="100" value="6800" data-qty="300" onchange="DC.Config.setBase(300,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td><td><input class="base-inp" type="number" min="0" step="100" value="6300" data-qty="500" onchange="DC.Config.setBase(500,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td><td><input class="base-inp" type="number" min="0" step="100" value="5900" data-qty="700" onchange="DC.Config.setBase(700,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td><td><input class="base-inp" type="number" min="0" step="100" value="5500" data-qty="1000" onchange="DC.Config.setBase(1000,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td><td><input class="base-inp" type="number" min="0" step="100" value="5000" data-qty="2000" onchange="DC.Config.setBase(2000,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td><td><input class="base-inp" type="number" min="0" step="100" value="4500" data-qty="3000" onchange="DC.Config.setBase(3000,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td><td><input class="base-inp" type="number" min="0" step="100" value="4200" data-qty="5000" onchange="DC.Config.setBase(5000,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td><td><input class="base-inp" type="number" min="0" step="100" value="4000" data-qty="10000" onchange="DC.Config.setBase(10000,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td><td><input class="base-inp" type="number" min="0" step="100" value="3500" data-qty="20000" onchange="DC.Config.setBase(20000,this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td></tr><tr class=""><td><div class="mat-lbl">Decal giấy Kraft</div><div class="mat-sub">+500đ/tờ</div></td><td><span class="auto-cell">40.500</span></td><td><span class="auto-cell">30.500</span></td><td><span class="auto-cell">15.500</span></td><td><span class="auto-cell">9.500</span></td><td><span class="auto-cell">8.500</span></td><td><span class="auto-cell">7.700</span></td><td><span class="auto-cell">7.300</span></td><td><span class="auto-cell">6.800</span></td><td><span class="auto-cell">6.400</span></td><td><span class="auto-cell">6.000</span></td><td><span class="auto-cell">5.500</span></td><td><span class="auto-cell">5.000</span></td><td><span class="auto-cell">4.700</span></td><td><span class="auto-cell">4.500</span></td><td><span class="auto-cell">4.000</span></td></tr><tr class=""><td><div class="mat-lbl">Decal nhựa mờ (PP)</div><div class="mat-sub">+1.500đ/tờ</div></td><td><span class="auto-cell">41.500</span></td><td><span class="auto-cell">31.500</span></td><td><span class="auto-cell">16.500</span></td><td><span class="auto-cell">10.500</span></td><td><span class="auto-cell">9.500</span></td><td><span class="auto-cell">8.700</span></td><td><span class="auto-cell">8.300</span></td><td><span class="auto-cell">7.800</span></td><td><span class="auto-cell">7.400</span></td><td><span class="auto-cell">7.000</span></td><td><span class="auto-cell">6.500</span></td><td><span class="auto-cell">6.000</span></td><td><span class="auto-cell">5.700</span></td><td><span class="auto-cell">5.500</span></td><td><span class="auto-cell">5.000</span></td></tr><tr class=""><td><div class="mat-lbl">Decal nhựa bóng (PVC)</div><div class="mat-sub">+2.000đ/tờ</div></td><td><span class="auto-cell">42.000</span></td><td><span class="auto-cell">32.000</span></td><td><span class="auto-cell">17.000</span></td><td><span class="auto-cell">11.000</span></td><td><span class="auto-cell">10.000</span></td><td><span class="auto-cell">9.200</span></td><td><span class="auto-cell">8.800</span></td><td><span class="auto-cell">8.300</span></td><td><span class="auto-cell">7.900</span></td><td><span class="auto-cell">7.500</span></td><td><span class="auto-cell">7.000</span></td><td><span class="auto-cell">6.500</span></td><td><span class="auto-cell">6.200</span></td><td><span class="auto-cell">6.000</span></td><td><span class="auto-cell">5.500</span></td></tr><tr class=""><td><div class="mat-lbl">Decal trong suốt</div><div class="mat-sub">+3.000đ/tờ</div></td><td><span class="auto-cell">43.000</span></td><td><span class="auto-cell">33.000</span></td><td><span class="auto-cell">18.000</span></td><td><span class="auto-cell">12.000</span></td><td><span class="auto-cell">11.000</span></td><td><span class="auto-cell">10.200</span></td><td><span class="auto-cell">9.800</span></td><td><span class="auto-cell">9.300</span></td><td><span class="auto-cell">8.900</span></td><td><span class="auto-cell">8.500</span></td><td><span class="auto-cell">8.000</span></td><td><span class="auto-cell">7.500</span></td><td><span class="auto-cell">7.200</span></td><td><span class="auto-cell">7.000</span></td><td><span class="auto-cell">6.500</span></td></tr><tr class=""><td><div class="mat-lbl">Decal bạc (Silver)</div><div class="mat-sub">+3.500đ/tờ</div></td><td><span class="auto-cell">43.500</span></td><td><span class="auto-cell">33.500</span></td><td><span class="auto-cell">18.500</span></td><td><span class="auto-cell">12.500</span></td><td><span class="auto-cell">11.500</span></td><td><span class="auto-cell">10.700</span></td><td><span class="auto-cell">10.300</span></td><td><span class="auto-cell">9.800</span></td><td><span class="auto-cell">9.400</span></td><td><span class="auto-cell">9.000</span></td><td><span class="auto-cell">8.500</span></td><td><span class="auto-cell">8.000</span></td><td><span class="auto-cell">7.700</span></td><td><span class="auto-cell">7.500</span></td><td><span class="auto-cell">7.000</span></td></tr><tr class=""><td><div class="mat-lbl">Decal 7 màu Hologram</div><div class="mat-sub">+3.000đ/tờ</div></td><td><span class="auto-cell">43.000</span></td><td><span class="auto-cell">33.000</span></td><td><span class="auto-cell">18.000</span></td><td><span class="auto-cell">12.000</span></td><td><span class="auto-cell">11.000</span></td><td><span class="auto-cell">10.200</span></td><td><span class="auto-cell">9.800</span></td><td><span class="auto-cell">9.300</span></td><td><span class="auto-cell">8.900</span></td><td><span class="auto-cell">8.500</span></td><td><span class="auto-cell">8.000</span></td><td><span class="auto-cell">7.500</span></td><td><span class="auto-cell">7.200</span></td><td><span class="auto-cell">7.000</span></td><td><span class="auto-cell">6.500</span></td></tr><tr class=""><td><div class="mat-lbl">Decal tem bể (Bảo hành)</div><div class="mat-sub">+20.000đ/tờ</div></td><td><span class="auto-cell">60.000</span></td><td><span class="auto-cell">50.000</span></td><td><span class="auto-cell">35.000</span></td><td><span class="auto-cell">29.000</span></td><td><span class="auto-cell">28.000</span></td><td><span class="auto-cell">27.200</span></td><td><span class="auto-cell">26.800</span></td><td><span class="auto-cell">26.300</span></td><td><span class="auto-cell">25.900</span></td><td><span class="auto-cell">25.500</span></td><td><span class="auto-cell">25.000</span></td><td><span class="auto-cell">24.500</span></td><td><span class="auto-cell">24.200</span></td><td><span class="auto-cell">24.000</span></td><td><span class="auto-cell">23.500</span></td></tr></tbody></table></div>
+        <div class="btn-row" style="margin-top:11px;">
+          <button class="btn btn-p btn-sm" onclick="DC.Config.savePricing()">💾 Lưu Bảng Giá</button>
+          <button class="btn btn-ghost btn-sm" onclick="DC.Config.addQtyCol()">➕ Thêm mức SL</button>
+          <button class="btn btn-red btn-sm" onclick="DC.Config.resetPricing()">↩ Reset</button>
+        </div>
+        <div class="save-msg" id="dc_priceSaveMsg" style="display: none;">✅ Đã lưu bảng giá!</div>
+      </div>
+
+      <!-- PHỤ PHÍ -->
+      <div class="st-panel" id="sp_fees">
+
+        <!-- NHÓM 1: Phụ phí vật liệu -->
+        <div id="matFeeSection">
+          <div class="fee-sec-hd">
+            <span class="fee-sec-ico">🎨</span>
+            <div><div class="fee-sec-ttl">Phụ phí vật liệu</div><div class="fee-sec-sub">Cộng thêm vào giấy thường (đ/tờ)</div></div>
+          </div>
+          <div class="fee-tbl-wrap"><table class="fee-tbl fee-tbl-mat"><thead><tr><th>Loại vật liệu</th><th>Phụ phí (đ/tờ)</th></tr></thead><tbody id="dc_matFees">
+        <tr><td><strong style="font-size:.8rem;color:var(--brand);">Decal giấy thường</strong></td>
+        <td><input type="number" id="dcmf_paper" value="0" min="0" step="100" onfocus="this.select()" oninput="DC.Config._liveMF()" disabled="" style="background:var(--surface2);color:var(--text3);"></td>
+        </tr>
+        <tr><td><strong style="font-size:.8rem;color:var(--brand);">Decal giấy Kraft</strong></td>
+        <td><input type="number" id="dcmf_kraft" value="500" min="0" step="100" onfocus="this.select()" oninput="DC.Config._liveMF()"></td>
+        </tr>
+        <tr><td><strong style="font-size:.8rem;color:var(--brand);">Decal nhựa mờ (PP)</strong></td>
+        <td><input type="number" id="dcmf_matte" value="1500" min="0" step="100" onfocus="this.select()" oninput="DC.Config._liveMF()"></td>
+        </tr>
+        <tr><td><strong style="font-size:.8rem;color:var(--brand);">Decal nhựa bóng (PVC)</strong></td>
+        <td><input type="number" id="dcmf_glossy" value="2000" min="0" step="100" onfocus="this.select()" oninput="DC.Config._liveMF()"></td>
+        </tr>
+        <tr><td><strong style="font-size:.8rem;color:var(--brand);">Decal trong suốt</strong></td>
+        <td><input type="number" id="dcmf_clear" value="3000" min="0" step="100" onfocus="this.select()" oninput="DC.Config._liveMF()"></td>
+        </tr>
+        <tr><td><strong style="font-size:.8rem;color:var(--brand);">Decal bạc (Silver)</strong></td>
+        <td><input type="number" id="dcmf_silver" value="3500" min="0" step="100" onfocus="this.select()" oninput="DC.Config._liveMF()"></td>
+        </tr>
+        <tr><td><strong style="font-size:.8rem;color:var(--brand);">Decal 7 màu Hologram</strong></td>
+        <td><input type="number" id="dcmf_7color" value="3000" min="0" step="100" onfocus="this.select()" oninput="DC.Config._liveMF()"></td>
+        </tr>
+        <tr><td><strong style="font-size:.8rem;color:var(--brand);">Decal tem bể (Bảo hành)</strong></td>
+        <td><input type="number" id="dcmf_destroy" value="20000" min="0" step="100" onfocus="this.select()" oninput="DC.Config._liveMF()"></td>
+        </tr></tbody></table></div>
+        </div>
+
+        <!-- NHÓM 2: Cán màng -->
+        <div class="fee-sec-hd" style="margin-top:14px;">
+          <span class="fee-sec-ico">✨</span>
+          <div><div class="fee-sec-ttl">Phụ phí cán màng</div><div class="fee-sec-sub">Tên · Cách tính · Giá · Min · Max</div></div>
+        </div>
+        <div class="fee-tbl-wrap">
+          <table class="fee-tbl fee-tbl-adv">
+            <thead><tr><th style="text-align:left;">Tên</th><th>Cách tính</th><th>Giá</th><th>Min (đ)</th><th>Max (đ)</th><th style="width:36px;"></th></tr></thead>
+            <tbody id="dc_lamFeeBody"><tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 10px;">
+            <span style="display:inline-block;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;font-size:.8rem;font-weight:600;color:var(--text3);">🔒 Không cán màng</span>
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <select onchange="DC.Config._setFeeCalcType('lam',0,this.value)" style="padding:4px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;font-weight:700;color:#1d4ed8;font-family:var(--font);background:#f8fafc;" disabled="">
+              <option value="per_sheet" selected="">đ / tờ</option>
+              <option value="per_unit">đ / tem</option>
+              <option value="pct">% tổng</option>
+              <option value="area">đ / cm²</option>
+            </select>
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="0" min="0" step="100" onchange="DC.Config._setFeePrice('lam',0,this.value)" onfocus="this.select()" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:700;text-align:right;font-family:var(--font);color:var(--brand);" disabled="">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="0" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMin('lam',0,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);" disabled="">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="0" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMax('lam',0,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);" disabled="">
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <span style="font-size:.65rem;color:var(--text3);background:#f1f5f9;padding:2px 6px;border-radius:4px;">Mặc định</span>
+          </td>
+        </tr><tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 10px;">
+            <input value="Cán mờ (Matte)" onchange="DC.Config._setFeeName('lam',1,this.value)" style="width:100%;min-width:120px;padding:5px 9px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:600;color:var(--text1);font-family:var(--font);background:var(--surface);">
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <select onchange="DC.Config._setFeeCalcType('lam',1,this.value)" style="padding:4px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;font-weight:700;color:#1d4ed8;font-family:var(--font);background:#f8fafc;">
+              <option value="per_sheet" selected="">đ / tờ</option>
+              <option value="per_unit">đ / tem</option>
+              <option value="pct">% tổng</option>
+              <option value="area">đ / cm²</option>
+            </select>
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="700" min="0" step="100" onchange="DC.Config._setFeePrice('lam',1,this.value)" onfocus="this.select()" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:700;text-align:right;font-family:var(--font);color:var(--brand);">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="20000" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMin('lam',1,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="0" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMax('lam',1,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);">
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <button onclick="DC.Config._removeFee('lam',1)" style="width:26px;height:26px;border:none;background:#fee2e2;color:var(--red);border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;">✕</button>
+          </td>
+        </tr><tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 10px;">
+            <input value="Cán bóng (Glossy)" onchange="DC.Config._setFeeName('lam',2,this.value)" style="width:100%;min-width:120px;padding:5px 9px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:600;color:var(--text1);font-family:var(--font);background:var(--surface);">
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <select onchange="DC.Config._setFeeCalcType('lam',2,this.value)" style="padding:4px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;font-weight:700;color:#1d4ed8;font-family:var(--font);background:#f8fafc;">
+              <option value="per_sheet" selected="">đ / tờ</option>
+              <option value="per_unit">đ / tem</option>
+              <option value="pct">% tổng</option>
+              <option value="area">đ / cm²</option>
+            </select>
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="700" min="0" step="100" onchange="DC.Config._setFeePrice('lam',2,this.value)" onfocus="this.select()" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:700;text-align:right;font-family:var(--font);color:var(--brand);">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="20000" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMin('lam',2,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="0" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMax('lam',2,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);">
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <button onclick="DC.Config._removeFee('lam',2)" style="width:26px;height:26px;border:none;background:#fee2e2;color:var(--red);border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;">✕</button>
+          </td>
+        </tr></tbody>
+          </table>
+        </div>
+        <div style="margin-bottom:4px;"><button class="btn btn-out btn-sm" onclick="DC.Config.addLamFee()">➕ Thêm loại cán màng</button></div>
+
+        <!-- NHÓM 3: Gia công -->
+        <div class="fee-sec-hd" style="margin-top:14px;">
+          <span class="fee-sec-ico">⚙️</span>
+          <div><div class="fee-sec-ttl">Phụ phí gia công</div><div class="fee-sec-sub">Ép kim · Data biến đổi · và các loại khác</div></div>
+        </div>
+        <div class="fee-tbl-wrap">
+          <table class="fee-tbl fee-tbl-adv">
+            <thead><tr><th style="text-align:left;">Tên</th><th>Cách tính</th><th>Giá</th><th>Min (đ)</th><th>Max (đ)</th><th style="width:36px;"></th></tr></thead>
+            <tbody id="dc_procFeeBody"><tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 10px;">
+            <span style="display:inline-block;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;font-size:.8rem;font-weight:600;color:var(--text3);">🔒 Không</span>
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <select onchange="DC.Config._setFeeCalcType('proc',0,this.value)" style="padding:4px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;font-weight:700;color:#1d4ed8;font-family:var(--font);background:#f8fafc;" disabled="">
+              <option value="per_sheet" selected="">đ / tờ</option>
+              <option value="per_unit">đ / tem</option>
+              <option value="pct">% tổng</option>
+              <option value="area">đ / cm²</option>
+            </select>
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="0" min="0" step="100" onchange="DC.Config._setFeePrice('proc',0,this.value)" onfocus="this.select()" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:700;text-align:right;font-family:var(--font);color:var(--brand);" disabled="">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="0" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMin('proc',0,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);" disabled="">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="0" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMax('proc',0,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);" disabled="">
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <span style="font-size:.65rem;color:var(--text3);background:#f1f5f9;padding:2px 6px;border-radius:4px;">Mặc định</span>
+          </td>
+        </tr><tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 10px;">
+            <input value="Ép kim (Hot foil)" onchange="DC.Config._setFeeName('proc',1,this.value)" style="width:100%;min-width:120px;padding:5px 9px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:600;color:var(--text1);font-family:var(--font);background:var(--surface);">
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <select onchange="DC.Config._setFeeCalcType('proc',1,this.value)" style="padding:4px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;font-weight:700;color:#7c3aed;font-family:var(--font);background:#f8fafc;">
+              <option value="per_sheet">đ / tờ</option>
+              <option value="per_unit">đ / tem</option>
+              <option value="pct">% tổng</option>
+              <option value="area" selected="">đ / cm²</option>
+            </select>
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="2.5" min="0" step="100" onchange="DC.Config._setFeePrice('proc',1,this.value)" onfocus="this.select()" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:700;text-align:right;font-family:var(--font);color:var(--brand);">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="300000" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMin('proc',1,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="0" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMax('proc',1,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);">
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <button onclick="DC.Config._removeFee('proc',1)" style="width:26px;height:26px;border:none;background:#fee2e2;color:var(--red);border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;">✕</button>
+          </td>
+        </tr><tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 10px;">
+            <input value="Data biến đổi – 1 vị trí" onchange="DC.Config._setFeeName('proc',2,this.value)" style="width:100%;min-width:120px;padding:5px 9px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:600;color:var(--text1);font-family:var(--font);background:var(--surface);">
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <select onchange="DC.Config._setFeeCalcType('proc',2,this.value)" style="padding:4px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;font-weight:700;color:#b45309;font-family:var(--font);background:#f8fafc;">
+              <option value="per_sheet">đ / tờ</option>
+              <option value="per_unit">đ / tem</option>
+              <option value="pct" selected="">% tổng</option>
+              <option value="area">đ / cm²</option>
+            </select>
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="25" min="0" step="1" onchange="DC.Config._setFeePrice('proc',2,this.value)" onfocus="this.select()" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:700;text-align:right;font-family:var(--font);color:var(--brand);">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="200000" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMin('proc',2,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="750000" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMax('proc',2,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);">
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <button onclick="DC.Config._removeFee('proc',2)" style="width:26px;height:26px;border:none;background:#fee2e2;color:var(--red);border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;">✕</button>
+          </td>
+        </tr><tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 10px;">
+            <input value="Data biến đổi – 2 vị trí" onchange="DC.Config._setFeeName('proc',3,this.value)" style="width:100%;min-width:120px;padding:5px 9px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:600;color:var(--text1);font-family:var(--font);background:var(--surface);">
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <select onchange="DC.Config._setFeeCalcType('proc',3,this.value)" style="padding:4px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;font-weight:700;color:#b45309;font-family:var(--font);background:#f8fafc;">
+              <option value="per_sheet">đ / tờ</option>
+              <option value="per_unit">đ / tem</option>
+              <option value="pct" selected="">% tổng</option>
+              <option value="area">đ / cm²</option>
+            </select>
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="35" min="0" step="1" onchange="DC.Config._setFeePrice('proc',3,this.value)" onfocus="this.select()" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:700;text-align:right;font-family:var(--font);color:var(--brand);">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="200000" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMin('proc',3,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="1000000" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMax('proc',3,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);">
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <button onclick="DC.Config._removeFee('proc',3)" style="width:26px;height:26px;border:none;background:#fee2e2;color:var(--red);border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;">✕</button>
+          </td>
+        </tr><tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 10px;">
+            <input value="Data biến đổi – Nhiều vị trí" onchange="DC.Config._setFeeName('proc',4,this.value)" style="width:100%;min-width:120px;padding:5px 9px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:600;color:var(--text1);font-family:var(--font);background:var(--surface);">
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <select onchange="DC.Config._setFeeCalcType('proc',4,this.value)" style="padding:4px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;font-weight:700;color:#b45309;font-family:var(--font);background:#f8fafc;">
+              <option value="per_sheet">đ / tờ</option>
+              <option value="per_unit">đ / tem</option>
+              <option value="pct" selected="">% tổng</option>
+              <option value="area">đ / cm²</option>
+            </select>
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="50" min="0" step="1" onchange="DC.Config._setFeePrice('proc',4,this.value)" onfocus="this.select()" style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:700;text-align:right;font-family:var(--font);color:var(--brand);">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="300000" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMin('proc',4,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);">
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="1500000" min="0" step="1000" placeholder="0" onchange="DC.Config._setFeeMax('proc',4,this.value)" onfocus="this.select()" style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);">
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <button onclick="DC.Config._removeFee('proc',4)" style="width:26px;height:26px;border:none;background:#fee2e2;color:var(--red);border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;">✕</button>
+          </td>
+        </tr></tbody>
+          </table>
+        </div>
+        <div style="margin-bottom:4px;"><button class="btn btn-out btn-sm" onclick="DC.Config.addProcFee()">➕ Thêm gia công</button></div>
+
+        <div class="btn-row" style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);">
+          <button class="btn btn-p btn-sm" onclick="DC.Config.saveFees()">💾 Lưu Phụ Phí</button>
+          <button class="btn btn-red btn-sm" onclick="DC.Config.resetFees()">↩ Reset</button>
+        </div>
+        <div class="save-msg" id="dc_feesSaveMsg">✅ Đã lưu phụ phí!</div>
+      </div>
+
+      <!-- GIẢM GIÁ ĐẠI LÝ -->
+      <div class="st-panel" id="sp_agency">
+        <div class="notice ok" style="margin-bottom:12px;">
+          <span>✅</span><span><strong>Giảm giá cố định cho đại lý</strong> – Áp 1 mức % thống nhất trên toàn bộ đơn hàng. Giá/tem giảm dần theo SL được đảm bảo bởi bảng giá cơ sở.</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--r-md);margin-bottom:14px;">
+          <div style="flex:1;">
+            <div style="font-size:.78rem;font-weight:700;color:var(--text2);margin-bottom:6px;">% Giảm giá đại lý</div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <input type="number" id="dc_ag_flat_pct" min="0" max="50" step="0.5" value="10" oninput="DC.Config._liveAgFlat()" style="width:100px;padding:10px 14px;border:2px solid var(--amber);background:#fffbeb;border-radius:var(--r-sm);font-size:1.4rem;font-weight:900;text-align:center;font-family:var(--font);color:var(--brand);">
+              <span style="font-size:1.4rem;font-weight:900;color:var(--brand);">%</span>
+              <span style="font-size:.8rem;color:var(--text3);">giảm trên tổng đơn (trước VAT)</span>
+            </div>
+          </div>
+          <div style="text-align:center;padding:12px 18px;background:linear-gradient(135deg,var(--brand),var(--brand-mid));border-radius:var(--r-md);color:#fff;min-width:80px;">
+            <div style="font-size:.68rem;font-weight:600;opacity:.8;margin-bottom:4px;">Hiện tại</div>
+            <div style="font-size:1.8rem;font-weight:900;" id="dc_ag_flat_preview">20%</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-p btn-sm" onclick="DC.Config.saveAgency()">💾 Lưu</button>
+          <button class="btn btn-red btn-sm" onclick="DC.Config.resetAgency()">↩ Reset (10%)</button>
+        </div>
+        <div class="save-msg" id="dc_agencySaveMsg" style="display: none;">✅ Đã lưu!</div>
+      </div>
+
+      <!-- MỐC THAM CHIẾU -->
+      <div class="st-panel" id="sp_refqtys">
+        <div class="notice info" style="margin-bottom:12px;">
+          <span>💡</span><span>Các mốc số lượng này sẽ hiển thị trong bảng tham chiếu của báo giá.</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <div class="fg" style="flex:1;">
+            <label>Thêm mốc số lượng mới</label>
+            <input type="number" id="dc_newRefQty" min="1" step="1" placeholder="VD: 500, 1000, 5000...">
+          </div>
+          <button class="btn btn-out btn-sm" style="align-self:flex-end;" onclick="DC.Config.addRefQty()">➕ Thêm</button>
+        </div>
+        <div id="dc_refQtyList" style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;padding:10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);min-height:44px;"><span style="display:inline-flex;align-items:center;gap:5px;background:#dbeafe;border:1px solid #93c5fd;border-radius:20px;padding:5px 11px;font-size:.82rem;font-weight:700;color:var(--brand);">
+          100 tem
+          <button onclick="DC.Config.removeRefQty(100)" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:.8rem;font-weight:900;padding:0;line-height:1;margin-left:1px;">✕</button>
+        </span><span style="display:inline-flex;align-items:center;gap:5px;background:#dbeafe;border:1px solid #93c5fd;border-radius:20px;padding:5px 11px;font-size:.82rem;font-weight:700;color:var(--brand);">
+          200 tem
+          <button onclick="DC.Config.removeRefQty(200)" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:.8rem;font-weight:900;padding:0;line-height:1;margin-left:1px;">✕</button>
+        </span><span style="display:inline-flex;align-items:center;gap:5px;background:#dbeafe;border:1px solid #93c5fd;border-radius:20px;padding:5px 11px;font-size:.82rem;font-weight:700;color:var(--brand);">
+          300 tem
+          <button onclick="DC.Config.removeRefQty(300)" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:.8rem;font-weight:900;padding:0;line-height:1;margin-left:1px;">✕</button>
+        </span><span style="display:inline-flex;align-items:center;gap:5px;background:#dbeafe;border:1px solid #93c5fd;border-radius:20px;padding:5px 11px;font-size:.82rem;font-weight:700;color:var(--brand);">
+          500 tem
+          <button onclick="DC.Config.removeRefQty(500)" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:.8rem;font-weight:900;padding:0;line-height:1;margin-left:1px;">✕</button>
+        </span><span style="display:inline-flex;align-items:center;gap:5px;background:#dbeafe;border:1px solid #93c5fd;border-radius:20px;padding:5px 11px;font-size:.82rem;font-weight:700;color:var(--brand);">
+          1.000 tem
+          <button onclick="DC.Config.removeRefQty(1000)" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:.8rem;font-weight:900;padding:0;line-height:1;margin-left:1px;">✕</button>
+        </span><span style="display:inline-flex;align-items:center;gap:5px;background:#dbeafe;border:1px solid #93c5fd;border-radius:20px;padding:5px 11px;font-size:.82rem;font-weight:700;color:var(--brand);">
+          2.000 tem
+          <button onclick="DC.Config.removeRefQty(2000)" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:.8rem;font-weight:900;padding:0;line-height:1;margin-left:1px;">✕</button>
+        </span><span style="display:inline-flex;align-items:center;gap:5px;background:#dbeafe;border:1px solid #93c5fd;border-radius:20px;padding:5px 11px;font-size:.82rem;font-weight:700;color:var(--brand);">
+          3.000 tem
+          <button onclick="DC.Config.removeRefQty(3000)" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:.8rem;font-weight:900;padding:0;line-height:1;margin-left:1px;">✕</button>
+        </span><span style="display:inline-flex;align-items:center;gap:5px;background:#dbeafe;border:1px solid #93c5fd;border-radius:20px;padding:5px 11px;font-size:.82rem;font-weight:700;color:var(--brand);">
+          5.000 tem
+          <button onclick="DC.Config.removeRefQty(5000)" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:.8rem;font-weight:900;padding:0;line-height:1;margin-left:1px;">✕</button>
+        </span><span style="display:inline-flex;align-items:center;gap:5px;background:#dbeafe;border:1px solid #93c5fd;border-radius:20px;padding:5px 11px;font-size:.82rem;font-weight:700;color:var(--brand);">
+          10.000 tem
+          <button onclick="DC.Config.removeRefQty(10000)" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:.8rem;font-weight:900;padding:0;line-height:1;margin-left:1px;">✕</button>
+        </span><span style="display:inline-flex;align-items:center;gap:5px;background:#dbeafe;border:1px solid #93c5fd;border-radius:20px;padding:5px 11px;font-size:.82rem;font-weight:700;color:var(--brand);">
+          15.000 tem
+          <button onclick="DC.Config.removeRefQty(15000)" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:.8rem;font-weight:900;padding:0;line-height:1;margin-left:1px;">✕</button>
+        </span><span style="display:inline-flex;align-items:center;gap:5px;background:#dbeafe;border:1px solid #93c5fd;border-radius:20px;padding:5px 11px;font-size:.82rem;font-weight:700;color:var(--brand);">
+          20.000 tem
+          <button onclick="DC.Config.removeRefQty(20000)" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:.8rem;font-weight:900;padding:0;line-height:1;margin-left:1px;">✕</button>
+        </span></div>
+        <div class="btn-row">
+          <button class="btn btn-p btn-sm" onclick="DC.Config.saveRefQtys()">💾 Lưu</button>
+          <button class="btn btn-red btn-sm" onclick="DC.Config.resetRefQtys()">↩ Reset</button>
+        </div>
+        <div class="save-msg" id="dc_refQtysSaveMsg">✅ Đã lưu mốc tham chiếu!</div>
+      </div>
+
+      <!-- ĐỒNG BỘ CÀI ĐẶT -->
+      <!-- GỘP NỘI DUNG SETTINGS -->
+      <div class="st-panel" id="sp_gopnd">
+        <div class="notice ok" style="margin-bottom:8px;"><span>✅</span><span><strong>Gộp mẫu cùng kích thước</strong> – phụ phí % tăng thêm khi khách in nhiều mẫu khác nhau cùng kích thước trong 1 đơn. Cấu hình nhãn và % tại đây.</span></div>
+        <div class="notice info" style="margin-bottom:14px;font-size:.77rem;"><span>💡</span><span>Ngoài form, khách chỉ bấm chọn nhãn (không hiện %). % tăng tự động áp vào giá cuối.</span></div>
+        <div class="fee-tbl-wrap" style="margin-bottom:12px;">
+          <table class="fee-tbl" style="width:100%;">
+            <thead><tr><th>#</th><th>Nhãn hiển thị</th><th>Min ND</th><th>Max ND</th><th>% Tăng</th><th></th></tr></thead>
+            <tbody id="dc_gopnd_cfg_body">
+        <tr>
+          <td>1</td>
+          <td><input value="2 mẫu" onchange="gopNdTiers[0].label=this.value;DC.renderGopNdBtns();" style="width:130px;padding:4px 8px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;font-family:var(--font);"></td>
+          <td><input type="number" min="1" step="1" value="2" onchange="gopNdTiers[0].min=+this.value" style="width:60px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;text-align:center;font-family:var(--font);"></td>
+          <td><input type="number" min="1" step="1" value="2" onchange="gopNdTiers[0].max=+this.value" style="width:60px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;text-align:center;font-family:var(--font);"></td>
+          <td><input type="number" min="0" max="200" step="1" value="10" onchange="gopNdTiers[0].pct=+this.value" style="width:65px;padding:4px 6px;border:1.5px solid var(--amber);background:#fffbeb;border-radius:5px;font-size:.84rem;font-weight:700;text-align:center;font-family:var(--font);color:var(--brand);">%</td>
+          <td><button onclick="DC.Config.removeGopNdTier(0)" style="width:24px;height:24px;border:none;background:#fee2e2;color:var(--red);border-radius:5px;cursor:pointer;font-size:.78rem;font-weight:900;">✕</button></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><input value="3–5 mẫu" onchange="gopNdTiers[1].label=this.value;DC.renderGopNdBtns();" style="width:130px;padding:4px 8px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;font-family:var(--font);"></td>
+          <td><input type="number" min="1" step="1" value="3" onchange="gopNdTiers[1].min=+this.value" style="width:60px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;text-align:center;font-family:var(--font);"></td>
+          <td><input type="number" min="1" step="1" value="5" onchange="gopNdTiers[1].max=+this.value" style="width:60px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;text-align:center;font-family:var(--font);"></td>
+          <td><input type="number" min="0" max="200" step="1" value="15" onchange="gopNdTiers[1].pct=+this.value" style="width:65px;padding:4px 6px;border:1.5px solid var(--amber);background:#fffbeb;border-radius:5px;font-size:.84rem;font-weight:700;text-align:center;font-family:var(--font);color:var(--brand);">%</td>
+          <td><button onclick="DC.Config.removeGopNdTier(1)" style="width:24px;height:24px;border:none;background:#fee2e2;color:var(--red);border-radius:5px;cursor:pointer;font-size:.78rem;font-weight:900;">✕</button></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><input value="6–10 mẫu" onchange="gopNdTiers[2].label=this.value;DC.renderGopNdBtns();" style="width:130px;padding:4px 8px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;font-family:var(--font);"></td>
+          <td><input type="number" min="1" step="1" value="6" onchange="gopNdTiers[2].min=+this.value" style="width:60px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;text-align:center;font-family:var(--font);"></td>
+          <td><input type="number" min="1" step="1" value="10" onchange="gopNdTiers[2].max=+this.value" style="width:60px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;text-align:center;font-family:var(--font);"></td>
+          <td><input type="number" min="0" max="200" step="1" value="20" onchange="gopNdTiers[2].pct=+this.value" style="width:65px;padding:4px 6px;border:1.5px solid var(--amber);background:#fffbeb;border-radius:5px;font-size:.84rem;font-weight:700;text-align:center;font-family:var(--font);color:var(--brand);">%</td>
+          <td><button onclick="DC.Config.removeGopNdTier(2)" style="width:24px;height:24px;border:none;background:#fee2e2;color:var(--red);border-radius:5px;cursor:pointer;font-size:.78rem;font-weight:900;">✕</button></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><input value="11–20" onchange="gopNdTiers[3].label=this.value;DC.renderGopNdBtns();" style="width:130px;padding:4px 8px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;font-family:var(--font);"></td>
+          <td><input type="number" min="1" step="1" value="11" onchange="gopNdTiers[3].min=+this.value" style="width:60px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;text-align:center;font-family:var(--font);"></td>
+          <td><input type="number" min="1" step="1" value="20" onchange="gopNdTiers[3].max=+this.value" style="width:60px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;text-align:center;font-family:var(--font);"></td>
+          <td><input type="number" min="0" max="200" step="1" value="30" onchange="gopNdTiers[3].pct=+this.value" style="width:65px;padding:4px 6px;border:1.5px solid var(--amber);background:#fffbeb;border-radius:5px;font-size:.84rem;font-weight:700;text-align:center;font-family:var(--font);color:var(--brand);">%</td>
+          <td><button onclick="DC.Config.removeGopNdTier(3)" style="width:24px;height:24px;border:none;background:#fee2e2;color:var(--red);border-radius:5px;cursor:pointer;font-size:.78rem;font-weight:900;">✕</button></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><input value="21–50" onchange="gopNdTiers[4].label=this.value;DC.renderGopNdBtns();" style="width:130px;padding:4px 8px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;font-family:var(--font);"></td>
+          <td><input type="number" min="1" step="1" value="21" onchange="gopNdTiers[4].min=+this.value" style="width:60px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;text-align:center;font-family:var(--font);"></td>
+          <td><input type="number" min="1" step="1" value="50" onchange="gopNdTiers[4].max=+this.value" style="width:60px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;text-align:center;font-family:var(--font);"></td>
+          <td><input type="number" min="0" max="200" step="1" value="35" onchange="gopNdTiers[4].pct=+this.value" style="width:65px;padding:4px 6px;border:1.5px solid var(--amber);background:#fffbeb;border-radius:5px;font-size:.84rem;font-weight:700;text-align:center;font-family:var(--font);color:var(--brand);">%</td>
+          <td><button onclick="DC.Config.removeGopNdTier(4)" style="width:24px;height:24px;border:none;background:#fee2e2;color:var(--red);border-radius:5px;cursor:pointer;font-size:.78rem;font-weight:900;">✕</button></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><input value="51–100" onchange="gopNdTiers[5].label=this.value;DC.renderGopNdBtns();" style="width:130px;padding:4px 8px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;font-family:var(--font);"></td>
+          <td><input type="number" min="1" step="1" value="51" onchange="gopNdTiers[5].min=+this.value" style="width:60px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;text-align:center;font-family:var(--font);"></td>
+          <td><input type="number" min="1" step="1" value="100" onchange="gopNdTiers[5].max=+this.value" style="width:60px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;text-align:center;font-family:var(--font);"></td>
+          <td><input type="number" min="0" max="200" step="1" value="40" onchange="gopNdTiers[5].pct=+this.value" style="width:65px;padding:4px 6px;border:1.5px solid var(--amber);background:#fffbeb;border-radius:5px;font-size:.84rem;font-weight:700;text-align:center;font-family:var(--font);color:var(--brand);">%</td>
+          <td><button onclick="DC.Config.removeGopNdTier(5)" style="width:24px;height:24px;border:none;background:#fee2e2;color:var(--red);border-radius:5px;cursor:pointer;font-size:.78rem;font-weight:900;">✕</button></td>
+        </tr></tbody>
+          </table>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-p btn-sm" onclick="DC.Config.saveGopNd()">💾 Lưu</button>
+          <button class="btn btn-out btn-sm" onclick="DC.Config.addGopNdTier()">➕ Thêm bậc</button>
+          <button class="btn btn-red btn-sm" onclick="DC.Config.resetGopNd()">↩ Reset</button>
+        </div>
+        <div class="save-msg" id="dc_gopndSaveMsg" style="display:none;">✅ Đã lưu!</div>
+      </div>
+
+      <div class="st-panel active" id="sp_sync">
+        <div class="notice info" style="margin-bottom:14px;">
+          <span>ℹ️</span><span>Xuất file HTML (kèm cài đặt nhúng) để gửi cho nhân viên — mở lên dùng ngay. Hoặc xuất/nhập JSON để backup &amp; khôi phục.</span>
+        </div>
+
+        <div class="st-sec">⭐ Lưu Làm Mặc Định</div>
+        <div style="background:linear-gradient(135deg,#fffbeb,#fef9c3);border:1.5px solid #fde68a;border-radius:var(--r-md);padding:14px 16px;margin-bottom:12px;">
+          <div style="font-size:.82rem;color:#78350f;margin-bottom:10px;line-height:1.5;">
+            Lưu toàn bộ cài đặt hiện tại làm <strong>mặc định cá nhân</strong>. Khi bấm <strong>↩ Reset</strong> ở bất kỳ tab nào, hệ thống sẽ khôi phục về đây thay vì về factory default.
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="SYNC._doSaveDefault()" style="background:linear-gradient(135deg,#d97706,#b45309);color:#fff;border:none;height:36px;padding:0 16px;font-size:.85rem;font-weight:700;box-shadow:0 2px 8px rgba(180,83,9,.3);">
+              ⭐ Lưu làm mặc định &amp; Xuất HTML
+            </button>
+            <span id="dc_defaultSavedAt" style="font-size:.72rem;color:#92400e;">Đã lưu lúc 10:13:03</span>
+          </div>
+          <div class="save-msg" id="syncDefaultMsg" style="margin-top: 8px; display: none;">✅ Đã lưu mặc định &amp; tải file HTML!</div>
+        </div>
+
+        <div class="st-sec">📦 Xuất File HTML</div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px 16px;margin-bottom:12px;">
+          <div style="font-size:.82rem;color:var(--text2);margin-bottom:10px;">Tạo file HTML mới với toàn bộ bảng giá, phụ phí và cài đặt nhúng sẵn. Gửi cho nhân viên — mở lên dùng ngay, không cần cài đặt lại.</div>
+          <button class="btn btn-p btn-sm" onclick="SYNC.exportHTML(()=&gt;APP.showMsg('syncHtmlMsg'))">📦 Xuất File HTML (kèm cài đặt)</button>
+          <div class="save-msg" id="syncHtmlMsg" style="margin-top:8px;">✅ Đã tải file HTML!</div>
+        </div>
+
+        <div class="st-sec">📤 Xuất / 📥 Nhập JSON</div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px 16px;">
+          <div style="font-size:.82rem;color:var(--text2);margin-bottom:10px;">Xuất file JSON nhỏ gọn để backup hoặc nhập vào máy khác đang mở file Decal.</div>
+          <div class="btn-row">
+            <button class="btn btn-out btn-sm" onclick="SYNC.exportJSON()">📤 Xuất JSON</button>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              📥 Nhập JSON
+              <input type="file" accept=".json" style="display:none;" onchange="SYNC.importJSON(this,()=&gt;APP.showMsg('syncJsonMsg'),msg=&gt;{document.getElementById('syncJsonErr').style.display='flex';document.getElementById('syncJsonErrTxt').textContent=msg;})">
+            </label>
+          </div>
+          <div class="save-msg" id="syncJsonMsg" style="margin-top:8px;">✅ Đã nhập cài đặt! Đang tải lại...</div>
+          <div class="notice warn" id="syncJsonErr" style="display:none;margin-top:8px;"><span>⚠️</span><span id="syncJsonErrTxt"></span></div>
+        </div>
+      </div>
+
+    </div><!-- end modal-body -->
+  </div>
+</div>
+
+<!-- ── html2canvas ── -->
+<script id="__cfg_DECAL__" type="application/json">{"_version":"v4.0","_module":"DECAL","_exported":"2026-05-19T03:13:03.405Z","dc_base":"{\"1\":40000,\"5\":30000,\"10\":15000,\"50\":9000,\"100\":8000,\"200\":7200,\"300\":6800,\"500\":6300,\"700\":5900,\"1000\":5500,\"2000\":5000,\"3000\":4500,\"5000\":4200,\"10000\":4000,\"20000\":3500}","dc_ag_pct":"20","dc_cm":"fixed","dc_pm":"\"auto\"","brand_cfg":"{\"name\":\"BÁO GIÁ DECAL TEM NHÃN FASTPRINT \",\"abbr\":\"RR\",\"tagline\":\"Hệ thống báo giá in ấn chuyên nghiệp\",\"address\":\"38CT Tam Đảo, Phườnng Hòa Hưng, TP.HCM\",\"phone\":\"0888 368 478 - 0949 44 99 14\"}","show_internal":"0","show_sheet_info":"1","dc_custLock":"\"none\""}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+/* ══ PRE-INIT RAM STORE ══
+   Khởi tạo window._S (bộ nhớ RAM) và nạp embedded config (nếu có) vào _S
+   TRƯỚC KHI bất kỳ module nào chạy — đảm bảo APP.load() đọc đúng dữ liệu.
+   Không dùng localStorage / sessionStorage / IndexedDB.                    */
+(function(){
+  window._S = {};
+  try{
+    var t = document.getElementById('__cfg_DECAL__');
+    if(t && t.textContent && t.textContent.trim()){
+      var e = JSON.parse(t.textContent);
+      if(e && typeof e === 'object'){
+        Object.keys(e).forEach(function(k){
+          if(k.charAt(0) !== '_') window._S[k] = e[k];
+        });
+      }
+    }
+  }catch(err){}
+})();
+</script>
+<script>
+/* ════════════════════════════════════════
+   APP
+════════════════════════════════════════ */
+const APP=(()=>{
+  const load=(k,def)=>{try{const v=window._S[k];return v!==undefined?JSON.parse(v):def;}catch{return def;}};
+  const save=(k,v)=>{try{window._S[k]=JSON.stringify(v);}catch{}};
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const showMsg=(id,dur=2200)=>{const e=document.getElementById(id);if(!e)return;e.style.display='block';setTimeout(()=>e.style.display='none',dur);};
+  let _seq=parseInt(window._S['riro_seq']||'0');
+  const genCode=(pfx='BG')=>{_seq++;window._S['riro_seq']=String(_seq);return`${pfx}-${new Date().getFullYear().toString().slice(-2)}${String(new Date().getMonth()+1).padStart(2,'0')}-${String(_seq).padStart(4,'0')}`;};
+  return{load,save,set,showMsg,genCode};
+})();
+window.APP=APP;
+
+/* ════════════════════════════════════════
+   AUTH
+════════════════════════════════════════ */
+const AUTH=(()=>{
+  const DEF='999999';
+  let _cb=null;
+  function openSettings(){
+    document.getElementById('pwInput').value='';
+    document.getElementById('pwError').style.display='none';
+    document.getElementById('pwOv').classList.add('open');
+  }
+  function check(){
+    const pw=document.getElementById('pwInput').value;
+    const stored=window._S['riro_pw']||DEF;
+    if(pw===stored){
+      document.getElementById('pwOv').classList.remove('open');
+      document.getElementById('settingsOv').classList.add('open');
+      DC.Config.renderAll();
+      updateCalcMethodUI();
+      DC.syncDisplayCfg();
+      switchST('brand',document.getElementById('stb_brand'));
+      BRAND.reinit();
+    } else {
+      document.getElementById('pwError').style.display='flex';
+    }
+  }
+  function cancel(){document.getElementById('pwOv').classList.remove('open');}
+  function changePass(){
+    const cur=document.getElementById('pw_cur').value;
+    const nw=document.getElementById('pw_new').value;
+    const cfm=document.getElementById('pw_cfm').value;
+    const stored=window._S['riro_pw']||DEF;
+    const err=document.getElementById('passErrMsg');
+    const etx=document.getElementById('passErrTxt');
+    err.style.display='none';
+    if(cur!==stored){etx.textContent='Mật khẩu hiện tại không đúng!';err.style.display='flex';return;}
+    if(nw.length<4){etx.textContent='Mật khẩu mới phải có ít nhất 4 ký tự!';err.style.display='flex';return;}
+    if(nw!==cfm){etx.textContent='Xác nhận mật khẩu không khớp!';err.style.display='flex';return;}
+    window._S['riro_pw']=nw;
+    ['pw_cur','pw_new','pw_cfm'].forEach(id=>document.getElementById(id).value='');
+    APP.showMsg('passSaveMsg');
+  }
+  return{openSettings,check,cancel,changePass};
+})();
+window.AUTH=AUTH;
+
+function openSettings(){AUTH.openSettings();}
+function closeSettings(){document.getElementById('settingsOv').classList.remove('open');}
+
+function _syncToggleUI(){
+  const on=window._S['show_internal']!=='0';
+  const cb=document.getElementById('toggleInternal');
+  const track=document.getElementById('toggleTrack');
+  const thumb=document.getElementById('toggleThumb');
+  if(cb)cb.checked=on;
+  if(track)track.style.background=on?'var(--brand)':'#cbd5e1';
+  if(thumb)thumb.style.left=on?'23px':'3px';
+  const strip=document.getElementById('dc_internalStrip');
+  if(strip)strip.style.display=on?'':'none';
+}
+function _syncSheetInfoUI(){
+  // Mặc định bật (undefined → '1')
+  if(window._S['show_sheet_info']===undefined) window._S['show_sheet_info']='1';
+  const on=window._S['show_sheet_info']==='1';
+  const cb=document.getElementById('toggleSheetInfo');
+  const track=document.getElementById('sheetInfoTrack');
+  const thumb=document.getElementById('sheetInfoThumb');
+  if(cb){cb.checked=on;}
+  if(track)track.style.background=on?'var(--brand)':'#cbd5e1';
+  if(thumb)thumb.style.left=on?'23px':'3px';
+  // Hiện khi bật; ẩn khi tắt (JS calc() sẽ tự quyết thêm điều kiện có data)
+  const box=document.getElementById('dc_sheetInfoMini');
+  if(box) box.style.display=on?'':'none';
+}
+function _syncHidePriceUI(){
+  const hide=window._S['hide_price']==='1';
+  const cb=document.getElementById('toggleHidePrice');
+  const track=document.getElementById('hidePriceTrack');
+  const thumb=document.getElementById('hidePriceThumb');
+  if(cb)cb.checked=hide;
+  if(track)track.style.background=hide?'var(--amber)':'#cbd5e1';
+  if(thumb)thumb.style.left=hide?'23px':'3px';
+  // Ẩn/hiện toàn bộ khung price-display
+  const pd=document.getElementById('dc_priceDisplay');
+  if(pd)pd.style.display=hide?'none':'';
+}
+
+const ST_PANELS=['brand','method','sheet','pricing','fees','agency','refqtys','gopnd','sync'];
+function updateCalcMethodUI(){
+  const m=DC.getDisplayCfg?DC.getDisplayCfg().calcMethod||'interp':'interp';
+  document.querySelectorAll('.cm-opt').forEach(e=>e.classList.remove('active'));
+  const active=document.getElementById(m==='fixed'?'cm_fixed':'cm_interp');
+  if(active)active.classList.add('active');
+  const desc=document.getElementById('cm_desc');
+  if(desc)desc.innerHTML=m==='fixed'?'<strong>Mốc cố định:</strong> Lấy mốc cao nhất không vượt số tờ.':'<strong>Nội suy tuyến tính:</strong> Giá trơn giữa 2 mốc, chính xác.';
+}
+function switchST(tab,btn){
+  ST_PANELS.forEach(p=>{
+    document.getElementById('sp_'+p).classList.remove('active');
+    const b=document.getElementById('stb_'+p);
+    if(b)b.classList.remove('active');
+  });
+  document.getElementById('sp_'+tab).classList.add('active');
+  btn.classList.add('active');
+  if(tab==='sheet')DC.Config.renderSheetTable();
+  if(tab==='pricing')DC.Config.renderPricingTable();
+  if(tab==='fees')DC.Config.renderFeeGrids();
+  if(tab==='agency')DC.Config.renderTiers();
+  if(tab==='method'){updateCalcMethodUI();DC.syncDisplayCfg();}
+  if(tab==='refqtys')DC.Config.renderRefQtys();
+  if(tab==='gopnd')DC.Config.renderGopNdCfg();
+}
+
+/* ════════════════════════════════════════
+   BRAND
+════════════════════════════════════════ */
+const BRAND=(()=>{
+  const DEF={name:'RIRO PRINT',abbr:'RP',tagline:'Hệ thống báo giá in ấn chuyên nghiệp',address:'61 Phạm Thanh, P. Đạo Thạnh, Đồng Tháp',phone:'08.1234.3639 – 082.974.0168 – 0334.642.639'};
+  let cfg=APP.load('brand_cfg',DEF);
+  function apply(){
+    document.getElementById('topName').textContent=cfg.name;
+    document.getElementById('topTagline').textContent=cfg.tagline;
+    document.getElementById('pageTitle').textContent=cfg.name+' – Báo Giá Decal Tem Nhãn';
+    document.getElementById('bf_name').value=cfg.name;
+    document.getElementById('bf_tagline').value=cfg.tagline;
+    const _bfa=document.getElementById('bf_address');if(_bfa)_bfa.value=cfg.address||'';
+    const _bfp=document.getElementById('bf_phone');if(_bfp)_bfp.value=cfg.phone||'';
+    // Sync toggle states
+    _syncSheetInfoUI();
+    _syncHidePriceUI();
+    preview();
+    // Đã có applyCustLock() gọi sau apply() — chạy lại nếu DOM sẵn sàng
+    if(document.getElementById('dc_custType'))applyCustLock();
+  }
+  function preview(){
+    const n=document.getElementById('bf_name').value||'RIRO PRINT';
+    const t=document.getElementById('bf_tagline').value||'';
+    document.getElementById('prevName').textContent=n;
+    document.getElementById('prevLogo').textContent=(n.split(' ').map(w=>w[0]).join('').slice(0,2)||'RP').toUpperCase();
+    document.getElementById('prevTagline').textContent=t;
+  }
+  function save(){
+    cfg.name=document.getElementById('bf_name').value.trim()||'RIRO PRINT';
+    cfg.tagline=document.getElementById('bf_tagline').value.trim()||'';
+    cfg.address=document.getElementById('bf_address')?.value.trim()||'';
+    cfg.phone=document.getElementById('bf_phone')?.value.trim()||'';
+    APP.save('brand_cfg',cfg);apply();APP.showMsg('brandSaveMsg');
+  }
+  function toggleInternal(on){window._S['show_internal']=on?'1':'0';_syncToggleUI();}
+  function toggleHidePrice(on){window._S['hide_price']=on?'1':'0';_syncHidePriceUI();}
+  function toggleSheetInfo(on){window._S['show_sheet_info']=on?'1':'0';_syncSheetInfoUI();}
+  // ── KHOÁ LOẠI KHÁCH HÀNG ──
+  function applyCustLock(){
+    const lockVal=APP.load('dc_custLock','none');
+    const sel=document.getElementById('dc_custType');
+    const badge=document.getElementById('custLockBadge');
+    const cfgSel=document.getElementById('cfg_custLock');
+    if(cfgSel)cfgSel.value=lockVal;
+    if(lockVal==='none'){
+      if(sel){sel.disabled=false;sel.style.opacity='';sel.style.cursor='';}
+      if(badge)badge.style.display='none';
+    } else {
+      if(sel){sel.value=lockVal;sel.disabled=true;sel.style.opacity='0.75';sel.style.cursor='not-allowed';}
+      if(badge)badge.style.display='';
+      // Trigger recalc nếu DC đã init (dùng window.DC để tránh TDZ với const DC)
+      if(window.DC&&window.DC.onCustChange)window.DC.onCustChange();
+    }
+  }
+  function saveCustLock(){
+    const cfgSel=document.getElementById('cfg_custLock');
+    if(!cfgSel)return;
+    APP.save('dc_custLock',cfgSel.value);
+    applyCustLock();
+    APP.showMsg('custLockSaveMsg');
+  }
+  function reset(){cfg=JSON.parse(JSON.stringify(DEF));APP.save('brand_cfg',cfg);apply();}
+  function reinit(){
+    cfg=APP.load('brand_cfg',DEF);
+    document.getElementById('bf_name').value=cfg.name;
+    document.getElementById('bf_tagline').value=cfg.tagline;
+    const _bfa=document.getElementById('bf_address');if(_bfa)_bfa.value=cfg.address||'';
+    const _bfp=document.getElementById('bf_phone');if(_bfp)_bfp.value=cfg.phone||'';
+    preview();
+    applyCustLock();
+  }
+  apply();
+  applyCustLock();
+  // Init Gộp Nội Dung buttons on load
+  setTimeout(()=>{if(window.DC&&DC.renderGopNdBtns)DC.renderGopNdBtns();},100);
+  return{preview,save,reset,toggleInternal,toggleHidePrice,toggleSheetInfo,reinit,saveCustLock,applyCustLock};
+})();
+window.BRAND=BRAND;
+
+/* ════════════════════════════════════════
+   FORMAT HELPERS
+════════════════════════════════════════ */
+function fmtMoney(v){if(v==null||isNaN(v))return'—';return Math.round(v).toLocaleString('vi-VN')+'đ';}
+function fmtTotal(v){if(v==null||isNaN(v))return'—';return Math.round(v).toLocaleString('vi-VN')+'đ';}
+
+/* ════════════════════════════════════════
+   MODULE DC – DECAL TEM NHÃN
+════════════════════════════════════════ */
+const DC=(()=>{
+  const MAT_KEYS=['paper','kraft','matte','glossy','clear','silver','7color','destroy'];
+  let MAT={paper:'Decal giấy thường',kraft:'Decal giấy Kraft',matte:'Decal nhựa mờ (PP)',glossy:'Decal nhựa bóng (PVC)',clear:'Decal trong suốt',silver:'Decal bạc (Silver)','7color':'Decal 7 màu Hologram',destroy:'Decal tem bể (Bảo hành)'};
+  const SHAPE={circle:'Tròn / Hình đặc biệt',rect:'Vuông / Chữ nhật'};
+  const SHEET_MARGIN=10;
+  const STD_QTYS=[1,5,10,50,100,200,300,500,700,1000,2000,3000,5000,10000,20000];
+  const DEF_REF_QTYS=[100,200,300,500,1000,2000,3000,5000,10000,15000,20000];
+
+  const DEF_BASE={1:40000,5:30000,10:18000,50:9000,100:7500,200:7000,300:6800,500:6500,700:6200,1000:6000,2000:5500,3000:5000,5000:4000,10000:3500,20000:3000};
+  const DEF_MAT_FEES={paper:0,kraft:500,matte:1500,glossy:2000,clear:3000,silver:3500,'7color':3000,destroy:20000};
+  const DEF_MANUAL={};
+  Object.keys({paper:'',kraft:'',matte:'',glossy:'',clear:'',silver:'','7color':'',destroy:''}).forEach(k=>{
+    DEF_MANUAL[k]={};STD_QTYS.forEach(q=>{DEF_MANUAL[k][q]=(DEF_BASE[q]||3000)+(DEF_MAT_FEES[k]||0);});
+  });
+  const DEF_LAM_FEES=[
+    {id:'none',name:'Không cán màng',calcType:'per_sheet',price:0,min:0,max:0},
+    {id:'matte_lam',name:'Cán mờ (Matte)',calcType:'per_sheet',price:700,min:20000,max:0},
+    {id:'glossy_lam',name:'Cán bóng (Glossy)',calcType:'per_sheet',price:700,min:20000,max:0},
+  ];
+  const DEF_PROC_FEES=[
+    {id:'none',name:'Không',calcType:'per_sheet',price:0,min:0,max:0},
+    {id:'foil',name:'Ép kim (Hot foil)',calcType:'area',price:2.5,min:300000,max:0},
+    {id:'vardata1',name:'Data biến đổi – 1 vị trí',calcType:'pct',price:25,min:200000,max:750000},
+    {id:'vardata2',name:'Data biến đổi – 2 vị trí',calcType:'pct',price:35,min:200000,max:1000000},
+    {id:'vardataM',name:'Data biến đổi – Nhiều vị trí',calcType:'pct',price:50,min:300000,max:1500000},
+  ];
+  // AGENCY DISCOUNT: 1 mức % cố định áp toàn bộ đơn. enforceMonotonic lo việc giá không đảo.
+  const DEF_AGENCY_PCT=10; // % mặc định
+  const DEF_SHEET_CFG={
+    paper:{sw:330,sh:360},kraft:{sw:330,sh:353},matte:{sw:330,sh:360},
+    glossy:{sw:330,sh:360},clear:{sw:330,sh:360},silver:{sw:330,sh:360},
+    '7color':{sw:330,sh:353},destroy:{sw:330,sh:353},
+  };
+
+  // ── GỘP MẪU CÙNG KT: phụ phí khi in nhiều mẫu khác nhau cùng kích thước ──
+  const DEF_GOP_ND=[
+    {label:'2 mẫu',   min:2,  max:2,  pct:10},
+    {label:'3–5 mẫu', min:3,  max:5,  pct:15},
+    {label:'6–10 mẫu',min:6,  max:10, pct:20},
+    {label:'11–20',        min:11, max:20, pct:30},
+    {label:'21–50',        min:21, max:50, pct:35},
+    {label:'51–100',       min:51, max:100,pct:40},
+  ];
+  let gopNdTiers=APP.load('dc_gopnd', DEF_GOP_ND);
+  let gopNdSel=null; // index của tier đang chọn (null = không gộp)
+
+  let basePrice   =APP.load('dc_base',    DEF_BASE);
+  let manualPrice =APP.load('dc_manual',  DEF_MANUAL);
+  let matFeeMap   =APP.load('dc_mf',      DEF_MAT_FEES);
+  let lamFees     =APP.load('dc_lf',      DEF_LAM_FEES);
+  let procFees    =APP.load('dc_pf',      DEF_PROC_FEES);
+  let agencyPct   =APP.load('dc_ag_pct',  DEF_AGENCY_PCT); // số, vd 10
+  let sheetCfg    =APP.load('dc_sheet',   DEF_SHEET_CFG);
+  let calcMethod  =APP.load('dc_cm',      'interp');
+  let pricingMode =APP.load('dc_pm',      'auto');
+  let displayCfg  =APP.load('dc_display', {round:5,unit:'d',vat:10});
+  let refQtys     =APP.load('dc_refqtys', DEF_REF_QTYS);
+  let last={};
+
+  function saveDisplayCfg(){
+    displayCfg.round=document.getElementById('cfg_round').value;
+    displayCfg.unit=document.getElementById('cfg_unit').value;
+    displayCfg.vat=parseFloat(document.getElementById('cfg_vat').value)||10;
+    APP.save('dc_display',displayCfg);APP.showMsg('displayCfgSaveMsg');calc();
+  }
+  function resetDisplayCfg(){
+    if(!confirm('Reset về mặc định: VAT 10%, làm tròn 5đ, đơn vị đ?'))return;
+    displayCfg={round:5,unit:'d',vat:10};
+    APP.save('dc_display',displayCfg);DC.syncDisplayCfg();APP.showMsg('displayCfgSaveMsg');calc();
+  }
+  function syncDisplayCfg(){
+    document.getElementById('cfg_round').value=displayCfg.round||5;
+    document.getElementById('cfg_unit').value=displayCfg.unit||'d';
+    document.getElementById('cfg_vat').value=displayCfg.vat!=null?displayCfg.vat:10;
+  }
+
+  function getBleed(){return document.getElementById('dc_shape').value==='rect'?0:(parseFloat(document.getElementById('sf_bleed')?.value)||1);}
+  function getSheetForMat(mat){return sheetCfg[mat]||{sw:330,sh:360};}
+  function labsPerSheet(mat,W,H){
+    const s=getSheetForMat(mat);
+    const usW=s.sw-SHEET_MARGIN*2,usH=s.sh-SHEET_MARGIN*2;
+    const bl=getBleed();const bW=W+bl*2,bH=H+bl*2;const GAP=3;let best=0;
+    best=Math.max(best,Math.floor(usW/(bW+GAP))*Math.floor(usH/(bH+GAP)));
+    best=Math.max(best,Math.floor(usW/(bH+GAP))*Math.floor(usH/(bW+GAP)));
+    const maxColsS=Math.floor(usW/(bW+GAP));
+    for(let cs=0;cs<=maxColsS;cs++){const remW=usW-cs*(bW+GAP);const nA=cs*Math.floor(usH/(bH+GAP));const nB=Math.floor(remW/(bH+GAP))*Math.floor(usH/(bW+GAP));best=Math.max(best,nA+nB);}
+    const maxRowsS=Math.floor(usH/(bH+GAP));
+    for(let rs=0;rs<=maxRowsS;rs++){const remH=usH-rs*(bH+GAP);const nA=Math.floor(usW/(bW+GAP))*rs;const nB=Math.floor(usW/(bH+GAP))*Math.floor(remH/(bW+GAP));best=Math.max(best,nA+nB);}
+    return Math.max(1,best);
+  }
+  function interpolate(tbl,qty){
+    const keys=Object.keys(tbl).map(Number).sort((a,b)=>a-b);
+    if(!keys.length)return 0;
+    if(calcMethod==='interp'){
+      if(qty<=keys[0])return tbl[keys[0]];
+      if(qty>=keys[keys.length-1])return tbl[keys[keys.length-1]];
+      for(let i=0;i<keys.length-1;i++){if(qty>=keys[i]&&qty<=keys[i+1]){const f=(qty-keys[i])/(keys[i+1]-keys[i]);return tbl[keys[i]]+f*(tbl[keys[i+1]]-tbl[keys[i]]);}}
+    } else {
+      const v=keys.filter(k=>k<=qty);return v.length?tbl[v[v.length-1]]:tbl[keys[0]];
+    }
+    return tbl[keys[keys.length-1]];
+  }
+  function pricePerSheet(mat,sheets){
+    if(pricingMode==='manual'){const tbl=manualPrice[mat]||{};return Math.round(interpolate(tbl,sheets));}
+    const base=Math.round(interpolate(basePrice,sheets));return base+(matFeeMap[mat]||0);
+  }
+  function calcFee(feeObj,sheets,qty,sub,W,H){
+    const p=parseFloat(feeObj.price)||0,mn=parseFloat(feeObj.min)||0,mx=parseFloat(feeObj.max)||0;
+    let cost=0;
+    if(feeObj.calcType==='per_sheet')cost=p*sheets;
+    else if(feeObj.calcType==='per_unit')cost=p*qty;
+    else if(feeObj.calcType==='pct')cost=sub*p/100;
+    else if(feeObj.calcType==='area'){const areaCm2=(W&&H)?W*H/100:1;cost=p*areaCm2*qty;}
+    if(mn>0&&cost<mn)cost=mn;if(mx>0&&cost>mx)cost=mx;
+    return Math.round(cost);
+  }
+  function getLamFee(id){return lamFees.find(f=>f.id===id)||{calcType:'per_sheet',price:0,min:0,max:0};}
+  function getProcFee(id){return procFees.find(f=>f.id===id)||{calcType:'per_sheet',price:0,min:0,max:0};}
+  /* ── AGENCY DISCOUNT: cố định 1 mức % ──
+     Simple & correct: 1 số % áp toàn bộ. enforceMonotonic đảm bảo giá không đảo. */
+  function getDLpct(isDL){return isDL?(parseFloat(agencyPct)||0):0;}
+  function getAgencyDisc(){return getDLpct(true);}
+
+  /* ── ENFORCE MONOTONIC: bảo vệ bảng tham chiếu luôn giảm dần ── */
+  function enforceMonotonic(arr){
+    if(!arr||arr.length<2)return arr;
+    const sorted=[...arr].sort((a,b)=>a.q-b.q);
+    for(let i=1;i<sorted.length;i++){
+      if(sorted[i].unitPrice>sorted[i-1].unitPrice){
+        sorted[i].unitPrice=sorted[i-1].unitPrice;
+        sorted[i].total=sorted[i].unitPrice*sorted[i].q;
+      }
+    }
+    return sorted;
+  }
+  function calcForQty(mat,W,H,qty,lamId,procId,isAg){
+    const bl=getBleed(),lab=labsPerSheet(mat,W,H),sheets=Math.ceil(qty/lab);
+    const pp=pricePerSheet(mat,sheets);
+    const lamFeeObj=getLamFee(lamId);const lf=calcFee(lamFeeObj,sheets,qty,pp*sheets,W,H);
+    const sub=pp*sheets+lf;const procFeeObj=getProcFee(procId);
+    const procCost=procId!=='none'?calcFee(procFeeObj,sheets,qty,sub,W,H):0;
+    const preVat=sub+procCost;const vatPct=parseFloat(displayCfg.vat)||10;
+    const vatAmt=Math.round(preVat*vatPct/100);let rawTotal=preVat+vatAmt;
+    // ─ AGENCY DISCOUNT cố định ─
+    let discPct=0,discAmt=0;
+    if(isAg){
+      discPct=getDLpct(true);
+      const preVatNet=preVat*(1-discPct/100);
+      const vatAmtNet=Math.round(preVatNet*vatPct/100);
+      rawTotal=preVatNet+vatAmtNet;
+      discAmt=Math.round(preVat*(1+vatPct/100))-Math.round(rawTotal);
+    }
+    // ── GỘP NỘI DUNG: phụ phí tăng thêm % trên tổng cuối ──
+    let gopPct=0;
+    if(typeof gopNdSel==='number'&&gopNdSel>=0&&gopNdTiers[gopNdSel]){
+      gopPct=gopNdTiers[gopNdSel].pct||0;
+      rawTotal=rawTotal*(1+gopPct/100);
+    }
+    const r=parseInt(displayCfg.round)||10;
+    const unitPrice=Math.round(Math.round(rawTotal/qty)/r)*r;
+    const total=unitPrice*qty;
+    return{lab,sheets,pp,lf,procCost,preVat,vatPct,vatAmt,sub:rawTotal,total,unitPrice,discPct,discAmt,gopPct,bl,bW:W+bl*2,bH:H+bl*2};
+  }
+
+  function calc(){
+    const W=Math.round(parseFloat(document.getElementById('dc_w').value)||0);
+    const H=Math.round(parseFloat(document.getElementById('dc_h').value)||0);
+    const qty=Math.round(parseFloat(document.getElementById('dc_qty').value)||0);
+    const mat=document.getElementById('dc_mat').value;
+    const lamId=document.getElementById('dc_lam').value;
+    const procId=document.getElementById('dc_proc').value;
+    const isAg=document.getElementById('dc_custType').value==='agency';
+    const shape=document.getElementById('dc_shape').value;
+    const nb=document.getElementById('dc_notice');
+    const _nbTxt=document.getElementById('dc_notice_txt');
+    function _resetCalc(){
+      ['dc_r_bleed','dc_r_spread','dc_r_persheet','dc_r_sheets','dc_r_pp','dc_r_lf','dc_r_proc','dc_r_vat','dc_r_disc','dc_p_unit','dc_p_total'].forEach(id=>APP.set(id,'—'));
+      document.getElementById('dc_p_unit_s').textContent='';document.getElementById('dc_p_total_s').textContent='';
+      // Reset mini sheet info
+      const _si=document.getElementById('dc_sheetInfoMini');if(_si)_si.style.display='none';
+      const _mps2=document.getElementById('dc_mini_persheet');if(_mps2)_mps2.textContent='—';
+      const _msh2=document.getElementById('dc_mini_sheets');if(_msh2)_msh2.textContent='—';
+      last={};const _adjTR1=document.getElementById('dc_adjToggleRow');if(_adjTR1)_adjTR1.style.display='none';const _adjC1=document.getElementById('dc_adjustCard');if(_adjC1)_adjC1.style.display='none';
+    }
+    if(!W||!H||!qty){nb.style.display='none';_resetCalc();return;}
+
+    // ── KIỂM TRA KÍCH THƯỚC TEM VS KHỔ DECAL ──
+    const _sc=getSheetForMat(mat);
+    const _usW=_sc.sw-SHEET_MARGIN*2, _usH=_sc.sh-SHEET_MARGIN*2;
+    const _bl=getBleed();
+    const _bW=W+_bl*2, _bH=H+_bl*2;
+    const _fitsNormal=(_bW<=_usW&&_bH<=_usH);
+    const _fitsRotated=(_bH<=_usW&&_bW<=_usH);
+    if(!_fitsNormal&&!_fitsRotated){
+      if(_nbTxt)_nbTxt.textContent=`⛔ Kích thước tem (${_bW}×${_bH}mm sau tràn lề) vượt quá khổ vật liệu ${mat} (${_usW}×${_usH}mm). Vui lòng giảm kích thước tem hoặc chỉnh khổ vật liệu trong Cài Đặt → Quy Cách.`;
+      nb.style.display='flex';_resetCalc();return;
+    }
+    nb.style.display='none';
+    const c=calcForQty(mat,W,H,qty,lamId,procId,isAg);
+    const sc=getSheetForMat(mat);const usW=sc.sw-SHEET_MARGIN*2,usH=sc.sh-SHEET_MARGIN*2;
+    APP.set('dc_r_bleed',shape==='rect'?`${W}×${H}mm (không tràn lề)`:`${Math.round(c.bW)}×${Math.round(c.bH)}mm (+${c.bl}mm)`);
+    APP.set('dc_r_spread',`${usW}×${usH} mm`);
+    APP.set('dc_r_persheet',`${c.lab} tem/tờ`);
+    APP.set('dc_r_sheets',`${c.sheets.toLocaleString('vi-VN')} tờ`);
+    APP.set('dc_r_pp',fmtMoney(c.pp)+'/tờ');
+    APP.set('dc_r_lf',c.lf>0?fmtMoney(c.lf):'—');
+    APP.set('dc_r_proc',c.procCost>0?fmtMoney(c.procCost):'—');
+    APP.set('dc_r_vat',`${c.vatPct}% (${fmtMoney(c.vatAmt)})`);
+    APP.set('dc_r_disc',isAg&&c.discPct?`-${c.discPct}% (${fmtMoney(c.discAmt)})`:'—');
+    APP.set('dc_p_unit',fmtMoney(c.unitPrice));
+    APP.set('dc_p_total',fmtMoney(c.total));
+    document.getElementById('dc_p_unit_s').textContent='';
+    const _custLockVal=APP.load('dc_custLock','none');
+    document.getElementById('dc_p_total_s').textContent=(isAg&&c.discPct&&_custLockVal!=='agency')?`Đã giảm ${c.discPct}% đại lý`:'';
+    last={W,H,qty,mat,lamId,procId,isAg,shape,...c};
+    const _adjTR=document.getElementById('dc_adjToggleRow');if(_adjTR)_adjTR.style.display='';
+    const _vatTR=document.getElementById('dc_vatToggleRow');if(_vatTR)_vatTR.style.display='';
+    _syncVatToggleUI();
+    DC.applyAdj&&DC.applyAdj();
+    _syncHidePriceUI();
+    // Cập nhật mini sheet info
+    const _mps=document.getElementById('dc_mini_persheet');
+    if(_mps) _mps.textContent=c.lab+' tem/tờ';
+    const _msh=document.getElementById('dc_mini_sheets');
+    if(_msh) _msh.textContent=c.sheets.toLocaleString('vi-VN')+' tờ';
+    const _siBox=document.getElementById('dc_sheetInfoMini');
+    if(_siBox){
+      const _siOn=(window._S['show_sheet_info']===undefined||window._S['show_sheet_info']==='1');
+      _siBox.style.display=_siOn?'':'none';
+    }
+  }
+
+  function getLamName(id){return(lamFees.find(f=>f.id===id)||{name:id}).name;}
+  function getProcName(id){return(procFees.find(f=>f.id===id)||{name:id}).name;}
+
+  function openQuote(){
+    const c=last;if(!c||!c.total){alert('Vui lòng nhập đầy đủ thông số!');return;}
+    const name=document.getElementById('dc_name').value||'(Chưa đặt tên)';
+    const brandName=document.getElementById('topName').textContent;
+    const _dBrand=APP.load('brand_cfg',{name:'RIRO PRINT',address:'',phone:''});
+    APP.set('dc_q_brand','🏷 '+brandName);
+    const _qaEl=document.getElementById('dc_q_address');
+    if(_qaEl)_qaEl.textContent=_dBrand.address?'📍 '+_dBrand.address:'';
+    const _qpEl=document.getElementById('dc_q_phone');
+    if(_qpEl)_qpEl.textContent=_dBrand.phone?'📞 '+_dBrand.phone:'';
+    APP.set('dc_q_code',APP.genCode('BG-DC'));
+    APP.set('dc_q_date',new Date().toLocaleDateString('vi-VN'));
+    const qi=(l,v)=>v?`<div class="qi-row"><span class="qi-l">${l}</span><span class="qi-v">${v}</span></div>`:'';
+    const gopNdInfo=(gopNdSel!==null&&gopNdTiers[gopNdSel])?gopNdTiers[gopNdSel].label:'';
+    document.getElementById('dc_q_info').innerHTML=
+      qi('Khách hàng',name!=='(Chưa đặt tên)'?name:'')
+      +qi('Kích thước',`${c.W} × ${c.H} mm`)
+      +qi('Vật liệu',MAT[c.mat]||c.mat)
+      +qi('Hình dạng',SHAPE[c.shape])
+      +qi('Số lượng',`${c.qty.toLocaleString('vi-VN')} tem`)
+      +qi('Cán màng',c.lamId!=='none'?getLamName(c.lamId):'')
+      +qi('Gia công',c.procId!=='none'?getProcName(c.procId):'')
+      +qi('Gộp mẫu',gopNdInfo);
+    const qUnit=c.hasAdj?c.adjUnit:c.unitPrice;
+    const qTotal=c.hasAdj?c.adjTotal:c.total;
+    APP.set('dc_q_unit',fmtMoney(qUnit));
+    APP.set('dc_q_total',fmtTotal(qTotal));
+    // Bảng tham chiếu style Folder: border-separate, rounded rows
+    const activeRefQtys=[...refQtys].sort((a,b)=>a-b);
+    // Tính giá cho từng mốc tham chiếu
+    let _refData=activeRefQtys.map(q=>{
+      const r=calcForQty(c.mat,c.W,c.H,q,c.lamId,c.procId,c.isAg);
+      return r?{q,unitPrice:r.unitPrice,total:r.total}:null;
+    }).filter(Boolean);
+    // Enforce monotonic: giá/tem không tăng khi SL tăng
+    _refData=enforceMonotonic(_refData);
+    // Áp adjustment ratio nếu có
+    if(c.hasAdj&&c.unitPrice){
+      const _m=c.adjUnit/c.unitPrice;
+      const _r=parseInt(displayCfg.round)||10;
+      _refData=_refData.map(r=>{const u=Math.round(Math.round(r.unitPrice*_m)/_r)*_r;return{q:r.q,unitPrice:u,total:u*r.q};});
+    }
+    document.getElementById('dc_q_ref').innerHTML=`<table style="width:100%;border-collapse:separate;border-spacing:0 5px;">
+      <thead><tr>
+        <th style="background:var(--brand);color:#fff;padding:8px 12px;text-align:left;font-size:.75rem;font-weight:700;border-radius:var(--r-sm) 0 0 var(--r-sm);">Số lượng</th>
+        <th style="background:var(--brand);color:#fff;padding:8px 12px;text-align:center;font-size:.75rem;font-weight:700;">Giá / tem</th>
+        <th style="background:var(--brand);color:#fff;padding:8px 12px;text-align:right;font-size:.75rem;font-weight:700;border-radius:0 var(--r-sm) var(--r-sm) 0;">Thành tiền</th>
+      </tr></thead>
+      <tbody>${_refData.map(r=>{
+        const q=r.q;
+        const isCur=q===c.qty;
+        return`<tr>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:${isCur?'800':'600'};color:${isCur?'var(--brand)':'var(--text2)'};background:${isCur?'#eff6ff':'var(--surface2)'};border:${isCur?'1.5px solid var(--brand)':'1.5px solid var(--border)'};border-right:none;border-radius:var(--r-sm) 0 0 var(--r-sm);">${isCur?'▶ ':''}${q.toLocaleString('vi-VN')} tem</td>
+          <td style="padding:9px 12px;font-size:.9rem;font-weight:800;color:${isCur?'var(--green)':'var(--text1)'};text-align:center;background:${isCur?'#eff6ff':'var(--surface2)'};border-top:${isCur?'1.5px solid var(--brand)':'1.5px solid var(--border)'};border-bottom:${isCur?'1.5px solid var(--brand)':'1.5px solid var(--border)'};">${fmtMoney(r.unitPrice)}</td>
+          <td style="padding:9px 12px;font-size:.84rem;font-weight:700;color:${isCur?'var(--green)':'var(--text2)'};text-align:right;background:${isCur?'#eff6ff':'var(--surface2)'};border:${isCur?'1.5px solid var(--brand)':'1.5px solid var(--border)'};border-left:none;border-radius:0 var(--r-sm) var(--r-sm) 0;">${fmtTotal(r.total)}</td>
+        </tr>`;
+      }).join('')}</tbody></table>`;
+    document.getElementById('dc_q_note').innerHTML='';
+    const _vatNote=document.getElementById('dc_vat_note');
+    if(_vatNote)_vatNote.style.display=_showVatLabel?'':'none';
+    document.getElementById('dc_quoteOv').classList.add('open');
+  }
+  function closeQuote(){document.getElementById('dc_quoteOv').classList.remove('open');}
+
+  function _getCanvas(){
+    const mod=document.getElementById('dc_quoteMod');
+    const ft=document.querySelector('#dc_quoteOv .modal-ft');
+    ft.style.display='none';
+    return html2canvas(mod,{scale:2,useCORS:true,backgroundColor:'#fff',logging:false}).finally(()=>ft.style.display='');
+  }
+  function capture(){
+    if(typeof html2canvas==='undefined'){alert('Thư viện chưa tải.');return;}
+    _getCanvas().then(c=>{const l=document.createElement('a');l.download=`BaoGia_${document.getElementById('dc_q_code').textContent}.png`;l.href=c.toDataURL('image/png');l.click();}).catch(()=>alert('Không thể lưu ảnh.'));
+  }
+  async function copyImage(){
+    if(typeof html2canvas==='undefined'){alert('Thư viện chưa tải.');return;}
+    try{
+      const canvas=await _getCanvas();
+      canvas.toBlob(async blob=>{
+        try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);alert('✅ Đã copy ảnh! Nhấn Ctrl+V để dán vào Zalo, Messenger...');}
+        catch{const l=document.createElement('a');l.download=`BaoGia_${document.getElementById('dc_q_code').textContent}.png`;l.href=URL.createObjectURL(blob);l.click();}
+      },'image/png');
+    }catch(e){alert('Lỗi: '+e.message);}
+  }
+
+  function onCustChange(){
+    const _lv=APP.load('dc_custLock','none');
+    const _isAg=document.getElementById('dc_custType').value==='agency';
+    // Ẩn ghi chú khi đã khoá đại lý (hiển nhiên rồi, không cần nhắc)
+    document.getElementById('dc_agNote').style.display=(_isAg&&_lv!=='agency')?'flex':'none';
+    calc();
+  }
+  function onShapeChange(){
+    const isRect=document.getElementById('dc_shape').value==='rect';
+    const bl=document.getElementById('sf_bleed');const hint=document.getElementById('sf_bleedHint');
+    if(bl){bl.disabled=isRect;if(isRect){bl.value=0;hint.textContent='Vuông/Chữ nhật: không tràn lề';hint.style.color='var(--amber)';}else{if(!parseFloat(bl.value))bl.value=1;hint.textContent='Áp dụng cho hình tròn/đặc biệt';hint.style.color='';}}
+    calc();
+  }
+  function clearForm(){
+    ['dc_w','dc_h','dc_qty','dc_name'].forEach(id=>document.getElementById(id).value='');
+    ['dc_mat','dc_lam','dc_proc','dc_custType'].forEach(id=>document.getElementById(id).selectedIndex=0);
+    document.getElementById('dc_shape').selectedIndex=0;
+    document.getElementById('dc_agNote').style.display='none';
+    ['dc_r_bleed','dc_r_spread','dc_r_persheet','dc_r_sheets','dc_r_pp','dc_r_lf','dc_r_proc','dc_r_vat','dc_r_disc','dc_p_unit','dc_p_total'].forEach(id=>APP.set(id,'—'));
+    document.getElementById('dc_p_unit_s').textContent='';document.getElementById('dc_p_total_s').textContent='';
+    document.getElementById('dc_notice').style.display='none';last={};
+    const _adjTR2=document.getElementById('dc_adjToggleRow');if(_adjTR2)_adjTR2.style.display='none';
+    const _adjC2=document.getElementById('dc_adjustCard');if(_adjC2)_adjC2.style.display='none';
+    _adjPanelOpen=false;
+    const _adjArr=document.getElementById('dc_adjToggleArrow');if(_adjArr)_adjArr.style.transform='rotate(0)';
+    const _adjHnt=document.getElementById('dc_adjToggleHint');if(_adjHnt)_adjHnt.textContent='Bấm để mở';
+    ['dc_adj_unit_out','dc_adj_total_out'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='—';});
+    ['dc_adj_inc','dc_adj_dec','dc_adj_profit_custom'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+    _adjProfitPct=0;
+  }
+  // ── GỘP NỘI DUNG FUNCTIONS ──
+  function selectGopNd(idx){
+    // idx===null → nút Không; toggle nếu bấm lại cùng nút số
+    if(idx===null) gopNdSel=null;
+    else gopNdSel=(gopNdSel===idx)?null:idx;
+    renderGopNdBtns();
+    calc();
+  }
+  function renderGopNdBtns(){
+    const container=document.getElementById('dc_gopnd_btns');
+    if(!container)return;
+    // Nút "Không" luôn ở đầu
+    const noActive=gopNdSel===null;
+    let html=`<button onclick="DC.selectGopNd(null)"
+      style="padding:6px 12px;border-radius:var(--r-sm);border:2px solid ${noActive?'var(--brand)':'var(--border)'};
+             background:${noActive?'#eff6ff':'var(--surface)'};color:${noActive?'var(--brand)':'var(--text3)'};
+             font-size:.78rem;font-weight:${noActive?'800':'600'};cursor:pointer;white-space:nowrap;font-family:var(--font);
+             transition:.15s;">1 mẫu</button>`;
+    html+=gopNdTiers.map((t,i)=>{
+      const active=gopNdSel===i;
+      return`<button onclick="DC.selectGopNd(${i})"
+        style="padding:6px 12px;border-radius:var(--r-sm);border:2px solid ${active?'var(--accent2)':'var(--border)'};
+               background:${active?'#fff7ed':'var(--surface)'};color:${active?'#c2410c':'var(--text2)'};
+               font-size:.78rem;font-weight:${active?'800':'600'};cursor:pointer;white-space:nowrap;font-family:var(--font);
+               transition:.15s;">${t.label}</button>`;
+    }).join('');
+    container.innerHTML=html;
+  }
+
+  function setCalcMethod(m,el){
+    calcMethod=m;APP.save('dc_cm',m);
+    document.querySelectorAll('.cm-opt').forEach(e=>e.classList.remove('active'));el.classList.add('active');
+    document.getElementById('cm_desc').innerHTML=m==='interp'?'<strong>Nội suy tuyến tính:</strong> Giá trơn giữa 2 mốc, chính xác.':'<strong>Mốc cố định:</strong> Lấy mốc cao nhất không vượt số tờ.';
+    calc();
+  }
+
+  /* ── CONFIG ── */
+  const Config={
+    renderAll(){this.renderSheetTable();this.renderPricingTable();this.renderFeeGrids();this.renderTiers();this.renderRefQtys();this.renderGopNdCfg();DC.syncDisplayCfg();},
+
+    renderSheetTable(){
+      const keys=Object.keys(MAT);
+      document.getElementById('sheetSizeBody').innerHTML=keys.map(k=>{
+        const sc=sheetCfg[k]||{sw:330,sh:360};const usW=sc.sw-SHEET_MARGIN*2,usH=sc.sh-SHEET_MARGIN*2;
+        return `<tr><td><strong style="color:var(--brand);font-size:.82rem;">${MAT[k]}</strong></td>
+          <td><input type="number" data-mat="${k}" data-dim="sw" value="${sc.sw}" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><input type="number" data-mat="${k}" data-dim="sh" value="${sc.sh}" min="100" step="1" oninput="DC.Config.updateSpreadRow(this)"></td>
+          <td><span id="spread_${k}" style="font-size:.82rem;font-weight:600;color:var(--green);">${usW}×${usH} mm</span></td></tr>`;
+      }).join('');
+    },
+    updateSpreadRow(inp){
+      const k=inp.dataset.mat,dim=inp.dataset.dim,v=parseInt(inp.value)||0;
+      if(!sheetCfg[k])sheetCfg[k]={sw:330,sh:360};sheetCfg[k][dim]=v;
+      const el=document.getElementById('spread_'+k);
+      if(el){const sc=sheetCfg[k];el.textContent=`${sc.sw-SHEET_MARGIN*2}×${sc.sh-SHEET_MARGIN*2} mm`;}
+    },
+    saveSheet(){
+      document.querySelectorAll('#sheetSizeBody input[data-mat]').forEach(inp=>{
+        const k=inp.dataset.mat,dim=inp.dataset.dim,v=parseInt(inp.value)||0;
+        if(!sheetCfg[k])sheetCfg[k]={sw:330,sh:360};sheetCfg[k][dim]=v;
+      });
+      APP.save('dc_sheet',sheetCfg);APP.showMsg('sheetSaveMsg');calc();
+    },
+    addMaterial(){
+      const name=prompt('Tên loại giấy mới:');if(!name)return;
+      const id='custom_'+Date.now();MAT[id]=name;
+      sheetCfg[id]={sw:330,sh:360};manualPrice[id]={};STD_QTYS.forEach(q=>manualPrice[id][q]=3500);matFeeMap[id]=0;
+      const sel=document.getElementById('dc_mat');const opt=document.createElement('option');opt.value=id;opt.textContent=name;sel.appendChild(opt);
+      this.renderSheetTable();this.renderPricingTable();this.renderFeeGrids();
+    },
+    resetSheet(){if(SYNC.hasDefault()){RESET.full('Reset về cài đặt mặc định?');return;}sheetCfg=JSON.parse(JSON.stringify(DEF_SHEET_CFG));APP.save('dc_sheet',sheetCfg);this.renderSheetTable();},
+
+    pricingMode_:'auto',
+    setPricingMode(m,btn){
+      pricingMode=m;APP.save('dc_pm',m);
+      document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+      document.getElementById('pm_auto').classList.toggle('active',m==='auto');
+      document.getElementById('pm_manual').classList.toggle('active',m==='manual');
+      document.getElementById('matFeeSection').style.display=m==='manual'?'none':'';
+      document.getElementById('pm_note').innerHTML=m==='auto'
+        ?'<span>💡</span><span>Chỉ nhập cột <strong style="color:var(--amber);">Decal giấy thường</strong>. Các loại khác = Giấy thường + Phụ phí vật liệu.</span>'
+        :'<span>✏️</span><span>Nhập tay giá cho từng loại decal theo từng mức số tờ.</span>';
+      this.renderPricingTable();
+    },
+    renderPricingTable(){
+      const qtys=pricingMode==='auto'?Object.keys(basePrice).map(Number).sort((a,b)=>a-b):STD_QTYS;
+      if(pricingMode==='auto'){
+        let h='<tr><th>Loại vật liệu</th>';qtys.forEach(q=>h+=`<th>${q.toLocaleString('vi-VN')}</th>`);h+='</tr>';
+        document.getElementById('dc_pt_head').innerHTML=h;
+        let b='';
+        Object.keys(MAT).forEach(mat=>{
+          const isBase=mat==='paper',mf=isBase?0:(matFeeMap[mat]||0);
+          b+=`<tr class="${isBase?'base-row':''}"><td><div class="mat-lbl">${MAT[mat]}</div><div class="mat-sub">${isBase?'★ Giá gốc':'+'+mf.toLocaleString('vi-VN')+'đ/tờ'}</div></td>`;
+          qtys.forEach(q=>{const base=basePrice[q]||0,total=base+mf;
+            b+=isBase?`<td><input class="base-inp" type="number" min="0" step="100" value="${base}" data-qty="${q}" onchange="DC.Config.setBase(${q},this.value);DC.Config.renderPricingTable();" onfocus="this.select()"></td>`
+              :`<td><span class="auto-cell">${total>0?total.toLocaleString('vi-VN'):'—'}</span></td>`;
+          });b+='</tr>';
+        });
+        document.getElementById('dc_pt_body').innerHTML=b;
+      } else {
+        let h='<tr><th>Loại vật liệu</th>';qtys.forEach(q=>h+=`<th>${q.toLocaleString('vi-VN')}</th>`);h+='</tr>';
+        document.getElementById('dc_pt_head').innerHTML=h;
+        let b='';
+        Object.keys(MAT).forEach(mat=>{
+          if(!manualPrice[mat])manualPrice[mat]={};
+          b+=`<tr><td><div class="mat-lbl">${MAT[mat]}</div></td>`;
+          qtys.forEach(q=>{const v=manualPrice[mat][q]||0;b+=`<td><input class="manual-inp" type="number" min="0" step="100" value="${v}" data-mat="${mat}" data-qty="${q}" onchange="DC.Config.setManual('${mat}',${q},this.value)" onfocus="this.select()"></td>`;});
+          b+='</tr>';
+        });
+        document.getElementById('dc_pt_body').innerHTML=b;
+      }
+    },
+    setBase(qty,val){const n=Math.round(parseFloat(val));if(n>0)basePrice[qty]=n;else delete basePrice[qty];},
+    setManual(mat,qty,val){const n=Math.round(parseFloat(val));if(!manualPrice[mat])manualPrice[mat]={};if(n>0)manualPrice[mat][qty]=n;else delete manualPrice[mat][qty];},
+    addQtyCol(){
+      const q=parseInt(prompt('Nhập mức số tờ mới:'));if(!q||isNaN(q)||q<=0)return;
+      if(pricingMode==='auto'){if(!basePrice[q])basePrice[q]=0;}
+      else{Object.keys(MAT).forEach(k=>{if(!manualPrice[k])manualPrice[k]={};if(!manualPrice[k][q])manualPrice[k][q]=0;});}
+      this.renderPricingTable();
+    },
+    savePricing(){
+      if(pricingMode==='auto'){
+        document.querySelectorAll('#dc_pt_body input.base-inp[data-qty]').forEach(el=>{const q=parseInt(el.dataset.qty);const n=Math.round(parseFloat(el.value));if(n>0)basePrice[q]=n;else delete basePrice[q];});
+        APP.save('dc_base',basePrice);
+      } else {
+        document.querySelectorAll('#dc_pt_body input.manual-inp[data-mat]').forEach(el=>{const m=el.dataset.mat;const q=parseInt(el.dataset.qty);const n=Math.round(parseFloat(el.value));if(!manualPrice[m])manualPrice[m]={};if(n>0)manualPrice[m][q]=n;else delete manualPrice[m][q];});
+        APP.save('dc_manual',manualPrice);
+      }
+      APP.showMsg('dc_priceSaveMsg');calc();
+    },
+    resetPricing(){
+      if(SYNC.hasDefault()){RESET.full('Reset về cài đặt mặc định?');return;}
+      if(!confirm('Reset bảng giá?'))return;
+      if(pricingMode==='auto'){basePrice=JSON.parse(JSON.stringify(DEF_BASE));APP.save('dc_base',basePrice);}
+      else{manualPrice=JSON.parse(JSON.stringify(DEF_MANUAL));APP.save('dc_manual',manualPrice);}
+      this.renderPricingTable();
+    },
+
+    renderFeeGrids(){
+      document.getElementById('dc_matFees').innerHTML=Object.entries(MAT).map(([k,n])=>`
+        <tr><td><strong style="font-size:.8rem;color:var(--brand);">${n}</strong></td>
+        <td><input type="number" id="dcmf_${k}" value="${matFeeMap[k]||0}" min="0" step="100" onfocus="this.select()" oninput="DC.Config._liveMF()" ${k==='paper'?'disabled style="background:var(--surface2);color:var(--text3);"':''}></td>
+        </tr>`).join('');
+      this._renderAdvFeeTable('dc_lamFeeBody','lam');
+      this._renderAdvFeeTable('dc_procFeeBody','proc');
+    },
+    _renderAdvFeeTable(tbodyId,type){
+      const fees=type==='lam'?lamFees:procFees;
+      const calcLabel={per_sheet:'đ/tờ',per_unit:'đ/tem',pct:'%/tổng',area:'đ/cm²'};
+      const calcColor={per_sheet:'#1d4ed8',per_unit:'#15803d',pct:'#b45309',area:'#7c3aed'};
+      document.getElementById(tbodyId).innerHTML=fees.map((f,i)=>{
+        const isFixed=f.id==='none';
+        return`<tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 10px;">
+            ${isFixed
+              ?`<span style="display:inline-block;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:4px 10px;font-size:.8rem;font-weight:600;color:var(--text3);">🔒 ${f.name}</span>`
+              :`<input value="${f.name}" onchange="DC.Config._setFeeName('${type}',${i},this.value)"
+                style="width:100%;min-width:120px;padding:5px 9px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:600;color:var(--text1);font-family:var(--font);background:var(--surface);">`
+            }
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            <select onchange="DC.Config._setFeeCalcType('${type}',${i},this.value)"
+              style="padding:4px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;font-weight:700;color:${calcColor[f.calcType]||'var(--text2)'};font-family:var(--font);background:#f8fafc;" ${isFixed?'disabled':''}>
+              <option value="per_sheet" ${f.calcType==='per_sheet'?'selected':''}>đ / tờ</option>
+              <option value="per_unit" ${f.calcType==='per_unit'?'selected':''}>đ / tem</option>
+              <option value="pct" ${f.calcType==='pct'?'selected':''}>% tổng</option>
+              <option value="area" ${f.calcType==='area'?'selected':''}>đ / cm²</option>
+            </select>
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="${f.price}" min="0" step="${f.calcType==='pct'?'1':'100'}"
+              onchange="DC.Config._setFeePrice('${type}',${i},this.value)" onfocus="this.select()"
+              style="width:90px;padding:5px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-weight:700;text-align:right;font-family:var(--font);color:var(--brand);" ${isFixed?'disabled':''}>
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="${f.min||0}" min="0" step="1000" placeholder="0"
+              onchange="DC.Config._setFeeMin('${type}',${i},this.value)" onfocus="this.select()"
+              style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);" ${isFixed?'disabled':''}>
+          </td>
+          <td style="padding:8px 6px;">
+            <input type="number" value="${f.max||0}" min="0" step="1000" placeholder="0"
+              onchange="DC.Config._setFeeMax('${type}',${i},this.value)" onfocus="this.select()"
+              style="width:80px;padding:5px 7px;border:1.5px solid var(--border);border-radius:6px;font-size:.78rem;text-align:right;font-family:var(--font);" ${isFixed?'disabled':''}>
+          </td>
+          <td style="padding:8px 6px;text-align:center;">
+            ${isFixed
+              ?`<span style="font-size:.65rem;color:var(--text3);background:#f1f5f9;padding:2px 6px;border-radius:4px;">Mặc định</span>`
+              :`<button onclick="DC.Config._removeFee('${type}',${i})"
+                style="width:26px;height:26px;border:none;background:#fee2e2;color:var(--red);border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;">✕</button>`
+            }
+          </td>
+        </tr>`;
+      }).join('');
+    },
+    _setFeeName(t,i,v){(t==='lam'?lamFees:procFees)[i].name=v;},
+    _setFeeCalcType(t,i,v){(t==='lam'?lamFees:procFees)[i].calcType=v;},
+    _setFeePrice(t,i,v){(t==='lam'?lamFees:procFees)[i].price=parseFloat(v)||0;},
+    _setFeeMin(t,i,v){(t==='lam'?lamFees:procFees)[i].min=Math.round(parseFloat(v)||0);},
+    _setFeeMax(t,i,v){(t==='lam'?lamFees:procFees)[i].max=Math.round(parseFloat(v)||0);},
+    _removeFee(t,i){
+      const arr=t==='lam'?lamFees:procFees;arr.splice(i,1);
+      this._renderAdvFeeTable(t==='lam'?'dc_lamFeeBody':'dc_procFeeBody',t);this._syncFeeSelects();
+    },
+    addLamFee(){lamFees.push({id:'lam_'+Date.now(),name:'Cán màng mới',calcType:'per_sheet',price:0,min:0,max:0});this._renderAdvFeeTable('dc_lamFeeBody','lam');this._syncFeeSelects();},
+    addProcFee(){procFees.push({id:'proc_'+Date.now(),name:'Gia công mới',calcType:'per_sheet',price:0,min:0,max:0});this._renderAdvFeeTable('dc_procFeeBody','proc');this._syncFeeSelects();},
+    _syncFeeSelects(){
+      const lamSel=document.getElementById('dc_lam');const curLam=lamSel.value;
+      lamSel.innerHTML=lamFees.map(f=>`<option value="${f.id}" ${f.id===curLam?'selected':''}>${f.name}</option>`).join('');
+      const procSel=document.getElementById('dc_proc');const curProc=procSel.value;
+      procSel.innerHTML=procFees.map(f=>`<option value="${f.id}" ${f.id===curProc?'selected':''}>${f.name}</option>`).join('');
+    },
+    _liveMF(){Object.keys(MAT).filter(k=>k!=='paper').forEach(k=>{const e=document.getElementById(`dcmf_${k}`);if(e)matFeeMap[k]=parseInt(e.value)||0;});this.renderPricingTable();},
+    saveFees(){
+      Object.keys(MAT).filter(k=>k!=='paper').forEach(k=>{const e=document.getElementById(`dcmf_${k}`);if(e)matFeeMap[k]=parseInt(e.value)||0;});
+      APP.save('dc_mf',matFeeMap);APP.save('dc_lf',lamFees);APP.save('dc_pf',procFees);
+      this._syncFeeSelects();APP.showMsg('dc_feesSaveMsg');this.renderPricingTable();calc();
+    },
+    resetFees(){
+      if(SYNC.hasDefault()){RESET.full('Reset về cài đặt mặc định?');return;}
+      if(!confirm('Reset phụ phí?'))return;
+      matFeeMap=JSON.parse(JSON.stringify(DEF_MAT_FEES));
+      lamFees=JSON.parse(JSON.stringify(DEF_LAM_FEES));
+      procFees=JSON.parse(JSON.stringify(DEF_PROC_FEES));
+      this.renderFeeGrids();this._syncFeeSelects();this.renderPricingTable();calc();
+    },
+
+    renderTiers(){
+      // Flat mode: chỉ sync input value từ agencyPct
+      const inp=document.getElementById('dc_ag_flat_pct');
+      if(inp)inp.value=agencyPct;
+      const prev=document.getElementById('dc_ag_flat_preview');
+      if(prev)prev.textContent=agencyPct+'%';
+    },
+    _liveAgFlat(){
+      const v=parseFloat(document.getElementById('dc_ag_flat_pct').value)||0;
+      agencyPct=v;
+      const prev=document.getElementById('dc_ag_flat_preview');
+      if(prev)prev.textContent=v+'%';
+      calc();
+    },
+    saveAgency(){
+      agencyPct=parseFloat(document.getElementById('dc_ag_flat_pct')?.value)||DEF_AGENCY_PCT;
+      APP.save('dc_ag_pct',agencyPct);APP.showMsg('dc_agencySaveMsg');calc();
+    },
+    resetAgency(){if(SYNC.hasDefault()){RESET.full('Reset về cài đặt mặc định?');return;}agencyPct=DEF_AGENCY_PCT;APP.save('dc_ag_pct',agencyPct);this.renderTiers();calc();},
+
+    renderGopNdCfg(){
+      document.getElementById('dc_gopnd_cfg_body').innerHTML=gopNdTiers.map((t,i)=>`
+        <tr>
+          <td>${i+1}</td>
+          <td><input value="${t.label}" onchange="gopNdTiers[${i}].label=this.value;DC.renderGopNdBtns();"
+            style="width:130px;padding:4px 8px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;font-family:var(--font);"></td>
+          <td><input type="number" min="1" step="1" value="${t.min}" onchange="gopNdTiers[${i}].min=+this.value"
+            style="width:60px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;text-align:center;font-family:var(--font);"></td>
+          <td><input type="number" min="1" step="1" value="${t.max}" onchange="gopNdTiers[${i}].max=+this.value"
+            style="width:60px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:.82rem;text-align:center;font-family:var(--font);"></td>
+          <td><input type="number" min="0" max="200" step="1" value="${t.pct}" onchange="gopNdTiers[${i}].pct=+this.value"
+            style="width:65px;padding:4px 6px;border:1.5px solid var(--amber);background:#fffbeb;border-radius:5px;font-size:.84rem;font-weight:700;text-align:center;font-family:var(--font);color:var(--brand);">%</td>
+          <td>${gopNdTiers.length>1?`<button onclick="DC.Config.removeGopNdTier(${i})"
+            style="width:24px;height:24px;border:none;background:#fee2e2;color:var(--red);border-radius:5px;cursor:pointer;font-size:.78rem;font-weight:900;">✕</button>`:''}</td>
+        </tr>`).join('');
+    },
+    addGopNdTier(){
+      gopNdTiers.push({label:'Mới',min:2,max:5,pct:10});
+      this.renderGopNdCfg();
+    },
+    removeGopNdTier(i){
+      if(gopNdTiers.length<=1){alert('Cần ít nhất 1 bậc!');return;}
+      gopNdTiers.splice(i,1);
+      if(gopNdSel===i)gopNdSel=null;
+      else if(gopNdSel>i)gopNdSel--;
+      this.renderGopNdCfg();DC.renderGopNdBtns();
+    },
+    saveGopNd(){
+      APP.save('dc_gopnd',gopNdTiers);
+      DC.renderGopNdBtns();
+      APP.showMsg('dc_gopndSaveMsg');
+    },
+    resetGopNd(){
+      if(SYNC.hasDefault()){RESET.full('Reset về cài đặt mặc định?');return;}
+      if(!confirm('Reset gộp mẫu?'))return;
+      gopNdTiers=JSON.parse(JSON.stringify(DEF_GOP_ND));
+      gopNdSel=null;
+      APP.save('dc_gopnd',gopNdTiers);
+      this.renderGopNdCfg();DC.renderGopNdBtns();
+    },
+
+    renderRefQtys(){
+      const sorted=[...refQtys].sort((a,b)=>a-b);
+      document.getElementById('dc_refQtyList').innerHTML=sorted.length
+        ?sorted.map(q=>`<span style="display:inline-flex;align-items:center;gap:5px;background:#dbeafe;border:1px solid #93c5fd;border-radius:20px;padding:5px 11px;font-size:.82rem;font-weight:700;color:var(--brand);">
+          ${q.toLocaleString('vi-VN')} tem
+          <button onclick="DC.Config.removeRefQty(${q})" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:.8rem;font-weight:900;padding:0;line-height:1;margin-left:1px;">✕</button>
+        </span>`).join('')
+        :'<span style="font-size:.78rem;color:var(--text3);padding:4px;">Chưa có mốc nào</span>';
+    },
+    addRefQty(){
+      const inp=document.getElementById('dc_newRefQty');const q=parseInt(inp.value);
+      if(!q||isNaN(q)||q<=0){alert('Vui lòng nhập số lượng hợp lệ!');return;}
+      if(refQtys.includes(q)){alert(`Mốc ${q.toLocaleString('vi-VN')} đã tồn tại!`);return;}
+      refQtys.push(q);inp.value='';this.renderRefQtys();
+    },
+    removeRefQty(q){if(refQtys.length<=1){alert('Cần ít nhất 1 mốc tham chiếu!');return;}refQtys=refQtys.filter(v=>v!==q);this.renderRefQtys();},
+    saveRefQtys(){refQtys=[...refQtys].sort((a,b)=>a-b);APP.save('dc_refqtys',refQtys);APP.showMsg('dc_refQtysSaveMsg');},
+    resetRefQtys(){if(!confirm('Reset về mốc mặc định?'))return;refQtys=JSON.parse(JSON.stringify(DEF_REF_QTYS));APP.save('dc_refqtys',refQtys);this.renderRefQtys();},
+  };
+
+  function reinit(){
+    basePrice   =APP.load('dc_base',    DEF_BASE);
+    manualPrice =APP.load('dc_manual',  DEF_MANUAL);
+    matFeeMap   =APP.load('dc_mf',      DEF_MAT_FEES);
+    lamFees     =APP.load('dc_lf',      DEF_LAM_FEES);
+    procFees    =APP.load('dc_pf',      DEF_PROC_FEES);
+    agencyTiers =APP.load('dc_ag',      DEF_AGENCY);
+    sheetCfg    =APP.load('dc_sheet',   DEF_SHEET_CFG);
+    calcMethod  =APP.load('dc_cm',      'interp');
+    pricingMode =APP.load('dc_pm',      'auto');
+    displayCfg  =APP.load('dc_display', {round:5,unit:'d',vat:10});
+    refQtys     =APP.load('dc_refqtys', DEF_REF_QTYS);
+    Config.renderAll();calc();
+  }
+  /* ── PRICE ADJUSTMENT ── */
+  let _adjProfitPct=0;
+  let _adjPanelOpen=false;
+
+  function toggleAdjPanel(){
+    _adjPanelOpen=!_adjPanelOpen;
+    const card=document.getElementById('dc_adjustCard');
+    const arrow=document.getElementById('dc_adjToggleArrow');
+    const hint=document.getElementById('dc_adjToggleHint');
+    if(card)card.style.display=_adjPanelOpen?'':'none';
+    if(arrow)arrow.style.transform=_adjPanelOpen?'rotate(180deg)':'rotate(0)';
+    if(hint)hint.textContent=_adjPanelOpen?'Đang bật':'Bấm để mở';
+  }
+
+  function setProfit(pct,btn){
+    _adjProfitPct=pct;
+    document.querySelectorAll('.adj-profit-btn').forEach(b=>{b.style.fontWeight=b===btn?'900':'700';b.style.outline=b===btn?'2px solid var(--brand)':'none';});
+    const cust=document.getElementById('dc_adj_profit_custom');if(cust)cust.value='';
+    applyAdj();
+  }
+
+  function setCustomProfit(val){
+    if(isNaN(val))return;
+    _adjProfitPct=val;
+    document.querySelectorAll('.adj-profit-btn').forEach(b=>{b.style.fontWeight='700';b.style.outline='none';});
+    applyAdj();
+  }
+
+  function applyAdj(){
+    const c=last;if(!c||!c.unitPrice)return;
+    const inc=+(document.getElementById('dc_adj_inc')?.value||0);
+    const dec=+(document.getElementById('dc_adj_dec')?.value||0);
+    const netAdj=inc-dec;
+    const profitFactor=1+(_adjProfitPct/100);
+    const d=displayCfg||{round:5};
+    const rndr=d.round||5;
+    const adjUnit=Math.round((c.unitPrice*profitFactor+netAdj)/rndr)*rndr;
+    const adjTotal=adjUnit*c.qty;
+    const lbl=document.getElementById('dc_adj_profit_lbl');
+    if(lbl)lbl.textContent=(_adjProfitPct>=0?'+':'')+_adjProfitPct+'%';
+    const pLbl=document.getElementById('dc_adj_price_lbl');
+    if(pLbl)pLbl.textContent=(netAdj>=0?'+':'')+netAdj.toLocaleString('vi-VN')+'đ';
+    const uEl=document.getElementById('dc_adj_unit_out');if(uEl)uEl.textContent=adjUnit.toLocaleString('vi-VN')+'đ';
+    const tEl=document.getElementById('dc_adj_total_out');if(tEl)tEl.textContent=adjTotal.toLocaleString('vi-VN')+'đ';
+    last.adjUnit=adjUnit;last.adjTotal=adjTotal;last.hasAdj=(adjUnit!==c.unitPrice);
+  }
+
+  function resetAdj(){
+    _adjProfitPct=0;
+    ['dc_adj_inc','dc_adj_dec','dc_adj_profit_custom'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+    document.querySelectorAll('.adj-profit-btn').forEach(b=>{b.style.fontWeight='700';b.style.outline='none';});
+    applyAdj();
+  }
+
+  // ── TOGGLE VAT LABEL ──
+  let _showVatLabel=APP.load('dc_show_vat_label','1')==='1';
+  function _syncVatToggleUI(){
+    const btn=document.getElementById('dc_vatToggleBtn');
+    const icon=document.getElementById('dc_vatToggleIcon');
+    const state=document.getElementById('dc_vatToggleState');
+    if(icon)icon.textContent=_showVatLabel?'☑️':'⬜';
+    if(state){state.textContent=_showVatLabel?'BẬT':'TẮT';state.style.background=_showVatLabel?'#dcfce7':'#f1f5f9';state.style.color=_showVatLabel?'#15803d':'var(--text3)';}
+    if(btn)btn.style.borderColor=_showVatLabel?'#86efac':'var(--border)';
+  }
+  function toggleVatLabel(){
+    _showVatLabel=!_showVatLabel;
+    APP.save('dc_show_vat_label',_showVatLabel?'1':'0');
+    _syncVatToggleUI();
+  }
+  _syncVatToggleUI();
+
+  /* ══════════════════════════════════════════════════════════
+     HEADLESS QUOTE API — dùng cho Trợ Lý Báo Giá ở trang index.
+     Set input → gọi calc() (đúng code path người dùng) → trả kết quả.
+     Giá trả về KHỚP 100% với giá hiển thị trong module.
+     params: {w,h,qty,mat,lam,proc,shape,agency,refList}
+  ══════════════════════════════════════════════════════════ */
+  function headlessQuote(p){
+    p=p||{};
+    try{
+      const setV=(id,v)=>{const e=document.getElementById(id);if(e&&v!=null&&v!=='')e.value=v;};
+      // Hình dạng trước (ảnh hưởng tràn lề), rồi vật liệu/cán/gia công, khách
+      setV('dc_shape', p.shape||'rect');
+      setV('dc_mat',   p.mat||'paper');
+      setV('dc_lam',   p.lam||'none');
+      setV('dc_proc',  p.proc||'none');
+      setV('dc_custType', p.agency?'agency':'normal');
+      // Đồng bộ UI phụ thuộc hình dạng / nhóm khách (không gây tính lại lồng nhau)
+      try{ onShapeChange&&onShapeChange(); }catch(e){}
+      try{ onCustChange&&onCustChange(); }catch(e){}
+      setV('dc_w', p.w);
+      setV('dc_h', p.h);
+      setV('dc_qty', p.qty);
+      calc();
+      if(!last || !last.total){
+        const nbTxt=document.getElementById('dc_notice_txt');
+        const reason=(nbTxt && nbTxt.offsetParent!==null && nbTxt.textContent)
+          ? nbTxt.textContent
+          : 'Chưa đủ thông tin hoặc kích thước không hợp lệ.';
+        return {ok:false, reason:reason};
+      }
+      // Bảng tham chiếu nhiều mức số lượng (nếu yêu cầu)
+      let refs=[];
+      if(Array.isArray(p.refList) && p.refList.length){
+        refs = p.refList.map(q=>{
+          const r=calcForQty(last.mat,last.W,last.H,q,last.lamId,last.procId,last.isAg);
+          return r ? {qty:q, unit:r.unitPrice, total:r.total} : null;
+        }).filter(Boolean);
+      }
+      return {
+        ok:true,
+        w:last.W, h:last.H, qty:last.qty,
+        mat:last.mat,   matName:MAT[last.mat]||last.mat,
+        lam:last.lamId, lamName:getLamName(last.lamId),
+        proc:last.procId, procName:getProcName(last.procId),
+        shape:last.shape, shapeName:SHAPE[last.shape]||last.shape,
+        agency:!!last.isAg,
+        labelsPerSheet:last.lab, sheets:last.sheets,
+        unitPrice:last.unitPrice, total:last.total,
+        vatPct:last.vatPct, discPct:last.discPct||0,
+        refs:refs
+      };
+    }catch(e){
+      return {ok:false, reason:'Lỗi tính giá: '+((e&&e.message)||e)};
+    }
+  }
+  // Danh mục lựa chọn — để index dựng nhãn/chip mà không hard-code
+  function headlessMeta(){
+    return {
+      materials: MAT_KEYS.map(k=>({id:k, name:MAT[k]})),
+      laminations: lamFees.map(f=>({id:f.id, name:f.name})),
+      processes: procFees.map(f=>({id:f.id, name:f.name})),
+      shapes: Object.keys(SHAPE).map(k=>({id:k, name:SHAPE[k]})),
+      refQtys: [...refQtys].sort((a,b)=>a-b)
+    };
+  }
+
+  return{calc,openQuote,closeQuote,capture,copyImage,clearForm,onCustChange,onShapeChange,setCalcMethod,saveDisplayCfg,syncDisplayCfg,resetDisplayCfg,getDisplayCfg:()=>displayCfg,Config,reinit,toggleAdjPanel,setProfit,setCustomProfit,applyAdj,resetAdj,toggleVatLabel,selectGopNd,renderGopNdBtns,headlessQuote,headlessMeta};
+})();
+window.DC=DC;
+
+/* ════════════════════════════════════════════════════ */
+/* ── SYNC MODULE ── */
+const SYNC=(()=>{
+  const MODULE_ID='DECAL';
+  const VER='v4.0';
+  const CFG_TAG_ID='__cfg_DECAL__';
+  const SYNC_KEYS=[
+    'dc_base',
+    'dc_manual',
+    'dc_mf',
+    'dc_lf',
+    'dc_pf',
+    'dc_ag_pct',
+    'dc_sheet',
+    'dc_cm',
+    'dc_pm',
+    'dc_display',
+    'dc_refqtys',
+    'dc_gopnd',
+    'brand_cfg',
+    'show_internal',
+    'hide_price',
+    'show_sheet_info',
+    'dc_custLock',
+    'dc_show_vat_label'
+  ];
+
+  function _collect(){const cfg={_version:VER,_module:MODULE_ID,_exported:new Date().toISOString()};SYNC_KEYS.forEach(k=>{const v=window._S[k];if(v!==undefined)cfg[k]=v;});return cfg;}
+  function _apply(cfg){if(!cfg||cfg._module!==MODULE_ID)return false;SYNC_KEYS.forEach(k=>{if(cfg[k]!==undefined)window._S[k]=cfg[k];});return true;}
+
+  function exportHTML(onSuccess){
+    const cfg=_collect();const cfgJson=JSON.stringify(cfg);
+    const _ovs=[];document.querySelectorAll('.overlay.open').forEach(function(ov){_ovs.push(ov);ov.classList.remove('open');});
+    let src=document.documentElement.outerHTML;
+    _ovs.forEach(function(ov){ov.classList.add('open');});
+    const OPEN='<script id="'+CFG_TAG_ID+'" type="application/json">';
+    const CLOSE='<'+'/'+'script>';
+    const parts=src.split(OPEN);
+    if(parts.length<2){const BC='<'+'/'+'body>';src=src.replace(BC,OPEN+cfgJson+CLOSE+'\n'+BC);}
+    else{const inner=parts[1].split(CLOSE);inner[0]=cfgJson;parts[1]=inner.join(CLOSE);src=parts.join(OPEN);}
+    const output='<!DOCTYPE html>\n'+src;
+    const blob=new Blob([output],{type:'text/html;charset=utf-8'});
+    const a=document.createElement('a');const d=new Date();
+    const stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+    a.download='DECAL_RIRO_'+stamp+'.html';
+    a.href=URL.createObjectURL(blob);a.click();URL.revokeObjectURL(a.href);
+    if(onSuccess)onSuccess();
+  }
+
+  function exportJSON(){
+    const cfg=_collect();
+    const blob=new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'});
+    const a=document.createElement('a');const d=new Date();
+    const stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+    a.download='DECAL_RIRO_config_'+stamp+'.json';
+    a.href=URL.createObjectURL(blob);a.click();URL.revokeObjectURL(a.href);
+  }
+
+  function importJSON(input,onSuccess,onError){
+    const file=input.files[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=function(e){
+      try{
+        const cfg=JSON.parse(e.target.result);
+        if(typeof cfg!=='object'||!cfg._module||cfg._module!==MODULE_ID){onError&&onError('File không hợp lệ!');return;}
+        _apply(cfg);onSuccess&&onSuccess();setTimeout(()=>location.reload(),500);
+      }catch(err){onError&&onError(err.message);}
+    };
+    reader.readAsText(file,'utf-8');
+  }
+
+  /* ── LƯU MẶC ĐỊNH ──
+     Snapshot toàn bộ config hiện tại vào _S['dc_user_default'].
+     Khi Reset → khôi phục về snapshot này thay vì factory default. */
+  function _doSaveDefault(){
+    saveDefault();
+    // Cập nhật timestamp hiển thị
+    const el=document.getElementById('dc_defaultSavedAt');
+    if(el)el.textContent='Đã lưu lúc '+new Date().toLocaleTimeString('vi-VN');
+    // Xuất HTML luôn để nhúng dc_user_default vào file
+    exportHTML(()=>APP.showMsg('syncDefaultMsg'));
+  }
+
+  function saveDefault(){
+    const snap=_collect();
+    window._S['dc_user_default']=JSON.stringify(snap);
+    return snap;
+  }
+  function loadDefault(){
+    try{
+      const raw=window._S['dc_user_default'];
+      if(!raw)return null;
+      return JSON.parse(raw);
+    }catch{return null;}
+  }
+  function hasDefault(){return !!window._S['dc_user_default'];}
+
+  /* Xuất file HTML với config mặc định được nhúng vào embedded JSON
+     Đây là cách duy nhất để "lưu" qua lần tải trang — vì _S chỉ là RAM */
+  function exportDefaultHTML(onSuccess){
+    saveDefault(); // lưu snapshot vào _S trước
+    exportHTML(onSuccess); // xuất file HTML (embedded JSON sẽ chứa dc_user_default)
+  }
+
+  function _applySnap(snap){_apply(snap);}
+  return{exportJSON,importJSON,exportHTML,exportDefaultHTML,saveDefault,loadDefault,hasDefault,_applySnap,_doSaveDefault};
+})();
+window.SYNC=SYNC;
+
+/* ── RESET HELPER ──
+   Mọi nút ↩ Reset trong module sẽ gọi RESET.full() thay vì factory default.
+   Nếu user đã lưu mặc định → dùng snapshot đó. Nếu chưa → giữ nguyên hành vi cũ. */
+const RESET=(()=>{
+  function full(confirm_msg,onReset){
+    if(confirm_msg&&!confirm(confirm_msg))return;
+    const snap=SYNC.loadDefault();
+    if(snap){
+      // Áp snapshot vào _S rồi reload
+      SYNC._applySnap(snap);
+      if(onReset)onReset();
+      setTimeout(()=>location.reload(),300);
+    } else {
+      // Không có default → chạy hàm reset gốc
+      if(onReset)onReset();
+    }
+  }
+  return{full};
+})();
+window.RESET=RESET;
+
+</script>
+</body></html>

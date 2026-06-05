@@ -1,0 +1,2549 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hệ Thống Báo Giá In Ấn FASTPRINT</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+<!-- RIRO QUICK WIN v1: prefetch 6 modules ngầm sau khi load index — đổi tab tức thì -->
+<link rel="prefetch" href="DECAL_RIRO_2026.html">
+<link rel="prefetch" href="FOLDER.html">
+<link rel="prefetch" href="CATALOGUE.html">
+<link rel="prefetch" href="IN NHANH KTS.html">
+<link rel="prefetch" href="BAO THU.html">
+<link rel="prefetch" href="TUI GIAY.html">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --brand:#0d3b6e;--brand-mid:#1a5da8;--brand-light:#2e7dd6;
+  --accent:#f97316;--green:#16a34a;--red:#dc2626;
+  --bg:#f0f4f9;--surface:#fff;--surface2:#f7f9fc;
+  --border:#dde3ec;--border2:#c8d3e4;
+  --text1:#0d1b2e;--text2:#4a5a72;--text3:#8494aa;
+  --radius:10px;--radius-sm:7px;
+  --shadow:0 2px 16px rgba(13,59,110,.10);
+  --tr:.18s cubic-bezier(.4,0,.2,1);
+  --ring:0 0 0 3px rgba(46,125,214,.18);
+}
+html,body{height:100%;}
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--text1);display:flex;flex-direction:column;height:100vh;overflow:hidden;}
+
+/* A11y + motion */
+:focus{outline:none;}
+:focus-visible{box-shadow:var(--ring);border-radius:10px;}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+
+/* ── HEADER ── */
+header{
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-mid) 100%);
+  padding:0 20px;height:52px;display:flex;align-items:center;gap:14px;
+  flex-shrink:0;box-shadow:0 2px 12px rgba(13,59,110,.25);z-index:20;
+}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:30px;height:30px;background:var(--accent);border-radius:8px;display:grid;place-items:center;font-size:15px;}
+.logo-brand{font-size:15px;font-weight:800;color:#fff;letter-spacing:.04em;}
+.logo-tag{font-size:9px;color:rgba(255,255,255,.5);letter-spacing:.07em;text-transform:uppercase;margin-top:1px;}
+.h-div{width:1px;height:24px;background:rgba(255,255,255,.2);}
+.h-title{font-size:12.5px;font-weight:500;color:rgba(255,255,255,.75);}
+.h-spacer{flex:1;}
+.btn-hdr{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:rgba(255,255,255,.8);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:5px 12px;cursor:pointer;transition:all var(--tr);font-family:inherit;flex-shrink:0;}
+.btn-hdr:hover,.btn-hdr.active{background:rgba(255,255,255,.2);color:#fff;}
+
+/* ── TAB BAR ── */
+.tab-bar-wrap{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+  position:relative;
+  z-index:10;
+  box-shadow:0 6px 18px rgba(13,59,110,.08);
+}
+.tab-bar{
+  display:flex;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  padding:8px 18px;
+  gap:8px;
+}
+.tab-bar::-webkit-scrollbar{display:none;}
+
+.tab-item{
+  display:flex;align-items:center;gap:6px;
+  padding:0 18px;height:54px;
+  border:1px solid transparent;
+  background:linear-gradient(180deg,#ffffff 0%, #fbfdff 100%);
+  cursor:pointer;font-family:inherit;
+  white-space:nowrap;flex-shrink:0;
+  position:relative;
+  border-bottom:2.5px solid transparent;
+  transition:transform var(--tr), box-shadow var(--tr), border-color var(--tr), background var(--tr);
+  border-radius:12px;
+}
+.tab-item:focus-visible{box-shadow:var(--ring);border-radius:10px;}
+
+/* Gạch chân animated */
+.tab-item::before{
+  content:'';
+  position:absolute;left:14px;right:14px;bottom:9px;
+  height:3px;border-radius:3px;
+  background:var(--tab-grad, linear-gradient(90deg, var(--brand), var(--brand-light)));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .22s cubic-bezier(.4,0,.2,1);
+}
+.tab-item:hover::before{transform:scaleX(1);}
+.tab-item.active::before{transform:scaleX(1);}
+.tab-item:hover{transform:translateY(-1px);border-color:rgba(13,59,110,.12);box-shadow:0 10px 22px rgba(13,59,110,.10);}
+.tab-item.active{border-color:rgba(13,59,110,.16);box-shadow:0 12px 26px rgba(13,59,110,.12);}
+
+/* Tên tab — gradient text riêng từng module (set qua JS) */
+.tab-name{
+  font-size:14.5px;font-weight:700;
+  line-height:1;
+  background-clip:text;-webkit-background-clip:text;
+  color:var(--text3);
+  -webkit-text-fill-color:var(--text3);
+  transition:all var(--tr);
+  position:relative;
+}
+.tab-item:hover .tab-name{
+  -webkit-text-fill-color:transparent;
+}
+.tab-item.active .tab-name{
+  font-weight:800;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 6px rgba(0,0,0,.12));
+}
+
+.tab-badge{
+  font-size:8px;font-weight:700;
+  background:var(--accent);color:#fff;
+  border-radius:10px;padding:1.5px 5px;
+  flex-shrink:0;
+}
+
+/* No-file */
+.tab-item.no-file{opacity:.5;}
+.tab-item.no-file::after{content:'⚠';font-size:9px;position:absolute;top:5px;right:4px;color:var(--accent);opacity:1;}
+
+/* ── CONTENT ── */
+.content{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+
+/* Welcome — lưới thẻ căn giữa màn hình */
+.welcome{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:0;padding:20px 16px;animation:fadeUp .3s ease;overflow-y:auto;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.welcome-inner{width:100%;max-width:1040px;}
+.welcome-title{
+  width:100%;text-align:center;font-size:28px;font-weight:800;letter-spacing:.02em;
+  line-height:1.6;color:var(--brand);margin:0 0 10px;padding:4px 16px 6px;
+  text-shadow:0 1px 0 rgba(13,59,110,.08);
+}
+.welcome-sub{
+  text-align:center;font-size:14px;font-weight:600;color:var(--text3);
+  letter-spacing:.1em;text-transform:uppercase;margin:0 0 28px;
+}
+.wc-grid{
+  width:100%;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:18px 20px;
+  padding:8px 4px max(20px,calc(8px + env(safe-area-inset-bottom,0px)));
+  box-sizing:border-box;
+}
+.wc{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:20px 22px;cursor:pointer;transition:all var(--tr);
+  display:flex;align-items:stretch;min-height:96px;min-width:0;
+  position:relative;overflow:hidden;
+  box-shadow:0 2px 12px rgba(13,59,110,.07);
+}
+.wc:focus-visible{box-shadow:var(--ring);border-radius:16px;}
+.wc::before{
+  content:'';position:absolute;inset:0;
+  opacity:0;transition:opacity var(--tr);
+}
+.wc:hover{border-color:transparent;box-shadow:0 8px 24px rgba(13,59,110,.14);transform:translateY(-2px);}
+.wc:hover::before{opacity:.07;}
+.wc-inner{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;}
+.wc-ico{
+  font-size:30px;line-height:1;flex-shrink:0;width:48px;height:48px;
+  display:grid;place-items:center;background:var(--surface2);border-radius:14px;
+  border:1px solid var(--border);
+}
+.wc-body{flex:1;min-width:0;}
+.wc-nm{
+  font-size:16.5px;font-weight:800;line-height:1.25;
+  background-clip:text;-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.wc-desc{font-size:12.5px;color:var(--text2);line-height:1.45;margin-top:8px;}
+.wc:hover .wc-nm{filter:drop-shadow(0 1px 4px rgba(0,0,0,.12));}
+
+/* ── HƯỚNG DẪN SỬ DỤNG ── */
+.guide-section{
+  margin-top:36px;padding-top:28px;
+  border-top:1.5px dashed var(--border2);
+}
+.guide-heading{
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:18px;display:flex;align-items:center;gap:8px;
+}
+.guide-heading::after{content:'';flex:1;height:1px;background:var(--border);}
+.guide-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:14px;
+}
+.guide-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:18px 20px;
+  display:flex;gap:14px;align-items:flex-start;
+  box-shadow:0 1px 8px rgba(13,59,110,.05);
+  transition:box-shadow var(--tr),border-color var(--tr);
+}
+.guide-card:hover{border-color:var(--brand-light);box-shadow:0 4px 16px rgba(13,59,110,.10);}
+.guide-ico{
+  width:40px;height:40px;border-radius:11px;flex-shrink:0;
+  display:grid;place-items:center;font-size:19px;
+}
+.guide-ico.blue {background:#eff6ff;border:1px solid #bfdbfe;}
+.guide-ico.green{background:#f0fdf4;border:1px solid #bbf7d0;}
+.guide-ico.amber{background:#fffbeb;border:1px solid #fde68a;}
+.guide-ico.purple{background:#faf5ff;border:1px solid #e9d5ff;}
+.guide-body{}
+.guide-title{font-size:13.5px;font-weight:800;color:var(--text1);margin-bottom:5px;line-height:1.3;}
+.guide-desc{font-size:12.5px;color:var(--text2);line-height:1.6;}
+.guide-tag{
+  display:inline-block;margin-top:8px;font-size:10.5px;font-weight:700;
+  padding:2px 9px;border-radius:20px;letter-spacing:.04em;
+}
+.guide-tag.green{background:#dcfce7;color:#15803d;}
+.guide-tag.blue {background:#dbeafe;color:#1d4ed8;}
+.guide-tag.amber{background:#fef3c7;color:#92400e;}
+.guide-tag.purple{background:#ede9fe;color:#6d28d9;}
+
+/* Mật khẩu mở cài đặt */
+.pass-overlay{
+  position:fixed;inset:0;z-index:120;background:rgba(13,27,46,.52);
+  display:none;align-items:center;justify-content:center;padding:20px;
+  backdrop-filter:blur(3px);
+}
+.pass-overlay.open{display:flex;}
+.pass-box{
+  width:100%;max-width:400px;background:var(--surface);border-radius:var(--radius);
+  padding:22px 22px 18px;box-shadow:0 12px 40px rgba(13,59,110,.2);
+}
+.pass-box h3{font-size:17px;font-weight:800;margin-bottom:6px;color:var(--text1);}
+.pass-hint{font-size:12px;color:var(--text3);margin-bottom:14px;line-height:1.45;}
+.pass-actions{display:flex;gap:10px;margin-top:14px;}
+.btn-pass-cancel{flex:0;padding:9px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:transparent;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;color:var(--text2);}
+.btn-pass-ok{flex:1;padding:9px 14px;border:none;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--brand),var(--brand-light));color:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;}
+.pass-err{font-size:12px;color:var(--red);margin-top:8px;display:none;}
+
+/* iframe */
+.iframe-wrapper{flex:1;display:none;flex-direction:column;overflow:hidden;}
+.iframe-wrapper.visible{display:flex;}
+.iframe-box{flex:1;position:relative;display:flex;flex-direction:column;}
+.module-frame{flex:1;border:none;width:100%;}
+.load-overlay{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5;}
+.load-overlay.show{opacity:1;pointer-events:auto;}
+.spinner{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--brand-light);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ══ SETTINGS ══ */
+.s-overlay{position:fixed;inset:0;background:rgba(13,27,46,.45);z-index:100;display:flex;align-items:flex-start;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .22s;backdrop-filter:blur(2px);}
+.s-overlay.open{opacity:1;pointer-events:auto;}
+.s-panel{width:520px;height:100%;background:var(--surface);box-shadow:-4px 0 32px rgba(13,59,110,.18);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s cubic-bezier(.4,0,.2,1);}
+.s-overlay.open .s-panel{transform:translateX(0);}
+.sp-hdr{padding:16px 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.sp-title{font-size:16px;font-weight:700;flex:1;}
+.sp-close{width:28px;height:28px;display:grid;place-items:center;border:none;background:transparent;cursor:pointer;border-radius:6px;font-size:16px;color:var(--text2);transition:all var(--tr);}
+.sp-close:hover{background:var(--bg);}
+.sp-tabs{display:flex;border-bottom:1px solid var(--border);flex-shrink:0;padding:0 20px;}
+.sp-tab{font-size:12.5px;font-weight:600;color:var(--text3);padding:10px 14px;cursor:pointer;border-bottom:2px solid transparent;transition:all var(--tr);background:transparent;border-top:none;border-left:none;border-right:none;font-family:inherit;}
+.sp-tab:hover{color:var(--text2);}
+.sp-tab.active{color:var(--brand);border-bottom-color:var(--brand-light);}
+.sp-body{flex:1;overflow-y:auto;padding:18px 20px;}
+
+/* form */
+.add-card{background:var(--bg);border:1.5px dashed var(--border2);border-radius:var(--radius);padding:18px;margin-bottom:20px;}
+.card-title{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px;}
+.field{margin-bottom:12px;}
+.field label{display:block;font-size:11.5px;font-weight:600;color:var(--text2);margin-bottom:5px;}
+.field input,.field select{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-family:inherit;background:var(--surface);color:var(--text1);transition:border-color var(--tr);outline:none;}
+.field input:focus{border-color:var(--brand-light);box-shadow:0 0 0 3px rgba(46,125,214,.1);}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.badge-row{display:flex;gap:8px;align-items:center;}
+.badge-row input{flex:1;}
+.badge-pill{font-size:9px;font-weight:700;background:var(--accent);color:#fff;border-radius:10px;padding:2px 7px;}
+
+/* Upload zone */
+.upload-zone{border:1.5px dashed var(--border2);border-radius:var(--radius-sm);padding:16px 12px;text-align:center;cursor:pointer;transition:all var(--tr);background:var(--surface);position:relative;}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--brand-light);background:#edf2fb;}
+.upload-zone.has-file{border-color:var(--green);background:#f0fdf4;}
+.uz-icon{font-size:22px;margin-bottom:5px;}
+.uz-text{font-size:12px;color:var(--text2);line-height:1.5;}
+.uz-filename{font-size:12px;font-weight:600;color:var(--green);margin-top:4px;}
+.uz-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+
+.btn-primary{width:100%;padding:9px;border:none;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--brand),var(--brand-light));color:#fff;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;transition:all var(--tr);display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;}
+.btn-primary:hover{filter:brightness(1.08);box-shadow:0 4px 14px rgba(13,59,110,.22);}
+.err-msg{font-size:11.5px;color:var(--red);margin-top:7px;display:none;}
+
+/* module row in settings */
+.sec-title{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;}
+.mod-list{display:flex;flex-direction:column;gap:8px;}
+.mod-row{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.mod-row:hover{box-shadow:var(--shadow);}
+.mod-row-head{display:flex;align-items:center;gap:10px;padding:10px 12px;}
+.mr-dot{width:4px;height:36px;border-radius:4px;flex-shrink:0;}
+.mr-info{flex:1;min-width:0;}
+.mr-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mr-file{font-size:10.5px;color:var(--text3);margin-top:1px;}
+.mr-status{font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;flex-shrink:0;}
+.mr-status.ok{background:#dcfce7;color:#15803d;}
+.mr-status.no{background:#fef3c7;color:#92400e;}
+.mr-actions{display:flex;gap:5px;flex-shrink:0;}
+.btn-ico{width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--border);border-radius:6px;background:transparent;cursor:pointer;font-size:12px;transition:all var(--tr);color:var(--text2);}
+.btn-ico:hover{background:#edf2fb;border-color:var(--brand-light);color:var(--brand);}
+.btn-ico.danger:hover{background:#fef2f2;border-color:#fca5a5;color:var(--red);}
+.btn-ico:disabled{opacity:.3;cursor:not-allowed;}
+
+/* edit panel */
+.mod-edit{display:none;border-top:1px solid var(--border);padding:14px;background:var(--surface2);}
+.mod-edit.open{display:block;}
+.edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.mod-edit .edit-grid > .edit-field:nth-of-type(3){grid-column:1/-1;}
+.edit-field label{display:block;font-size:11px;font-weight:600;color:var(--text2);margin-bottom:4px;}
+.edit-field input{width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12.5px;font-family:inherit;outline:none;transition:border-color var(--tr);}
+.edit-field input:focus{border-color:var(--brand-light);}
+.edit-upload-zone{border:1.5px dashed var(--border2);border-radius:7px;padding:10px;text-align:center;cursor:pointer;position:relative;transition:all var(--tr);background:var(--surface);}
+.edit-upload-zone:hover{border-color:var(--brand-light);background:#edf2fb;}
+.edit-upload-zone.has{border-color:var(--green);background:#f0fdf4;}
+.euz-text{font-size:11px;color:var(--text2);}
+.euz-fn{font-size:11px;font-weight:600;color:var(--green);margin-top:2px;}
+.euz-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.edit-btns{display:flex;gap:8px;margin-top:10px;}
+.btn-save{flex:1;padding:7px;border:none;border-radius:6px;background:linear-gradient(135deg,var(--brand),var(--brand-light));color:#fff;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;transition:all var(--tr);}
+.btn-save:hover{filter:brightness(1.08);}
+.btn-cancel{padding:7px 14px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--text2);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;}
+.btn-cancel:hover{border-color:var(--border2);color:var(--text1);}
+
+.empty-state{text-align:center;padding:28px;color:var(--text3);font-size:12.5px;line-height:1.8;}
+.sp-footer{padding:12px 20px;border-top:1px solid var(--border);flex-shrink:0;}
+.btn-outline{width:100%;padding:8px;border:1.5px solid var(--border2);border-radius:var(--radius-sm);background:transparent;color:var(--text2);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;transition:all var(--tr);}
+.btn-outline:hover{border-color:var(--brand-light);color:var(--brand);background:#edf2fb;}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#1e293b;color:#fff;font-size:12.5px;font-weight:500;padding:9px 18px;border-radius:8px;opacity:0;transition:all .25s;z-index:300;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── LOGIN & USER SYSTEM ── */
+.login-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-mid) 50%,#0a2d56 100%);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.login-box{
+  width:100%;max-width:380px;background:#fff;border-radius:16px;
+  padding:30px 26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);
+  animation:fadeUp .3s ease;
+}
+.login-logo{text-align:center;margin-bottom:22px;}
+.login-logo-icon{font-size:38px;display:block;margin-bottom:8px;}
+.login-logo-brand{font-size:20px;font-weight:800;color:var(--brand);letter-spacing:.04em;}
+.login-logo-sub{font-size:10.5px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-top:3px;}
+.login-title{font-size:14px;font-weight:700;color:var(--text2);margin-bottom:16px;text-align:center;}
+.login-field{margin-bottom:13px;}
+.login-field label{display:block;font-size:11.5px;font-weight:600;color:var(--text2);margin-bottom:5px;}
+.login-field input{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:inherit;outline:none;transition:border-color var(--tr);}
+.login-field input:focus{border-color:var(--brand-light);box-shadow:0 0 0 3px rgba(46,125,214,.12);}
+.btn-login{width:100%;padding:11px;border:none;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--brand),var(--brand-light));color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;transition:all var(--tr);margin-top:4px;}
+.btn-login:hover{filter:brightness(1.08);box-shadow:0 4px 16px rgba(13,59,110,.3);}
+.login-err{font-size:12px;color:var(--red);margin-top:8px;text-align:center;min-height:18px;}
+.login-footer{text-align:center;margin-top:14px;font-size:10.5px;color:var(--text3);}
+/* User chip header */
+.user-chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 10px 4px 5px;}
+.user-avatar{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;}
+.user-name{font-size:12px;font-weight:600;color:rgba(255,255,255,.9);}
+.user-role-badge{font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px;background:rgba(255,255,255,.2);color:rgba(255,255,255,.75);}
+/* Users tab in settings */
+.user-list{display:flex;flex-direction:column;gap:8px;}
+.user-row{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 13px;display:flex;align-items:center;gap:10px;}
+.user-row:hover{box-shadow:var(--shadow);}
+.ur-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0;}
+.ur-info{flex:1;min-width:0;}
+.ur-username{font-size:13px;font-weight:700;color:var(--text1);}
+.ur-displayname{font-size:11px;color:var(--text2);margin-top:1px;}
+.ur-role{font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:10px;flex-shrink:0;}
+.ur-role.admin{background:#dbeafe;color:#1d4ed8;}
+.ur-role.staff{background:#dcfce7;color:#15803d;}
+.ur-role.employee{background:#ede9fe;color:#6d28d9;}
+.ur-role.agency{background:#fef3c7;color:#92400e;}
+.add-user-form{background:var(--bg);border:1.5px dashed var(--border2);border-radius:var(--radius);padding:16px;margin-bottom:16px;}
+
+/* Responsive */
+@media (max-width: 560px){
+  header{padding:0 12px;}
+  .h-title{display:none;}
+  .tab-bar{padding:8px 10px;gap:6px;}
+  .tab-item{height:50px;padding:0 14px;}
+  .tab-name{font-size:14px;}
+  .s-panel{width:100%;}
+  .field-row,.edit-grid{grid-template-columns:1fr;}
+  .welcome-title{font-size:20px;margin-bottom:8px;}
+  .wc{min-height:88px;padding:18px 18px;}
+  .wc-nm{font-size:16px;}
+  .wc-ico{width:44px;height:44px;font-size:26px;}
+}
+</style>
+</head>
+<body>
+<script type="application/json" id="riro-embedded-app">{"version":2,"exportedAt":"2026-06-05T16:29:40.474Z","usersVer":"v3","settingsPass":"999999","settingsPassword":"999999","brandName":"FASTPRINT","slogan":"Hệ thống báo giá tự động","headerTitle":"BÁO GIÁ NHANH","welcomeTitle":"IN ẤN FASTPRINT - ĐƠN GIẢN CHỈ LÀ CÁI CLICK CHUỘT","welcomeSub":"Chọn module báo giá","users":[{"id":"u1","username":"admin","password":"0000","displayName":"Quản trị viên","role":"admin"},{"id":"mq0j71tn6jsg","username":"anna","password":"2288","displayName":"Ms Tú","role":"employee"},{"id":"mq0txrn4w48a","username":"vip","password":"1234","displayName":"vip","role":"agency"},{"id":"mq0ty9d4zy4d","username":"kh","password":"1234","displayName":"khachhang","role":"staff"}],"modules":[{"id":"mq0ip0oqhkde","name":"Tem nhãn","badge":"","hasFile":true,"fileName":"DECAL_RIRO_2026.html","icon":"📄","desc":"Tem nhãn decal bế theo hình"},{"id":"mq0irdgy3j3c","name":"In nhanh KTS","badge":"","hasFile":true,"fileName":"IN_NHANH_RIRO_2026.html","icon":"📄","desc":"In Nhanh trên các đời máy cao cấp FUJI - KONICA"},{"id":"mq0iu9ezi49n","name":"Catalogue - Brochure","badge":"","hasFile":true,"fileName":"CATALOGUE_RIRO_2026.html","icon":"📄","desc":"In ấn phẩm cataloge"},{"id":"mq0iuvy2kj1w","name":"Folder","badge":"","hasFile":true,"fileName":"FOLDER_RIRO_2026.html","icon":"📄","desc":"Folder hồ sơ, ép nhũ, bế — khổ dọc / ngang, số ngăn."},{"id":"mq0is07emmeb","name":"Túi giấy","badge":"","hasFile":true,"fileName":"TUI_GIAY_RIRO_2026.html","icon":"📄","desc":"Túi giấy ngành thời trang"},{"id":"mq0iww8qujws","name":"Bao thư","badge":"","hasFile":true,"fileName":"PHONG_BI_RIRO_2026.html","icon":"📄","desc":"Phong bì thư, phong bì hồ sơ — giấy, kích thước, số mặt in."},{"id":"mq0ih5gi0mbw","name":"Giấy gói","badge":"","hasFile":true,"fileName":"GIAY GOI.html","icon":"📄","desc":"Giấy gói quà"}]}</script>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🖨️</div>
+    <div style="line-height:1">
+      <div class="logo-brand" id="hdr-brand">FASTPRINT</div>
+      <div class="logo-tag" id="hdr-slogan" style="opacity: 0.95;">Hệ thống báo giá tự động</div>
+    </div>
+  </div>
+  <div class="h-div"></div>
+  <div class="h-title" id="hdr-title">BÁO GIÁ NHANH</div>
+  <div class="h-spacer"></div>
+  <div class="user-chip" id="user-chip" style="display: flex;">
+    <div class="user-avatar" id="user-avatar-hdr" style="background: rgb(29, 78, 216);">Q</div>
+    <span class="user-name" id="user-name-hdr">Quản trị viên</span>
+    <span class="user-role-badge" id="user-role-hdr">Admin</span>
+  </div>
+  <button class="btn-hdr" id="btn-logout" onclick="logout()" style="margin-left: 6px;">⏻ Thoát</button>
+  <button class="btn-hdr active" id="btn-settings" onclick="toggleSettings()" style="">⚙️ Cài đặt</button>
+</header>
+
+<!-- TAB BAR -->
+<div class="tab-bar-wrap">
+  <div class="tab-bar" id="tab-bar" role="tablist" aria-label="Danh sách module báo giá"><button class="tab-item active" type="button" role="tab" aria-selected="true" aria-controls="module-frame" style="--tab-grad: linear-gradient(90deg,#1d4ed8,#60a5fa);">
+      <span class="tab-name" style="background-image:linear-gradient(135deg,#1d4ed8,#60a5fa)">Tem nhãn</span>
+      
+    </button><button class="tab-item" type="button" role="tab" aria-selected="false" aria-controls="module-frame" style="--tab-grad: linear-gradient(90deg,#7c3aed,#c4b5fd);">
+      <span class="tab-name" style="background-image:linear-gradient(135deg,#7c3aed,#c4b5fd)">In nhanh KTS</span>
+      
+    </button><button class="tab-item" type="button" role="tab" aria-selected="false" aria-controls="module-frame" style="--tab-grad: linear-gradient(90deg,#0f766e,#34d399);">
+      <span class="tab-name" style="background-image:linear-gradient(135deg,#0f766e,#34d399)">Catalogue - Brochure</span>
+      
+    </button><button class="tab-item" type="button" role="tab" aria-selected="false" aria-controls="module-frame" style="--tab-grad: linear-gradient(90deg,#b45309,#fbbf24);">
+      <span class="tab-name" style="background-image:linear-gradient(135deg,#b45309,#fbbf24)">Folder</span>
+      
+    </button><button class="tab-item" type="button" role="tab" aria-selected="false" aria-controls="module-frame" style="--tab-grad: linear-gradient(90deg,#be123c,#fb7185);">
+      <span class="tab-name" style="background-image:linear-gradient(135deg,#be123c,#fb7185)">Túi giấy</span>
+      
+    </button><button class="tab-item" type="button" role="tab" aria-selected="false" aria-controls="module-frame" style="--tab-grad: linear-gradient(90deg,#0369a1,#38bdf8);">
+      <span class="tab-name" style="background-image:linear-gradient(135deg,#0369a1,#38bdf8)">Bao thư</span>
+      
+    </button><button class="tab-item" type="button" role="tab" aria-selected="false" aria-controls="module-frame" style="--tab-grad: linear-gradient(90deg,#15803d,#4ade80);">
+      <span class="tab-name" style="background-image:linear-gradient(135deg,#15803d,#4ade80)">Giấy gói</span>
+      
+    </button></div>
+</div>
+
+<div class="content">
+  <div class="welcome" id="welcome-screen" style="display: none;">
+    <div class="welcome-inner">
+      <h2 class="welcome-title" id="welcome-title-el">IN ẤN FASTPRINT - ĐƠN GIẢN CHỈ LÀ CÁI CLICK CHUỘT</h2>
+      <p class="welcome-sub" id="welcome-sub-el">Chọn module báo giá</p>
+      <div class="wc-grid" id="wc-grid" style="margin-bottom:0;"><div class="wc" role="button" tabindex="0" style="opacity: 1; border-color: rgba(29, 78, 216, 0.133);"><div class="wc-inner"><div class="wc-ico">📄</div><div class="wc-body"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><div class="wc-nm" style="background-image: linear-gradient(135deg, rgb(29, 78, 216), rgb(96, 165, 250));">Tem nhãn</div></div><div class="wc-desc">Tem nhãn decal bế theo hình</div></div></div></div><div class="wc" role="button" tabindex="0" style="opacity: 1; border-color: rgba(124, 58, 237, 0.133);"><div class="wc-inner"><div class="wc-ico">📄</div><div class="wc-body"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><div class="wc-nm" style="background-image: linear-gradient(135deg, rgb(124, 58, 237), rgb(196, 181, 253));">In nhanh KTS</div></div><div class="wc-desc">In Nhanh trên các đời máy cao cấp FUJI - KONICA</div></div></div></div><div class="wc" role="button" tabindex="0" style="opacity: 1; border-color: rgba(15, 118, 110, 0.133);"><div class="wc-inner"><div class="wc-ico">📄</div><div class="wc-body"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><div class="wc-nm" style="background-image: linear-gradient(135deg, rgb(15, 118, 110), rgb(52, 211, 153));">Catalogue - Brochure</div></div><div class="wc-desc">In ấn phẩm cataloge</div></div></div></div><div class="wc" role="button" tabindex="0" style="opacity: 1; border-color: rgba(180, 83, 9, 0.133);"><div class="wc-inner"><div class="wc-ico">📄</div><div class="wc-body"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><div class="wc-nm" style="background-image: linear-gradient(135deg, rgb(180, 83, 9), rgb(251, 191, 36));">Folder</div></div><div class="wc-desc">Folder hồ sơ, ép nhũ, bế — khổ dọc / ngang, số ngăn.</div></div></div></div><div class="wc" role="button" tabindex="0" style="opacity: 1; border-color: rgba(190, 18, 60, 0.133);"><div class="wc-inner"><div class="wc-ico">📄</div><div class="wc-body"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><div class="wc-nm" style="background-image: linear-gradient(135deg, rgb(190, 18, 60), rgb(251, 113, 133));">Túi giấy</div></div><div class="wc-desc">Túi giấy ngành thời trang</div></div></div></div><div class="wc" role="button" tabindex="0" style="opacity: 1; border-color: rgba(3, 105, 161, 0.133);"><div class="wc-inner"><div class="wc-ico">📄</div><div class="wc-body"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><div class="wc-nm" style="background-image: linear-gradient(135deg, rgb(3, 105, 161), rgb(56, 189, 248));">Bao thư</div></div><div class="wc-desc">Phong bì thư, phong bì hồ sơ — giấy, kích thước, số mặt in.</div></div></div></div><div class="wc" role="button" tabindex="0" style="opacity: 1; border-color: rgba(21, 128, 61, 0.133);"><div class="wc-inner"><div class="wc-ico">📄</div><div class="wc-body"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"><div class="wc-nm" style="background-image: linear-gradient(135deg, rgb(21, 128, 61), rgb(74, 222, 128));">Giấy gói</div></div><div class="wc-desc">Giấy gói quà</div></div></div></div></div>
+
+      <!-- HƯỚNG DẪN SỬ DỤNG -->
+      <div class="guide-section">
+        <div class="guide-heading">📖 Hướng dẫn sử dụng</div>
+        <div class="guide-grid">
+
+          <!-- 1. Tính & xuất báo giá -->
+          <div class="guide-card">
+            <div class="guide-ico blue">📄</div>
+            <div class="guide-body">
+              <div class="guide-title">Tính giá &amp; xuất báo giá cho khách</div>
+              <div class="guide-desc">Chọn sản phẩm → nhập kích thước, vật liệu, số lượng → <strong>giá tự tính ngay tức thì.</strong> Bấm <strong>📄 Xuất Báo Giá</strong> để xem phiếu hoàn chỉnh — bao gồm bảng tham chiếu nhiều mức số lượng, tiện gửi ngay cho khách.</div>
+              <span class="guide-tag blue">Lưu ảnh hoặc copy gửi Zalo / Messenger</span>
+            </div>
+          </div>
+
+          <!-- 2. Điều chỉnh giá xuất -->
+          <div class="guide-card">
+            <div class="guide-ico amber">⚙️</div>
+            <div class="guide-body">
+              <div class="guide-title">Tự điều chỉnh giá xuất theo biên lợi nhuận</div>
+              <div class="guide-desc">Hệ thống tính giá gốc từ RIRO. Bạn muốn cộng thêm lợi nhuận hoặc chiết khấu riêng cho khách? Bấm <strong>⚙️ Điều Chỉnh Giá Xuất</strong> — chỉnh theo <em>% lợi nhuận</em> hoặc <em>cộng/trừ thẳng số tiền.</em> Báo giá xuất ra theo giá bạn đã chỉnh, <strong>hoàn toàn không ảnh hưởng bảng giá gốc.</strong></div>
+              <span class="guide-tag amber">Chủ động định giá — linh hoạt từng đơn hàng</span>
+            </div>
+          </div>
+
+          <!-- 3. Toggle VAT -->
+          <div class="guide-card">
+            <div class="guide-ico green">☑️</div>
+            <div class="guide-body">
+              <div class="guide-title">Hiện / ẩn dòng "Giá đã bao gồm VAT"</div>
+              <div class="guide-desc">Sau khi có kết quả, nút <strong>☑️ Hiển thị "Giá đã bao gồm VAT"</strong> xuất hiện ngay bên dưới. Tắt đi → phiếu báo giá gửi khách sẽ <em>không hiện dòng VAT</em> — gọn hơn khi khách lẻ không cần xuất hóa đơn. Bật lại bất cứ lúc nào, trạng thái tự lưu.</div>
+              <span class="guide-tag green">Phù hợp cả khách lẻ lẫn khách doanh nghiệp</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!-- END HƯỚNG DẪN -->
+
+    </div>
+  </div>
+
+  <div class="iframe-wrapper visible" id="iframe-wrapper">
+    <div class="iframe-box">
+      <div class="load-overlay" id="load-overlay">
+        <div class="spinner"></div>
+        <div style="font-size:12px;color:var(--text2)">Đang tải module…</div>
+      </div>
+      <iframe class="module-frame" id="module-frame" title="Module báo giá" allow="clipboard-write; clipboard-read" src="blob:null/20f08bc7-8470-4d37-bc13-1770ff8aac18"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Mật khẩu mở cài đặt -->
+<div class="pass-overlay" id="pass-overlay" onclick="passOverlayBg(event)">
+  <div class="pass-box" onclick="event.stopPropagation()">
+    <h3>Mở cài đặt</h3>
+    <p class="pass-hint">Nhập mật khẩu để chỉnh danh sách module, thương hiệu và xuất file HTML mới.</p>
+    <div class="field" style="margin-bottom:0">
+      <label>Mật khẩu</label>
+      <input type="password" id="inp-settings-pass" autocomplete="current-password" placeholder="••••••" onkeydown="if(event.key==='Enter')submitSettingsPass()">
+    </div>
+    <div class="pass-err" id="pass-err" style="display: none;">Mật khẩu không đúng.</div>
+    <div class="pass-actions">
+      <button type="button" class="btn-pass-cancel" onclick="closePassOverlay()">Huỷ</button>
+      <button type="button" class="btn-pass-ok" onclick="submitSettingsPass()">Mở cài đặt</button>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="s-overlay open" id="s-overlay" onclick="overlayBg(event)">
+  <div class="s-panel">
+    <div class="sp-hdr">
+      <span style="font-size:18px">⚙️</span>
+      <span class="sp-title">Cài đặt hệ thống</span>
+      <button class="sp-close" onclick="closeSettings()">✕</button>
+    </div>
+    <div class="sp-tabs">
+      <button type="button" class="sp-tab" id="stab-brand" onclick="switchTab('brand',this)">🏷 Thương hiệu</button>
+      <button type="button" class="sp-tab" id="stab-add" onclick="switchTab('add',this)">➕ Thêm mới</button>
+      <button type="button" class="sp-tab active" id="stab-list" onclick="switchTab('list',this)">📋 Danh sách (<span id="tab-count">7</span>)</button>
+      <button type="button" class="sp-tab" id="stab-users" onclick="switchTab('users',this)">👥 Người dùng</button>
+    </div>
+    <div class="sp-body">
+
+      <div id="tab-brand" style="display: none;">
+        <div class="add-card" style="margin-bottom:16px">
+          <div class="card-title">🏷 Thương hiệu — Logo góc trái</div>
+          <div class="field">
+            <label>Tên thương hiệu (dòng lớn)</label>
+            <input type="text" id="inp-brand-name" placeholder="Ví dụ: RIRO PRINT">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>Slogan (dòng nhỏ dưới logo)</label>
+            <input type="text" id="inp-slogan" placeholder="Ví dụ: Hệ thống báo giá tự động">
+          </div>
+          <button type="button" class="btn-primary" style="margin-top:12px" onclick="saveBrand()">💾 Lưu logo</button>
+        </div>
+        <div class="add-card" style="margin-bottom:16px">
+          <div class="card-title">📢 Khẩu hiệu — Giữa thanh header</div>
+          <div class="field" style="margin-bottom:0">
+            <label>Nội dung hiển thị giữa header</label>
+            <input type="text" id="inp-header-title" placeholder="Ví dụ: BÁO GIÁ NHANH — ĐỒNG HÀNH CÙNG XƯỞNG IN">
+          </div>
+          <button type="button" class="btn-primary" style="margin-top:12px" onclick="saveHeaderTitle()">💾 Lưu khẩu hiệu</button>
+        </div>
+        <div class="add-card" style="margin-bottom:16px">
+          <div class="card-title">🏠 Tiêu đề trang chủ</div>
+          <div class="field">
+            <label>Dòng lớn (gradient)</label>
+            <input type="text" id="inp-welcome-title" placeholder="IN ẤN RIRO — BÁO GIÁ NHANH — ĐỒNG HÀNH CÙNG XƯỞNG IN">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>Dòng phụ (nhỏ bên dưới)</label>
+            <input type="text" id="inp-welcome-sub" placeholder="Chọn module báo giá">
+          </div>
+          <button type="button" class="btn-primary" style="margin-top:12px" onclick="saveWelcomeText()">💾 Lưu tiêu đề trang chủ</button>
+        </div>
+        <div class="add-card" style="margin-bottom:0">
+          <div class="card-title">Mật khẩu mở cài đặt</div>
+          <p style="font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:12px">Đặt mật khẩu để vào Cài đặt, chỉnh module và xuất file HTML. Mặc định ban đầu: <strong>999999</strong> (đổi bên dưới nếu cần).</p>
+          <div class="field">
+            <label>Mật khẩu mới</label>
+            <input type="password" id="inp-set-pass-new" autocomplete="new-password" placeholder="Tối thiểu 4 ký tự">
+          </div>
+          <div class="field">
+            <label>Nhập lại mật khẩu</label>
+            <input type="password" id="inp-set-pass-confirm" autocomplete="new-password" placeholder="Nhập lại giống trên" onkeydown="if(event.key==='Enter')saveSettingsPassword()">
+          </div>
+          <div class="err-msg" id="pass-set-err" style="margin-top: 0px; margin-bottom: 8px; display: none;"></div>
+          <button type="button" class="btn-primary" onclick="saveSettingsPassword()">🔐 Lưu mật khẩu cài đặt</button>
+        </div>
+      </div><!-- /tab-brand -->
+
+      <!-- ADD -->
+      <div id="tab-add" style="display: none;">
+        <div class="add-card">
+          <div class="card-title">Thông tin danh mục mới</div>
+          <div class="field">
+            <label>Tên danh mục</label>
+            <input type="text" id="inp-name" placeholder="Ví dụ: Namecard, Lịch Để Bàn…">
+          </div>
+          <div class="field-row">
+            <div class="field" style="margin-bottom:0">
+              <label>Icon <span style="font-weight:400;color:var(--text3)">(emoji)</span></label>
+              <input type="text" id="inp-icon" placeholder="📄" maxlength="4">
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label>Badge <span style="font-weight:400;color:var(--text3)">(tuỳ chọn)</span></label>
+              <div class="badge-row">
+                <input type="text" id="inp-badge" placeholder="new" maxlength="6" oninput="prevBadge('inp-badge','badge-prev')">
+                <span class="badge-pill" id="badge-prev" style="display:none"></span>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Mô tả báo giá <span style="font-weight:400;color:var(--text3)">(hiện dưới thẻ chọn)</span></label>
+            <textarea id="inp-desc" rows="2" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-family:inherit;resize:vertical" placeholder="Ngắn gọn: module này báo giá những gì…"></textarea>
+          </div>
+          <div class="field">
+            <label>File HTML <span style="font-weight:400;color:var(--text3)">(tải từ máy tính)</span></label>
+            <div class="upload-zone" id="add-uz" ondragover="dragOver(event,'add-uz')" ondragleave="dragLeave('add-uz')" ondrop="dropFile(event,'add')">
+              <input type="file" class="uz-input" id="add-file-inp" accept=".html" onchange="fileChosen(this,'add')">
+              <div class="uz-icon">📂</div>
+              <div class="uz-text">Kéo thả hoặc <strong>nhấn để chọn</strong> file .html</div>
+              <div class="uz-filename" id="add-fname"></div>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="addModule()">＋ Thêm vào danh sách</button>
+          <div class="err-msg" id="add-err" style="display: none;">Vui lòng chọn file HTML từ máy tính.</div>
+        </div>
+      </div>
+
+      <!-- LIST -->
+      <div id="tab-list" style="">
+        <div class="sec-title">Module đã đăng ký (<span id="list-count">7</span>)</div>
+        <div class="mod-list" id="mod-list"><div class="mod-row" id="row-mq0ip0oqhkde">
+      <div class="mod-row-head">
+        <div class="mr-dot" style="background:linear-gradient(135deg,#1d4ed8,#60a5fa)"></div>
+        <div class="mr-info">
+          <div class="mr-name" style="background:linear-gradient(135deg,#1d4ed8,#60a5fa);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent">Tem nhãn</div>
+          <div class="mr-file">✅ DECAL_RIRO_2026.html</div>
+          <div class="mr-file" style="margin-top:3px;font-size:10.5px;color:var(--text2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Tem nhãn decal bế theo hình</div>
+        </div>
+        <span class="mr-status ok">Sẵn sàng</span>
+        <div class="mr-actions">
+          <button type="button" class="btn-ico" title="Lên" onclick="moveM(0,-1)" disabled="">↑</button>
+          <button type="button" class="btn-ico" title="Xuống" onclick="moveM(0,1)">↓</button>
+          <button type="button" class="btn-ico" title="Chỉnh sửa" onclick="toggleEdit('mq0ip0oqhkde')">✏️</button>
+          <button type="button" class="btn-ico danger" title="Xoá" onclick="deleteM('mq0ip0oqhkde')">🗑</button>
+        </div>
+      </div>
+      <div class="mod-edit" id="edit-mq0ip0oqhkde">
+        <div class="edit-grid">
+          <div class="edit-field">
+            <label>Tên danh mục</label>
+            <input type="text" id="ename-mq0ip0oqhkde" value="Tem nhãn">
+          </div>
+          <div class="edit-field">
+            <label>Badge</label>
+            <input type="text" id="ebadge-mq0ip0oqhkde" value="" maxlength="6">
+          </div>
+          <div class="edit-field">
+            <label>Icon (emoji)</label>
+            <input type="text" id="eicon-mq0ip0oqhkde" value="📄" maxlength="8">
+          </div>
+        </div>
+        <div class="edit-field" style="margin-bottom:10px">
+          <label>Mô tả báo giá (thẻ chọn)</label>
+          <textarea id="edesc-mq0ip0oqhkde" rows="2" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12.5px;font-family:inherit;resize:vertical">Tem nhãn decal bế theo hình</textarea>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--text2);margin:0 0 5px">
+          Thay file HTML <span style="font-weight:400;color:var(--text3)">(giữ file cũ nếu không chọn)</span>
+        </div>
+        <div class="edit-upload-zone" id="edit-uz-mq0ip0oqhkde" ondragover="dragOver(event,'edit-uz-mq0ip0oqhkde')" ondragleave="dragLeave('edit-uz-mq0ip0oqhkde')" ondrop="dropFile(event,'mq0ip0oqhkde')">
+          <input type="file" class="euz-input" accept=".html" onchange="fileChosen(this,'mq0ip0oqhkde')">
+          <div class="euz-text">🔄 Kéo thả / nhấn để <strong>thay file mới</strong></div>
+          <div class="euz-fn" id="edit-fn-mq0ip0oqhkde"></div>
+        </div>
+        <div class="edit-btns">
+          <button type="button" class="btn-save" onclick="saveEdit('mq0ip0oqhkde')">💾 Lưu thay đổi</button>
+          <button type="button" class="btn-cancel" onclick="toggleEdit('mq0ip0oqhkde')">Huỷ</button>
+        </div>
+      </div>
+    </div><div class="mod-row" id="row-mq0irdgy3j3c">
+      <div class="mod-row-head">
+        <div class="mr-dot" style="background:linear-gradient(135deg,#7c3aed,#c4b5fd)"></div>
+        <div class="mr-info">
+          <div class="mr-name" style="background:linear-gradient(135deg,#7c3aed,#c4b5fd);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent">In nhanh KTS</div>
+          <div class="mr-file">✅ IN_NHANH_RIRO_2026.html</div>
+          <div class="mr-file" style="margin-top:3px;font-size:10.5px;color:var(--text2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">In Nhanh trên các đời máy cao cấp FUJI - KONICA</div>
+        </div>
+        <span class="mr-status ok">Sẵn sàng</span>
+        <div class="mr-actions">
+          <button type="button" class="btn-ico" title="Lên" onclick="moveM(1,-1)">↑</button>
+          <button type="button" class="btn-ico" title="Xuống" onclick="moveM(1,1)">↓</button>
+          <button type="button" class="btn-ico" title="Chỉnh sửa" onclick="toggleEdit('mq0irdgy3j3c')">✏️</button>
+          <button type="button" class="btn-ico danger" title="Xoá" onclick="deleteM('mq0irdgy3j3c')">🗑</button>
+        </div>
+      </div>
+      <div class="mod-edit" id="edit-mq0irdgy3j3c">
+        <div class="edit-grid">
+          <div class="edit-field">
+            <label>Tên danh mục</label>
+            <input type="text" id="ename-mq0irdgy3j3c" value="In nhanh KTS">
+          </div>
+          <div class="edit-field">
+            <label>Badge</label>
+            <input type="text" id="ebadge-mq0irdgy3j3c" value="" maxlength="6">
+          </div>
+          <div class="edit-field">
+            <label>Icon (emoji)</label>
+            <input type="text" id="eicon-mq0irdgy3j3c" value="📄" maxlength="8">
+          </div>
+        </div>
+        <div class="edit-field" style="margin-bottom:10px">
+          <label>Mô tả báo giá (thẻ chọn)</label>
+          <textarea id="edesc-mq0irdgy3j3c" rows="2" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12.5px;font-family:inherit;resize:vertical">In Nhanh trên các đời máy cao cấp FUJI - KONICA</textarea>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--text2);margin:0 0 5px">
+          Thay file HTML <span style="font-weight:400;color:var(--text3)">(giữ file cũ nếu không chọn)</span>
+        </div>
+        <div class="edit-upload-zone" id="edit-uz-mq0irdgy3j3c" ondragover="dragOver(event,'edit-uz-mq0irdgy3j3c')" ondragleave="dragLeave('edit-uz-mq0irdgy3j3c')" ondrop="dropFile(event,'mq0irdgy3j3c')">
+          <input type="file" class="euz-input" accept=".html" onchange="fileChosen(this,'mq0irdgy3j3c')">
+          <div class="euz-text">🔄 Kéo thả / nhấn để <strong>thay file mới</strong></div>
+          <div class="euz-fn" id="edit-fn-mq0irdgy3j3c"></div>
+        </div>
+        <div class="edit-btns">
+          <button type="button" class="btn-save" onclick="saveEdit('mq0irdgy3j3c')">💾 Lưu thay đổi</button>
+          <button type="button" class="btn-cancel" onclick="toggleEdit('mq0irdgy3j3c')">Huỷ</button>
+        </div>
+      </div>
+    </div><div class="mod-row" id="row-mq0iu9ezi49n">
+      <div class="mod-row-head">
+        <div class="mr-dot" style="background:linear-gradient(135deg,#0f766e,#34d399)"></div>
+        <div class="mr-info">
+          <div class="mr-name" style="background:linear-gradient(135deg,#0f766e,#34d399);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent">Catalogue - Brochure</div>
+          <div class="mr-file">✅ CATALOGUE_RIRO_2026.html</div>
+          <div class="mr-file" style="margin-top:3px;font-size:10.5px;color:var(--text2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">In ấn phẩm cataloge</div>
+        </div>
+        <span class="mr-status ok">Sẵn sàng</span>
+        <div class="mr-actions">
+          <button type="button" class="btn-ico" title="Lên" onclick="moveM(2,-1)">↑</button>
+          <button type="button" class="btn-ico" title="Xuống" onclick="moveM(2,1)">↓</button>
+          <button type="button" class="btn-ico" title="Chỉnh sửa" onclick="toggleEdit('mq0iu9ezi49n')">✏️</button>
+          <button type="button" class="btn-ico danger" title="Xoá" onclick="deleteM('mq0iu9ezi49n')">🗑</button>
+        </div>
+      </div>
+      <div class="mod-edit" id="edit-mq0iu9ezi49n">
+        <div class="edit-grid">
+          <div class="edit-field">
+            <label>Tên danh mục</label>
+            <input type="text" id="ename-mq0iu9ezi49n" value="Catalogue - Brochure">
+          </div>
+          <div class="edit-field">
+            <label>Badge</label>
+            <input type="text" id="ebadge-mq0iu9ezi49n" value="" maxlength="6">
+          </div>
+          <div class="edit-field">
+            <label>Icon (emoji)</label>
+            <input type="text" id="eicon-mq0iu9ezi49n" value="📄" maxlength="8">
+          </div>
+        </div>
+        <div class="edit-field" style="margin-bottom:10px">
+          <label>Mô tả báo giá (thẻ chọn)</label>
+          <textarea id="edesc-mq0iu9ezi49n" rows="2" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12.5px;font-family:inherit;resize:vertical">In ấn phẩm cataloge</textarea>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--text2);margin:0 0 5px">
+          Thay file HTML <span style="font-weight:400;color:var(--text3)">(giữ file cũ nếu không chọn)</span>
+        </div>
+        <div class="edit-upload-zone" id="edit-uz-mq0iu9ezi49n" ondragover="dragOver(event,'edit-uz-mq0iu9ezi49n')" ondragleave="dragLeave('edit-uz-mq0iu9ezi49n')" ondrop="dropFile(event,'mq0iu9ezi49n')">
+          <input type="file" class="euz-input" accept=".html" onchange="fileChosen(this,'mq0iu9ezi49n')">
+          <div class="euz-text">🔄 Kéo thả / nhấn để <strong>thay file mới</strong></div>
+          <div class="euz-fn" id="edit-fn-mq0iu9ezi49n"></div>
+        </div>
+        <div class="edit-btns">
+          <button type="button" class="btn-save" onclick="saveEdit('mq0iu9ezi49n')">💾 Lưu thay đổi</button>
+          <button type="button" class="btn-cancel" onclick="toggleEdit('mq0iu9ezi49n')">Huỷ</button>
+        </div>
+      </div>
+    </div><div class="mod-row" id="row-mq0iuvy2kj1w">
+      <div class="mod-row-head">
+        <div class="mr-dot" style="background:linear-gradient(135deg,#b45309,#fbbf24)"></div>
+        <div class="mr-info">
+          <div class="mr-name" style="background:linear-gradient(135deg,#b45309,#fbbf24);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent">Folder</div>
+          <div class="mr-file">✅ FOLDER_RIRO_2026.html</div>
+          <div class="mr-file" style="margin-top:3px;font-size:10.5px;color:var(--text2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Folder hồ sơ, ép nhũ, bế — khổ dọc / ngang, số ngăn.</div>
+        </div>
+        <span class="mr-status ok">Sẵn sàng</span>
+        <div class="mr-actions">
+          <button type="button" class="btn-ico" title="Lên" onclick="moveM(3,-1)">↑</button>
+          <button type="button" class="btn-ico" title="Xuống" onclick="moveM(3,1)">↓</button>
+          <button type="button" class="btn-ico" title="Chỉnh sửa" onclick="toggleEdit('mq0iuvy2kj1w')">✏️</button>
+          <button type="button" class="btn-ico danger" title="Xoá" onclick="deleteM('mq0iuvy2kj1w')">🗑</button>
+        </div>
+      </div>
+      <div class="mod-edit" id="edit-mq0iuvy2kj1w">
+        <div class="edit-grid">
+          <div class="edit-field">
+            <label>Tên danh mục</label>
+            <input type="text" id="ename-mq0iuvy2kj1w" value="Folder">
+          </div>
+          <div class="edit-field">
+            <label>Badge</label>
+            <input type="text" id="ebadge-mq0iuvy2kj1w" value="" maxlength="6">
+          </div>
+          <div class="edit-field">
+            <label>Icon (emoji)</label>
+            <input type="text" id="eicon-mq0iuvy2kj1w" value="📄" maxlength="8">
+          </div>
+        </div>
+        <div class="edit-field" style="margin-bottom:10px">
+          <label>Mô tả báo giá (thẻ chọn)</label>
+          <textarea id="edesc-mq0iuvy2kj1w" rows="2" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12.5px;font-family:inherit;resize:vertical">Folder hồ sơ, ép nhũ, bế — khổ dọc / ngang, số ngăn.</textarea>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--text2);margin:0 0 5px">
+          Thay file HTML <span style="font-weight:400;color:var(--text3)">(giữ file cũ nếu không chọn)</span>
+        </div>
+        <div class="edit-upload-zone" id="edit-uz-mq0iuvy2kj1w" ondragover="dragOver(event,'edit-uz-mq0iuvy2kj1w')" ondragleave="dragLeave('edit-uz-mq0iuvy2kj1w')" ondrop="dropFile(event,'mq0iuvy2kj1w')">
+          <input type="file" class="euz-input" accept=".html" onchange="fileChosen(this,'mq0iuvy2kj1w')">
+          <div class="euz-text">🔄 Kéo thả / nhấn để <strong>thay file mới</strong></div>
+          <div class="euz-fn" id="edit-fn-mq0iuvy2kj1w"></div>
+        </div>
+        <div class="edit-btns">
+          <button type="button" class="btn-save" onclick="saveEdit('mq0iuvy2kj1w')">💾 Lưu thay đổi</button>
+          <button type="button" class="btn-cancel" onclick="toggleEdit('mq0iuvy2kj1w')">Huỷ</button>
+        </div>
+      </div>
+    </div><div class="mod-row" id="row-mq0is07emmeb">
+      <div class="mod-row-head">
+        <div class="mr-dot" style="background:linear-gradient(135deg,#be123c,#fb7185)"></div>
+        <div class="mr-info">
+          <div class="mr-name" style="background:linear-gradient(135deg,#be123c,#fb7185);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent">Túi giấy</div>
+          <div class="mr-file">✅ TUI_GIAY_RIRO_2026.html</div>
+          <div class="mr-file" style="margin-top:3px;font-size:10.5px;color:var(--text2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Túi giấy ngành thời trang</div>
+        </div>
+        <span class="mr-status ok">Sẵn sàng</span>
+        <div class="mr-actions">
+          <button type="button" class="btn-ico" title="Lên" onclick="moveM(4,-1)">↑</button>
+          <button type="button" class="btn-ico" title="Xuống" onclick="moveM(4,1)">↓</button>
+          <button type="button" class="btn-ico" title="Chỉnh sửa" onclick="toggleEdit('mq0is07emmeb')">✏️</button>
+          <button type="button" class="btn-ico danger" title="Xoá" onclick="deleteM('mq0is07emmeb')">🗑</button>
+        </div>
+      </div>
+      <div class="mod-edit" id="edit-mq0is07emmeb">
+        <div class="edit-grid">
+          <div class="edit-field">
+            <label>Tên danh mục</label>
+            <input type="text" id="ename-mq0is07emmeb" value="Túi giấy">
+          </div>
+          <div class="edit-field">
+            <label>Badge</label>
+            <input type="text" id="ebadge-mq0is07emmeb" value="" maxlength="6">
+          </div>
+          <div class="edit-field">
+            <label>Icon (emoji)</label>
+            <input type="text" id="eicon-mq0is07emmeb" value="📄" maxlength="8">
+          </div>
+        </div>
+        <div class="edit-field" style="margin-bottom:10px">
+          <label>Mô tả báo giá (thẻ chọn)</label>
+          <textarea id="edesc-mq0is07emmeb" rows="2" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12.5px;font-family:inherit;resize:vertical">Túi giấy ngành thời trang</textarea>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--text2);margin:0 0 5px">
+          Thay file HTML <span style="font-weight:400;color:var(--text3)">(giữ file cũ nếu không chọn)</span>
+        </div>
+        <div class="edit-upload-zone" id="edit-uz-mq0is07emmeb" ondragover="dragOver(event,'edit-uz-mq0is07emmeb')" ondragleave="dragLeave('edit-uz-mq0is07emmeb')" ondrop="dropFile(event,'mq0is07emmeb')">
+          <input type="file" class="euz-input" accept=".html" onchange="fileChosen(this,'mq0is07emmeb')">
+          <div class="euz-text">🔄 Kéo thả / nhấn để <strong>thay file mới</strong></div>
+          <div class="euz-fn" id="edit-fn-mq0is07emmeb"></div>
+        </div>
+        <div class="edit-btns">
+          <button type="button" class="btn-save" onclick="saveEdit('mq0is07emmeb')">💾 Lưu thay đổi</button>
+          <button type="button" class="btn-cancel" onclick="toggleEdit('mq0is07emmeb')">Huỷ</button>
+        </div>
+      </div>
+    </div><div class="mod-row" id="row-mq0iww8qujws">
+      <div class="mod-row-head">
+        <div class="mr-dot" style="background:linear-gradient(135deg,#0369a1,#38bdf8)"></div>
+        <div class="mr-info">
+          <div class="mr-name" style="background:linear-gradient(135deg,#0369a1,#38bdf8);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent">Bao thư</div>
+          <div class="mr-file">✅ PHONG_BI_RIRO_2026.html</div>
+          <div class="mr-file" style="margin-top:3px;font-size:10.5px;color:var(--text2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Phong bì thư, phong bì hồ sơ — giấy, kích thước, số mặt in.</div>
+        </div>
+        <span class="mr-status ok">Sẵn sàng</span>
+        <div class="mr-actions">
+          <button type="button" class="btn-ico" title="Lên" onclick="moveM(5,-1)">↑</button>
+          <button type="button" class="btn-ico" title="Xuống" onclick="moveM(5,1)">↓</button>
+          <button type="button" class="btn-ico" title="Chỉnh sửa" onclick="toggleEdit('mq0iww8qujws')">✏️</button>
+          <button type="button" class="btn-ico danger" title="Xoá" onclick="deleteM('mq0iww8qujws')">🗑</button>
+        </div>
+      </div>
+      <div class="mod-edit" id="edit-mq0iww8qujws">
+        <div class="edit-grid">
+          <div class="edit-field">
+            <label>Tên danh mục</label>
+            <input type="text" id="ename-mq0iww8qujws" value="Bao thư">
+          </div>
+          <div class="edit-field">
+            <label>Badge</label>
+            <input type="text" id="ebadge-mq0iww8qujws" value="" maxlength="6">
+          </div>
+          <div class="edit-field">
+            <label>Icon (emoji)</label>
+            <input type="text" id="eicon-mq0iww8qujws" value="📄" maxlength="8">
+          </div>
+        </div>
+        <div class="edit-field" style="margin-bottom:10px">
+          <label>Mô tả báo giá (thẻ chọn)</label>
+          <textarea id="edesc-mq0iww8qujws" rows="2" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12.5px;font-family:inherit;resize:vertical">Phong bì thư, phong bì hồ sơ — giấy, kích thước, số mặt in.</textarea>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--text2);margin:0 0 5px">
+          Thay file HTML <span style="font-weight:400;color:var(--text3)">(giữ file cũ nếu không chọn)</span>
+        </div>
+        <div class="edit-upload-zone" id="edit-uz-mq0iww8qujws" ondragover="dragOver(event,'edit-uz-mq0iww8qujws')" ondragleave="dragLeave('edit-uz-mq0iww8qujws')" ondrop="dropFile(event,'mq0iww8qujws')">
+          <input type="file" class="euz-input" accept=".html" onchange="fileChosen(this,'mq0iww8qujws')">
+          <div class="euz-text">🔄 Kéo thả / nhấn để <strong>thay file mới</strong></div>
+          <div class="euz-fn" id="edit-fn-mq0iww8qujws"></div>
+        </div>
+        <div class="edit-btns">
+          <button type="button" class="btn-save" onclick="saveEdit('mq0iww8qujws')">💾 Lưu thay đổi</button>
+          <button type="button" class="btn-cancel" onclick="toggleEdit('mq0iww8qujws')">Huỷ</button>
+        </div>
+      </div>
+    </div><div class="mod-row" id="row-mq0ih5gi0mbw">
+      <div class="mod-row-head">
+        <div class="mr-dot" style="background:linear-gradient(135deg,#15803d,#4ade80)"></div>
+        <div class="mr-info">
+          <div class="mr-name" style="background:linear-gradient(135deg,#15803d,#4ade80);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent">Giấy gói</div>
+          <div class="mr-file">✅ GIAY GOI.html</div>
+          <div class="mr-file" style="margin-top:3px;font-size:10.5px;color:var(--text2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">Giấy gói quà</div>
+        </div>
+        <span class="mr-status ok">Sẵn sàng</span>
+        <div class="mr-actions">
+          <button type="button" class="btn-ico" title="Lên" onclick="moveM(6,-1)">↑</button>
+          <button type="button" class="btn-ico" title="Xuống" onclick="moveM(6,1)" disabled="">↓</button>
+          <button type="button" class="btn-ico" title="Chỉnh sửa" onclick="toggleEdit('mq0ih5gi0mbw')">✏️</button>
+          <button type="button" class="btn-ico danger" title="Xoá" onclick="deleteM('mq0ih5gi0mbw')">🗑</button>
+        </div>
+      </div>
+      <div class="mod-edit" id="edit-mq0ih5gi0mbw">
+        <div class="edit-grid">
+          <div class="edit-field">
+            <label>Tên danh mục</label>
+            <input type="text" id="ename-mq0ih5gi0mbw" value="Giấy gói">
+          </div>
+          <div class="edit-field">
+            <label>Badge</label>
+            <input type="text" id="ebadge-mq0ih5gi0mbw" value="" maxlength="6">
+          </div>
+          <div class="edit-field">
+            <label>Icon (emoji)</label>
+            <input type="text" id="eicon-mq0ih5gi0mbw" value="📄" maxlength="8">
+          </div>
+        </div>
+        <div class="edit-field" style="margin-bottom:10px">
+          <label>Mô tả báo giá (thẻ chọn)</label>
+          <textarea id="edesc-mq0ih5gi0mbw" rows="2" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12.5px;font-family:inherit;resize:vertical">Giấy gói quà</textarea>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--text2);margin:0 0 5px">
+          Thay file HTML <span style="font-weight:400;color:var(--text3)">(giữ file cũ nếu không chọn)</span>
+        </div>
+        <div class="edit-upload-zone" id="edit-uz-mq0ih5gi0mbw" ondragover="dragOver(event,'edit-uz-mq0ih5gi0mbw')" ondragleave="dragLeave('edit-uz-mq0ih5gi0mbw')" ondrop="dropFile(event,'mq0ih5gi0mbw')">
+          <input type="file" class="euz-input" accept=".html" onchange="fileChosen(this,'mq0ih5gi0mbw')">
+          <div class="euz-text">🔄 Kéo thả / nhấn để <strong>thay file mới</strong></div>
+          <div class="euz-fn" id="edit-fn-mq0ih5gi0mbw"></div>
+        </div>
+        <div class="edit-btns">
+          <button type="button" class="btn-save" onclick="saveEdit('mq0ih5gi0mbw')">💾 Lưu thay đổi</button>
+          <button type="button" class="btn-cancel" onclick="toggleEdit('mq0ih5gi0mbw')">Huỷ</button>
+        </div>
+      </div>
+    </div></div>
+      </div>
+
+      <!-- USERS TAB -->
+      <div id="tab-users" style="display: none;">
+        <div class="add-user-form">
+          <div class="card-title">➕ Thêm tài khoản mới</div>
+          <div class="field-row">
+            <div class="field">
+              <label>Username</label>
+              <input type="text" id="inp-u-username" placeholder="vd: nhanvien01">
+            </div>
+            <div class="field">
+              <label>Họ tên hiển thị</label>
+              <input type="text" id="inp-u-displayname" placeholder="vd: Nguyễn Văn A">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Mật khẩu</label>
+              <input type="password" id="inp-u-pass" placeholder="Tối thiểu 4 ký tự">
+            </div>
+            <div class="field">
+              <label>Vai trò</label>
+              <select id="inp-u-role" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-family:inherit;background:var(--surface);color:var(--text1);outline:none;">
+                <option value="admin">Admin — Toàn quyền + Cài đặt</option>
+                <option value="staff" selected="">Quản Lý — Dùng module + Quản lý người dùng</option>
+                <option value="employee">Nhân viên — Dùng tất cả module</option>
+                <option value="agency">Đại lý — Chỉ xem báo giá</option>
+              </select>
+            </div>
+          </div>
+          <div class="err-msg" id="add-user-err"></div>
+          <button class="btn-primary" onclick="addUser()">＋ Thêm tài khoản</button>
+        </div>
+        <div class="sec-title">Danh sách tài khoản (<span id="users-count">4</span>)</div>
+        <div class="user-list" id="user-list"><div class="user-row">
+      <div class="ur-avatar" style="background:#1d4ed8">Q</div>
+      <div class="ur-info">
+        <div class="ur-username">admin <span style="font-size:9px;background:#dbeafe;color:#1d4ed8;border-radius:8px;padding:1px 6px;font-weight:700">Bạn</span></div>
+        <div class="ur-displayname">Quản trị viên</div>
+      </div>
+      <span class="ur-role admin">Admin</span>
+      <div class="mr-actions">
+        <button type="button" class="btn-ico" title="Đổi mật khẩu" onclick="resetUserPass('u1')">🔑</button>
+        <button type="button" class="btn-ico danger" title="Xoá" onclick="deleteUser('u1')" disabled="">🗑</button>
+      </div>
+    </div><div class="user-row">
+      <div class="ur-avatar" style="background:#6d28d9">M</div>
+      <div class="ur-info">
+        <div class="ur-username">anna</div>
+        <div class="ur-displayname">Ms Tú</div>
+      </div>
+      <span class="ur-role employee">Nhân viên</span>
+      <div class="mr-actions">
+        <button type="button" class="btn-ico" title="Đổi mật khẩu" onclick="resetUserPass('mq0j71tn6jsg')">🔑</button>
+        <button type="button" class="btn-ico danger" title="Xoá" onclick="deleteUser('mq0j71tn6jsg')">🗑</button>
+      </div>
+    </div><div class="user-row">
+      <div class="ur-avatar" style="background:#b45309">V</div>
+      <div class="ur-info">
+        <div class="ur-username">vip</div>
+        <div class="ur-displayname">vip</div>
+      </div>
+      <span class="ur-role agency">Đại lý</span>
+      <div class="mr-actions">
+        <button type="button" class="btn-ico" title="Đổi mật khẩu" onclick="resetUserPass('mq0txrn4w48a')">🔑</button>
+        <button type="button" class="btn-ico danger" title="Xoá" onclick="deleteUser('mq0txrn4w48a')">🗑</button>
+      </div>
+    </div><div class="user-row">
+      <div class="ur-avatar" style="background:#0f766e">K</div>
+      <div class="ur-info">
+        <div class="ur-username">kh</div>
+        <div class="ur-displayname">khachhang</div>
+      </div>
+      <span class="ur-role staff">Quản Lý</span>
+      <div class="mr-actions">
+        <button type="button" class="btn-ico" title="Đổi mật khẩu" onclick="resetUserPass('mq0ty9d4zy4d')">🔑</button>
+        <button type="button" class="btn-ico danger" title="Xoá" onclick="deleteUser('mq0ty9d4zy4d')">🗑</button>
+      </div>
+    </div></div>
+      </div>
+
+    </div>
+    <div class="sp-footer">
+      <div style="font-size:11px;color:var(--text3);margin-bottom:8px;line-height:1.6;padding:0 2px">
+        📦 Xuất file HTML nhúng sẵn <strong>toàn bộ cấu hình + danh sách người dùng</strong>. Upload file này lên GitHub là hệ thống chạy đúng trên mọi máy.
+      </div>
+      <button type="button" class="btn-primary" onclick="exportFullHtml()" style="margin-top:0;gap:8px">
+        💾 Xuất file HTML (cấu hình + người dùng)
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ Đã lưu: Bao thư</div>
+
+<!-- ── LOGIN OVERLAY ── -->
+<div class="login-overlay" id="login-overlay" style="display: none;">
+  <div class="login-box">
+    <div class="login-logo">
+      <span class="login-logo-icon">🖨️</span>
+      <div class="login-logo-brand" id="login-brand-display">FASTPRINT</div>
+      <div class="login-logo-sub">Hệ thống báo giá tự động</div>
+    </div>
+    <div class="login-title">Đăng nhập hệ thống</div>
+    <div class="login-field">
+      <label>Tên đăng nhập</label>
+      <input type="text" id="inp-login-user" placeholder="Nhập username…" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('inp-login-pass').focus()">
+    </div>
+    <div class="login-field">
+      <label>Mật khẩu</label>
+      <input type="password" id="inp-login-pass" placeholder="••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="login-err" id="login-err"></div>
+    <button class="btn-login" onclick="doLogin()">🔐 Đăng nhập</button>
+    <div class="login-footer">RIRO Print — Hệ thống báo giá nội bộ</div>
+  </div>
+</div>
+
+<script>
+// ── IndexedDB ──────────────────────────────────────────
+const DB_NAME='riro_db',DB_VER=1,STORE='files';
+let db=null;
+function openDB(){
+  return new Promise((res,rej)=>{
+    const r=indexedDB.open(DB_NAME,DB_VER);
+    r.onupgradeneeded=e=>e.target.result.createObjectStore(STORE);
+    r.onsuccess=e=>{db=e.target.result;res(db);};
+    r.onerror=rej;
+  });
+}
+const dbPut=(k,v)=>new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(v,k);tx.oncomplete=res;tx.onerror=rej;});
+const dbGet=(k)=>new Promise((res,rej)=>{const tx=db.transaction(STORE,'readonly');const r=tx.objectStore(STORE).get(k);r.onsuccess=()=>res(r.result);r.onerror=rej;});
+const dbDel=(k)=>new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(k);tx.oncomplete=res;tx.onerror=rej;});
+
+// ── Color palette ─────────────────────────────────────
+const PALETTES=[
+  ['#1d4ed8','#60a5fa'],['#7c3aed','#c4b5fd'],['#0f766e','#34d399'],
+  ['#b45309','#fbbf24'],['#be123c','#fb7185'],['#0369a1','#38bdf8'],
+  ['#15803d','#4ade80'],['#c2410c','#fb923c'],['#6d28d9','#a78bfa'],
+  ['#0e7490','#67e8f9'],['#9d174d','#f9a8d4'],['#1e3a5f','#93c5fd'],
+];
+function getColor(i){return PALETTES[i%PALETTES.length];}
+
+// ── State ─────────────────────────────────────────────
+const DEFAULT_SETTINGS_PASS='999999';
+let appSettingsPass='';
+function getEffectiveSettingsPass(){
+  const s=String(appSettingsPass||'').trim();
+  return s.length>=4?s:DEFAULT_SETTINGS_PASS;
+}
+function applySettingsPassFromBundle(emb){
+  const raw=String(emb.settingsPassword||emb.settingsPass||'').trim();
+  appSettingsPass=raw.length>=4?raw:'';
+}
+const SESSION_UNLOCK_KEY='riro_unlock_settings';
+const APP_KEY='riro_app_v1';
+const META_KEY_LEGACY='riro_meta_v3';
+const SERVER_URLS={
+  d1:'DECAL_RIRO_2026.html',
+  d2:'IN_NHANH_RIRO_2026.html',
+  d3:'PHONG_BI_RIRO_2026.html',
+  d4:'CATALOGUE_RIRO_2026.html',
+  d5:'FOLDER_RIRO_2026.html',
+  d6:'TUI_GIAY_RIRO_2026.html',
+};
+const DEFAULT_META=[
+  {id:'d1',name:'Decal – Tem Nhãn',  badge:'',   hasFile:true, fileName:'DECAL_RIRO_2026.html',    icon:'🏷️', desc:'Báo giá decal, tem nhãn theo diện tích — cán màng, cắt theo khuôn.'},
+  {id:'d2',name:'In Nhanh – Tờ Rơi', badge:'',   hasFile:true, fileName:'IN_NHANH_RIRO_2026.html', icon:'📄', desc:'Tờ rơi, tờ gấp, tờ rơi in nhanh / offset — theo khổ và số lượng.'},
+  {id:'d3',name:'Phong Bì',          badge:'',   hasFile:true, fileName:'PHONG_BI_RIRO_2026.html', icon:'✉️', desc:'Phong bì thư, phong bì hồ sơ — giấy, kích thước, số mặt in.'},
+  {id:'d4',name:'Catalogue',         badge:'',   hasFile:true, fileName:'CATALOGUE_RIRO_2026.html', icon:'📖', desc:'Catalogue, brochure gáy keo — định lượng giấy, số trang, số lượng.'},
+  {id:'d5',name:'Folder',            badge:'v2', hasFile:true, fileName:'FOLDER_RIRO_2026.html',    icon:'📁', desc:'Folder hồ sơ, ép nhũ, bế — khổ dọc / ngang, số ngăn.'},
+  {id:'d6',name:'Túi Giấy',         badge:'',   hasFile:true, fileName:'TUI_GIAY_RIRO_2026.html',  icon:'🛍️', desc:'Túi giấy — khổ in, quai dây, cán màng, số lượng tối thiểu.'},
+];
+let appBrand={brandName:'RIRO PRINT',slogan:'Hệ thống báo giá tự động',headerTitle:'BÁO GIÁ NHANH — ĐỒNG HÀNH CÙNG XƯỞNG IN',welcomeTitle:'IN ẤN RIRO — BÁO GIÁ NHANH — ĐỒNG HÀNH CÙNG XƯỞNG IN',welcomeSub:'Chọn module báo giá'};
+let modules=[];
+let currentId=null;
+let currentBlobUrl=null;
+let addFileData=null;
+let editState={};
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function clipIcon(s){
+  const t=String(s||'').trim()||'📄';
+  return Array.from(t).slice(0,4).join('')||'📄';
+}
+function escapeHtml(s){
+  return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function escapeTplLit(s){
+  return escapeHtml(s).replace(/\$\{/g,'&#36;{');
+}
+function normalizeModule(m){
+  if(!m||typeof m!=='object') m={};
+  const id=m.id||uid();
+  const def=DEFAULT_META.find(d=>d.id===id)||{};
+  const merged={...def,...m,id};
+  return{
+    id:merged.id,
+    name:String(merged.name||def.name||'Module').trim(),
+    badge:String(merged.badge||'').trim(),
+    hasFile:SERVER_URLS[merged.id]?true:!!merged.hasFile,
+    fileName:String(merged.fileName||def.fileName||'').trim(),
+    icon:clipIcon(merged.icon||def.icon||'📄'),
+    desc:String(merged.desc||def.desc||'').trim()
+  };
+}
+function readEmbeddedApp(){
+  const el=document.getElementById('riro-embedded-app');
+  if(!el) return null;
+  const t=el.textContent.trim();
+  if(!t||t==='{}') return null;
+  try{
+    const o=JSON.parse(t);
+    if(o&&Array.isArray(o.modules)&&o.modules.length) return o;
+  }catch(e){}
+  return null;
+}
+function loadAppState(){
+  const emb=readEmbeddedApp();
+  if(emb){
+    appBrand.brandName=String(emb.brandName||'RIRO PRINT').trim()||'RIRO PRINT';
+    appBrand.slogan=String(emb.slogan||'').trim();
+    appBrand.headerTitle=String(emb.headerTitle||'').trim();
+    appBrand.welcomeTitle=String(emb.welcomeTitle||'').trim();
+    appBrand.welcomeSub=String(emb.welcomeSub||'').trim();
+    applySettingsPassFromBundle(emb);
+    modules=emb.modules.map(normalizeModule);
+    saveAppState();
+    return;
+  }
+  try{
+    const raw=localStorage.getItem(APP_KEY);
+    if(raw){
+      const o=JSON.parse(raw);
+      if(o&&Array.isArray(o.modules)){
+        appBrand.brandName=String(o.brandName||'RIRO PRINT').trim()||'RIRO PRINT';
+        appBrand.slogan=String(o.slogan||'').trim();
+        appBrand.headerTitle=String(o.headerTitle||'').trim();
+        appBrand.welcomeTitle=String(o.welcomeTitle||'').trim();
+        appBrand.welcomeSub=String(o.welcomeSub||'').trim();
+        applySettingsPassFromBundle(o);
+        modules=o.modules.map(normalizeModule);
+        return;
+      }
+    }
+  }catch(e){}
+  try{
+    const leg=localStorage.getItem(META_KEY_LEGACY);
+    if(leg){
+      const arr=JSON.parse(leg);
+      if(Array.isArray(arr)){
+        appBrand.brandName='RIRO PRINT';
+        appBrand.slogan='Hệ thống báo giá tự động';
+        appSettingsPass='';
+        modules=arr.map(normalizeModule);
+        saveAppState();
+        return;
+      }
+    }
+  }catch(e){}
+  appBrand.brandName='RIRO PRINT';
+  appBrand.slogan='Hệ thống báo giá tự động';
+  appSettingsPass='';
+  modules=DEFAULT_META.map(m=>normalizeModule({...m}));
+}
+function saveAppState(){
+  localStorage.setItem(APP_KEY,JSON.stringify({
+    brandName:appBrand.brandName,
+    slogan:appBrand.slogan,
+    headerTitle:appBrand.headerTitle,
+    welcomeTitle:appBrand.welcomeTitle,
+    welcomeSub:appBrand.welcomeSub,
+    settingsPassword:getEffectiveSettingsPass(),
+    modules
+  }));
+}
+
+// ── Badge preview ─────────────────────────────────────
+function prevBadge(inpId,prevId){
+  const v=document.getElementById(inpId).value.trim();
+  const el=document.getElementById(prevId);
+  if(v){el.style.display='inline-block';el.textContent=v;}else el.style.display='none';
+}
+
+// ── File upload ───────────────────────────────────────
+function fileChosen(input,ctx){
+  const file=input.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const content=e.target.result;
+    if(ctx==='add'){
+      addFileData={name:file.name,content};
+      document.getElementById('add-fname').textContent='✅ '+file.name;
+      document.getElementById('add-uz').classList.add('has-file');
+      if(!document.getElementById('inp-name').value)
+        document.getElementById('inp-name').value=file.name.replace(/\.html?$/i,'').replace(/[_-]/g,' ');
+    } else {
+      if(!editState[ctx])editState[ctx]={};
+      editState[ctx].newFile={name:file.name,content};
+      const fn=document.getElementById('edit-fn-'+ctx);
+      const uz=document.getElementById('edit-uz-'+ctx);
+      if(fn)fn.textContent='✅ '+file.name;
+      if(uz)uz.classList.add('has');
+    }
+  };
+  reader.readAsText(file,'utf-8');
+}
+function dragOver(e,id){e.preventDefault();document.getElementById(id)?.classList.add('drag');}
+function dragLeave(id){document.getElementById(id)?.classList.remove('drag');}
+function dropFile(e,ctx){
+  e.preventDefault();
+  const zoneId=ctx==='add'?'add-uz':'edit-uz-'+ctx;
+  dragLeave(zoneId);
+  const file=e.dataTransfer.files[0];
+  if(!file||!file.name.match(/\.html?$/i)){showToast('⚠️ Chỉ chấp nhận file .html');return;}
+  fileChosen({files:[file]},ctx);
+}
+
+// ── Render tab bar ────────────────────────────────────
+function renderTabBar(){
+  const bar=document.getElementById('tab-bar');
+  const grid=document.getElementById('wc-grid');
+  bar.innerHTML=''; grid.innerHTML='';
+  modules.forEach((m,i)=>{
+    const [c1,c2]=getColor(i);
+    const grad=`linear-gradient(135deg,${c1},${c2})`;
+
+    // tab button
+    const btn=document.createElement('button');
+    btn.className='tab-item'+(m.id===currentId?' active':'')+(m.hasFile?'':' no-file');
+    btn.type='button';
+    btn.setAttribute('role','tab');
+    btn.setAttribute('aria-selected', m.id===currentId ? 'true' : 'false');
+    btn.setAttribute('aria-controls','module-frame');
+    btn.style.setProperty('--tab-grad', `linear-gradient(90deg,${c1},${c2})`);
+    btn.innerHTML=`
+      <span class="tab-name" style="background-image:${grad}">${escapeTplLit(m.name)}</span>
+      ${m.badge?`<span class="tab-badge">${escapeTplLit(m.badge)}</span>`:''}
+    `;
+    btn.onclick=()=>loadModule(m.id);
+    bar.appendChild(btn);
+
+    // welcome card (icon + tên + mô tả)
+    const c=document.createElement('div');
+    c.className='wc';
+    c.setAttribute('role','button');
+    c.setAttribute('tabindex','0');
+    c.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); loadModule(m.id); } };
+    c.style.cssText=`opacity:${m.hasFile?'1':'0.5'};border-color:${c1}22;`;
+    const inner=document.createElement('div');
+    inner.className='wc-inner';
+    const ico=document.createElement('div');
+    ico.className='wc-ico';
+    ico.textContent=clipIcon(m.icon);
+    const body=document.createElement('div');
+    body.className='wc-body';
+    const titleRow=document.createElement('div');
+    titleRow.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap;';
+    const nm=document.createElement('div');
+    nm.className='wc-nm';
+    nm.style.backgroundImage=grad;
+    nm.textContent=m.name;
+    titleRow.appendChild(nm);
+    if(m.badge){
+      const bd=document.createElement('span');
+      bd.className='tab-badge';
+      bd.textContent=m.badge;
+      titleRow.appendChild(bd);
+    }
+    body.appendChild(titleRow);
+    const descEl=document.createElement('div');
+    descEl.className='wc-desc';
+    descEl.textContent=m.desc||(m.hasFile?'Nhấn để mở báo giá.':'Chưa có file module.');
+    body.appendChild(descEl);
+    inner.appendChild(ico);
+    inner.appendChild(body);
+    c.appendChild(inner);
+    c.onmouseenter=()=>{ c.style.borderColor=c1+'88'; c.style.boxShadow=`0 4px 20px ${c1}30`; };
+    c.onmouseleave=()=>{ c.style.borderColor=c1+'22'; c.style.boxShadow=''; };
+    c.onclick=()=>loadModule(m.id);
+    grid.appendChild(c);
+  });
+}
+
+// ── Load module ───────────────────────────────────────
+async function loadModule(id){
+  const m=modules.find(x=>x.id===id);
+  if(!m) return;
+  if(!m.hasFile){showToast('⚠️ Chưa có file HTML. Vào Cài đặt để upload.');return;}
+
+  currentId=id;
+  renderTabBar();
+
+  document.getElementById('welcome-screen').style.display='none';
+  document.getElementById('iframe-wrapper').classList.add('visible');
+
+  const overlay=document.getElementById('load-overlay');
+  overlay.classList.add('show');
+
+  if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null;}
+
+  // Ưu tiên fetch từ server (deploy web), fallback về IndexedDB (upload thủ công)
+  let html=null;
+  const serverUrl=SERVER_URLS[id];
+  if(serverUrl){
+    try{
+      const res=await fetch(serverUrl);
+      if(res.ok) html=await res.text();
+    }catch(e){}
+  }
+  if(!html) html=await dbGet(id);
+  if(!html){showToast('❌ Không tìm thấy file module.');overlay.classList.remove('show');return;}
+
+  // ── Patch copyImage/copyOffsetImage: thay toBlob→toDataURL để giữ user gesture ──
+  const COPY_IMAGE_OLD = "async function copyImage(){if(typeof html2canvas==='undefined'){alert('Th\u01b0 vi\u1ec7n ch\u01b0a t\u1ea3i.');return;}try{const canvas=await _getCanvas();canvas.toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);alert('\u2705 \u0110\u00e3 copy \u1ea3nh!');}catch{const a=document.createElement('a');a.download=`BaoGia_${document.getElementById('q_code').textContent}.png`;a.href=URL.createObjectURL(b);a.click();}});}catch(e){alert('L\u1ed7i: '+e.message);}}";
+  const COPY_IMAGE_NEW = "async function copyImage(){if(typeof html2canvas==='undefined'){alert('Th\u01b0 vi\u1ec7n ch\u01b0a t\u1ea3i.');return;}try{const canvas=await _getCanvas();const dataUrl=canvas.toDataURL('image/png');const res=await fetch(dataUrl);const blob=await res.blob();await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);alert('\u2705 \u0110\u00e3 copy \u1ea3nh!');}catch(err){try{const canvas2=await _getCanvas();const a=document.createElement('a');a.download='BaoGia.png';a.href=canvas2.toDataURL('image/png');a.click();}catch(e2){alert('L\u1ed7i: '+e2.message);}}}";
+  const COPY_OFFSET_OLD = "async function copyOffsetImage(){if(typeof html2canvas==='undefined'){alert('Th\u01b0 vi\u1ec7n ch\u01b0a t\u1ea3i.');return;}try{const canvas=await _getOffsetCanvas();canvas.toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);alert('\u2705 \u0110\u00e3 copy \u1ea3nh Offset!');}catch{const a=document.createElement('a');a.download='BangGia_Offset_PB.png';a.href=URL.createObjectURL(b);a.click();}});}catch(e){alert('L\u1ed7i: '+e.message);}}";
+  const COPY_OFFSET_NEW = "async function copyOffsetImage(){if(typeof html2canvas==='undefined'){alert('Th\u01b0 vi\u1ec7n ch\u01b0a t\u1ea3i.');return;}try{const canvas=await _getOffsetCanvas();const dataUrl=canvas.toDataURL('image/png');const res=await fetch(dataUrl);const blob=await res.blob();await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);alert('\u2705 \u0110\u00e3 copy \u1ea3nh Offset!');}catch(err){try{const canvas2=await _getOffsetCanvas();const a=document.createElement('a');a.download='BangGia_Offset.png';a.href=canvas2.toDataURL('image/png');a.click();}catch(e2){alert('L\u1ed7i: '+e2.message);}}}";
+
+  // ── Thu thập data localStorage của module này TRƯỚC khi tạo blob ──
+  const prefix = id + ':';
+  const existingData = {};
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(k&&k.startsWith(prefix)) existingData[k.slice(prefix.length)]=localStorage.getItem(k);
+  }
+
+  // ── localStorage bridge — nhúng data thẳng vào script, không chờ postMessage ──
+  const bridgeScript = `<script>
+(function(){
+  const _moduleId = ${JSON.stringify(id)};
+  // Data được nhúng sẵn — có ngay khi script chạy, TRƯỚC khi module init
+  const _preloaded = ${JSON.stringify(existingData)};
+  const _fakeStorage = {
+    setItem(k,v){ window.parent.postMessage({type:'LS_SET',id:_moduleId,k,v},'*'); _fakeStorage._cache[k]=v; },
+    getItem(k){ return Object.prototype.hasOwnProperty.call(_fakeStorage._cache,k)?_fakeStorage._cache[k]:null; },
+    removeItem(k){ delete _fakeStorage._cache[k]; window.parent.postMessage({type:'LS_DEL',id:_moduleId,k},'*'); },
+    key(n){ return Object.keys(_fakeStorage._cache)[n]||null; },
+    get length(){ return Object.keys(_fakeStorage._cache).length; },
+    clear(){ _fakeStorage._cache={}; window.parent.postMessage({type:'LS_CLEAR',id:_moduleId},'*'); },
+    _cache: _preloaded
+  };
+  try{ Object.defineProperty(window,'localStorage',{get:()=>_fakeStorage,configurable:true}); }
+  catch(err){ window.localStorage=_fakeStorage; }
+  // Vẫn lắng nghe LS_INIT để sync nếu có update từ shell
+  window.addEventListener('message',function(e){
+    if(e.data&&e.data.type==='LS_INIT'&&e.data.id===_moduleId){
+      Object.assign(_fakeStorage._cache, e.data.data||{});
+    }
+  });
+})();
+<\/script>`;
+
+  // ── CSS ẩn toàn bộ nút cài đặt & điều chỉnh giá trong module (Agency mode) ──
+  const AGENCY_HIDE_CSS = `<style>
+/* RIRO Agency View: hide settings only */
+button[title="Cài Đặt"],
+button[onclick*="openSettings"],
+button[onclick*="openOv('ov_pw')"]{display:none!important;}
+[id="settingsOv"],
+.settings-overlay,#settingsOv{display:none!important;}
+
+</style>`;
+
+  let patchedHtml = html;
+  // 1. Patch copyImage functions (toBlob → toDataURL)
+  if(patchedHtml.includes(COPY_IMAGE_OLD))  patchedHtml = patchedHtml.replace(COPY_IMAGE_OLD,  COPY_IMAGE_NEW);
+  if(patchedHtml.includes(COPY_OFFSET_OLD)) patchedHtml = patchedHtml.replace(COPY_OFFSET_OLD, COPY_OFFSET_NEW);
+  // 2. Inject bridge ngay đầu <head> — chạy TRƯỚC mọi script khác
+  const injected = patchedHtml.replace(/(<head[^>]*>)/i, '$1\n'+bridgeScript);
+  patchedHtml = injected !== patchedHtml ? injected : bridgeScript + patchedHtml;
+  // 3. Inject Agency hide CSS vào </head>
+  patchedHtml = patchedHtml.replace(/(<\/head>)/i, AGENCY_HIDE_CSS + '$1');
+
+  const blob=new Blob([patchedHtml],{type:'text/html'});
+  currentBlobUrl=URL.createObjectURL(blob);
+
+  const frame=document.getElementById('module-frame');
+  frame.onload=()=>{ overlay.classList.remove('show'); };
+  frame.src=currentBlobUrl;
+}
+
+// ── USER MANAGEMENT ──────────────────────────────────
+const USERS_KEY='riro_users_v1';
+const SESSION_KEY='riro_session_v1';
+const ROLE_COLORS={admin:'#1d4ed8',staff:'#0f766e',employee:'#6d28d9',agency:'#b45309'};
+const ROLE_LABELS={admin:'Admin',staff:'Quản Lý',employee:'Nhân viên',agency:'Đại lý'};
+
+const USERS_VER='v3';
+const USERS_VER_KEY='riro_users_ver';
+function getDefaultUsers(){
+  return[
+    {id:'u1',username:'admin',password:'61phamthanh',displayName:'Quản trị viên',role:'admin'},
+    {id:'u3',username:'dailyriro',password:'123123',displayName:'Đại Lý RIRO',role:'agency'},
+    {id:'u4',username:'riro',password:'riro123456',displayName:'RIRO — Quản Lý',role:'staff'},
+    {id:'u5',username:'nhanvienriro',password:'123456',displayName:'Nhân Viên RIRO',role:'employee'},
+  ];
+}
+function loadUsers(){
+  // 1. localStorage (ưu tiên — admin vừa chỉnh trực tiếp)
+  try{
+    const ver=localStorage.getItem(USERS_VER_KEY);
+    const raw=localStorage.getItem(USERS_KEY);
+    if(raw&&ver===USERS_VER){const arr=JSON.parse(raw);if(Array.isArray(arr)&&arr.length)return arr;}
+  }catch(e){}
+  // 2. JSON nhúng trong file HTML (load từ GitHub Pages lần đầu)
+  try{
+    const emb=readEmbeddedApp();
+    if(emb&&Array.isArray(emb.users)&&emb.users.length){
+      saveUsers(emb.users);return emb.users;
+    }
+  }catch(e){}
+  // 3. Default cứng (lần đầu tiên mở)
+  const def=getDefaultUsers();
+  saveUsers(def);return def;
+}
+function saveUsers(users){
+  localStorage.setItem(USERS_KEY,JSON.stringify(users));
+  localStorage.setItem(USERS_VER_KEY,USERS_VER);
+}
+function getCurrentUser(){
+  try{const raw=sessionStorage.getItem(SESSION_KEY);if(raw)return JSON.parse(raw);}catch(e){}
+  return null;
+}
+function setCurrentUser(u){
+  sessionStorage.setItem(SESSION_KEY,JSON.stringify({id:u.id,username:u.username,displayName:u.displayName,role:u.role}));
+}
+function clearCurrentUser(){
+  sessionStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+}
+
+function doLogin(){
+  const username=document.getElementById('inp-login-user').value.trim().toLowerCase();
+  const password=document.getElementById('inp-login-pass').value;
+  const errEl=document.getElementById('login-err');
+  errEl.textContent='';
+  if(!username||!password){errEl.textContent='Vui lòng nhập đầy đủ thông tin.';return;}
+  const users=loadUsers();
+  const user=users.find(u=>u.username===username&&u.password===password);
+  if(!user){
+    errEl.textContent='Tên đăng nhập hoặc mật khẩu không đúng.';
+    document.getElementById('inp-login-pass').value='';
+    document.getElementById('inp-login-pass').focus();
+    return;
+  }
+  setCurrentUser(user);
+  document.getElementById('login-overlay').style.display='none';
+  applyRoleAccess(user.role);
+  updateUserChip(user);
+  if(user.role==='admin') sessionStorage.setItem(SESSION_UNLOCK_KEY,'1');
+  showToast('👋 Xin chào, '+user.displayName+'!');
+}
+
+function logout(){
+  if(!confirm('Đăng xuất khỏi hệ thống?')) return;
+  clearCurrentUser();
+  location.reload();
+}
+
+function applyRoleAccess(role){
+  const btnS=document.getElementById('btn-settings');
+  const btnL=document.getElementById('btn-logout');
+  const chip=document.getElementById('user-chip');
+  if(btnL) btnL.style.display='';
+  if(chip) chip.style.display='flex';
+  if(role==='admin'||role==='staff'){
+    // Admin: toàn quyền | Quản Lý: chỉ quản lý người dùng
+    if(btnS) btnS.style.display='';
+    if(role==='staff') sessionStorage.setItem(SESSION_UNLOCK_KEY,'1');
+  } else if(role==='employee'){
+    // Nhân viên: dùng tất cả module, KHÔNG vào cài đặt
+    if(btnS) btnS.style.display='none';
+    sessionStorage.setItem(SESSION_UNLOCK_KEY,'1');
+  } else {
+    if(btnS) btnS.style.display='none';
+  }
+}
+
+function updateUserChip(user){
+  const chip=document.getElementById('user-chip');
+  const avatar=document.getElementById('user-avatar-hdr');
+  const nameEl=document.getElementById('user-name-hdr');
+  const roleEl=document.getElementById('user-role-hdr');
+  if(!chip) return;
+  const initial=(user.displayName||user.username).charAt(0).toUpperCase();
+  const color=ROLE_COLORS[user.role]||'#1d4ed8';
+  if(avatar){avatar.textContent=initial;avatar.style.background=color;}
+  if(nameEl) nameEl.textContent=user.displayName||user.username;
+  if(roleEl) roleEl.textContent=ROLE_LABELS[user.role]||user.role;
+}
+
+function checkLoginOnLoad(){
+  // Luôn reset trạng thái UI khi load — tránh lỗi outerHTML capture khi export
+  document.getElementById('s-overlay')?.classList.remove('open');
+  document.getElementById('btn-settings')?.classList.remove('active');
+  document.getElementById('pass-overlay')?.classList.remove('open');
+  const iw=document.getElementById('iframe-wrapper');
+  if(iw){iw.classList.remove('visible');}
+  const ws=document.getElementById('welcome-screen');
+  if(ws) ws.style.display='';
+
+  const user=getCurrentUser();
+  const loginOverlay=document.getElementById('login-overlay');
+  // Cập nhật brand name trên màn hình login
+  const lb=document.getElementById('login-brand-display');
+  if(lb) lb.textContent=appBrand.brandName||'RIRO PRINT';
+  if(!user){
+    if(loginOverlay) loginOverlay.style.display='flex';
+    setTimeout(()=>{const inp=document.getElementById('inp-login-user');if(inp)inp.focus();},120);
+    return;
+  }
+  if(loginOverlay) loginOverlay.style.display='none';
+  applyRoleAccess(user.role);
+  updateUserChip(user);
+  if(user.role==='admin'||user.role==='staff'||user.role==='employee') sessionStorage.setItem(SESSION_UNLOCK_KEY,'1');
+}
+
+// ── User CRUD ─────────────────────────────────────────
+function addUser(){
+  const username=document.getElementById('inp-u-username').value.trim().toLowerCase();
+  const displayName=document.getElementById('inp-u-displayname').value.trim();
+  const password=document.getElementById('inp-u-pass').value;
+  const role=document.getElementById('inp-u-role').value;
+  const errEl=document.getElementById('add-user-err');
+  if(!username){showErr(errEl,'Vui lòng nhập username.');return;}
+  if(!displayName){showErr(errEl,'Vui lòng nhập họ tên.');return;}
+  if(!password||password.length<4){showErr(errEl,'Mật khẩu tối thiểu 4 ký tự.');return;}
+  const users=loadUsers();
+  if(users.find(u=>u.username===username)){showErr(errEl,'Username đã tồn tại.');return;}
+  users.push({id:uid(),username,password,displayName,role});
+  saveUsers(users);
+  document.getElementById('inp-u-username').value='';
+  document.getElementById('inp-u-displayname').value='';
+  document.getElementById('inp-u-pass').value='';
+  document.getElementById('inp-u-role').value='staff';
+  renderUserList();
+  showToast('✅ Đã thêm tài khoản: '+username);
+}
+
+function deleteUser(id){
+  const cur=getCurrentUser();
+  if(cur&&cur.id===id){showToast('⚠️ Không thể xoá tài khoản đang đăng nhập.');return;}
+  const users=loadUsers();
+  const u=users.find(x=>x.id===id);
+  if(!u) return;
+  if(!confirm('Xoá tài khoản "'+u.username+'" ('+u.displayName+')?')) return;
+  saveUsers(users.filter(x=>x.id!==id));
+  renderUserList();
+  showToast('🗑 Đã xoá: '+u.username);
+}
+
+function resetUserPass(id){
+  const newPass=prompt('Nhập mật khẩu mới cho tài khoản này (tối thiểu 4 ký tự):');
+  if(newPass===null) return;
+  if(!newPass||newPass.trim().length<4){showToast('⚠️ Mật khẩu quá ngắn, chưa lưu.');return;}
+  const users=loadUsers();
+  const u=users.find(x=>x.id===id);
+  if(!u) return;
+  u.password=newPass.trim();
+  saveUsers(users);
+  showToast('✅ Đã đổi mật khẩu: '+u.username);
+}
+
+function renderUserList(){
+  const list=document.getElementById('user-list');
+  const countEl=document.getElementById('users-count');
+  const users=loadUsers();
+  if(countEl) countEl.textContent=users.length;
+  if(!list) return;
+  const cur=getCurrentUser();
+  list.innerHTML='';
+  users.forEach(u=>{
+    const color=ROLE_COLORS[u.role]||'#64748b';
+    const initial=(u.displayName||u.username).charAt(0).toUpperCase();
+    const isMe=cur&&cur.id===u.id;
+    const row=document.createElement('div');
+    row.className='user-row';
+    row.innerHTML=`
+      <div class="ur-avatar" style="background:${color}">${initial}</div>
+      <div class="ur-info">
+        <div class="ur-username">${escapeHtml(u.username)}${isMe?` <span style="font-size:9px;background:#dbeafe;color:#1d4ed8;border-radius:8px;padding:1px 6px;font-weight:700">Bạn</span>`:''}</div>
+        <div class="ur-displayname">${escapeHtml(u.displayName)}</div>
+      </div>
+      <span class="ur-role ${u.role}">${ROLE_LABELS[u.role]||u.role}</span>
+      <div class="mr-actions">
+        <button type="button" class="btn-ico" title="Đổi mật khẩu" onclick="resetUserPass('${u.id}')">🔑</button>
+        <button type="button" class="btn-ico danger" title="Xoá" onclick="deleteUser('${u.id}')"${isMe?' disabled':''}>🗑</button>
+      </div>
+    `;
+    list.appendChild(row);
+  });
+}
+
+// ── Settings + mật khẩu ───────────────────────────────
+function toggleSettings(){
+  const ov=document.getElementById('s-overlay');
+  if(ov.classList.contains('open')){ closeSettings(); return; }
+  if(sessionStorage.getItem(SESSION_UNLOCK_KEY)!=='1'){
+    openPassOverlay();
+    return;
+  }
+  openSettingsPanel();
+}
+function openPassOverlay(){
+  const p=document.getElementById('pass-overlay');
+  p.classList.add('open');
+  document.getElementById('pass-err').style.display='none';
+  const inp=document.getElementById('inp-settings-pass');
+  inp.value='';
+  setTimeout(()=>inp.focus(),80);
+}
+function closePassOverlay(){
+  document.getElementById('pass-overlay').classList.remove('open');
+}
+function passOverlayBg(e){ if(e.target.id==='pass-overlay') closePassOverlay(); }
+function submitSettingsPass(){
+  const v=document.getElementById('inp-settings-pass').value;
+  const err=document.getElementById('pass-err');
+  if(v===getEffectiveSettingsPass()){
+    sessionStorage.setItem(SESSION_UNLOCK_KEY,'1');
+    closePassOverlay();
+    openSettingsPanel();
+  }else err.style.display='block';
+}
+function openSettingsPanel(){
+  document.getElementById('s-overlay').classList.add('open');
+  document.getElementById('btn-settings').classList.add('active');
+  fillBrandFields();
+  renderUserList();
+  const cur=getCurrentUser();
+  const isAdmin=!cur||cur.role==='admin';
+  // Ẩn/hiện tab theo role
+  ['stab-brand','stab-add','stab-list'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.style.display=isAdmin?'':'none';
+  });
+  if(isAdmin){
+    switchTab('brand',document.getElementById('stab-brand'));
+    renderModList();
+    updateTabCount();
+  } else {
+    // Quản Lý: chỉ thấy tab Người dùng
+    switchTab('users',document.getElementById('stab-users'));
+  }
+}
+function closeSettings(){
+  document.getElementById('s-overlay').classList.remove('open');
+  document.getElementById('btn-settings').classList.remove('active');
+}
+function overlayBg(e){if(e.target===document.getElementById('s-overlay'))closeSettings();}
+
+function switchTab(name,btn){
+  document.getElementById('tab-brand').style.display=name==='brand'?'':'none';
+  document.getElementById('tab-add').style.display=name==='add'?'':'none';
+  document.getElementById('tab-list').style.display=name==='list'?'':'none';
+  const tu=document.getElementById('tab-users');if(tu)tu.style.display=name==='users'?'':'none';
+  document.querySelectorAll('.sp-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  if(name==='list')renderModList();
+  if(name==='users')renderUserList();
+}
+function updateTabCount(){
+  document.getElementById('tab-count').textContent=modules.length;
+  document.getElementById('list-count').textContent=modules.length;
+}
+
+// ── Add module ────────────────────────────────────────
+async function addModule(){
+  const name=document.getElementById('inp-name').value.trim();
+  const badge=document.getElementById('inp-badge').value.trim();
+  const icon=clipIcon(document.getElementById('inp-icon').value);
+  const desc=document.getElementById('inp-desc').value.trim();
+  const errEl=document.getElementById('add-err');
+  if(!name){showErr(errEl,'Vui lòng nhập tên danh mục.');return;}
+  if(!addFileData){showErr(errEl,'Vui lòng chọn file HTML từ máy tính.');return;}
+  errEl.style.display='none';
+  const id=uid();
+  await dbPut(id,addFileData.content);
+  modules.push({id,name,badge,hasFile:true,fileName:addFileData.name,icon,desc});
+  saveAppState(); renderTabBar(); renderModList(); updateTabCount();
+  // reset form
+  document.getElementById('inp-name').value='';
+  document.getElementById('inp-icon').value='';
+  document.getElementById('inp-desc').value='';
+  document.getElementById('inp-badge').value='';
+  document.getElementById('badge-prev').style.display='none';
+  document.getElementById('add-fname').textContent='';
+  document.getElementById('add-uz').classList.remove('has-file');
+  document.getElementById('add-file-inp').value='';
+  addFileData=null;
+  showToast('✅ Đã thêm: '+name);
+  switchTab('list',document.getElementById('stab-list'));
+}
+function showErr(el,msg){el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',3000);}
+
+// ── Module list (settings) ────────────────────────────
+function renderModList(){
+  const list=document.getElementById('mod-list');
+  updateTabCount();
+  if(!modules.length){
+    list.innerHTML=`<div class="empty-state"><div style="font-size:28px;margin-bottom:8px">📭</div>Chưa có module nào.<br>Chuyển sang tab "Thêm mới" để bắt đầu.</div>`;
+    return;
+  }
+  list.innerHTML='';
+  modules.forEach((m,i)=>{
+    const [c1,c2]=getColor(i);
+    const grad=`linear-gradient(135deg,${c1},${c2})`;
+    const row=document.createElement('div');
+    row.className='mod-row';
+    row.id='row-'+m.id;
+    row.innerHTML=`
+      <div class="mod-row-head">
+        <div class="mr-dot" style="background:${grad}"></div>
+        <div class="mr-info">
+          <div class="mr-name" style="background:${grad};background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent">${escapeTplLit(m.name)}${m.badge?` <span style="font-size:9px;font-weight:700;background:var(--accent);color:#fff;border-radius:10px;padding:1px 6px;-webkit-text-fill-color:#fff">${escapeTplLit(m.badge)}</span>`:''}</div>
+          <div class="mr-file">${m.hasFile?'✅ '+escapeTplLit(m.fileName||'file đã tải'):'⚠️ Chưa có file HTML'}</div>
+          ${m.desc?`<div class="mr-file" style="margin-top:3px;font-size:10.5px;color:var(--text2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${escapeTplLit(m.desc)}</div>`:''}
+        </div>
+        <span class="mr-status ${m.hasFile?'ok':'no'}">${m.hasFile?'Sẵn sàng':'Cần file'}</span>
+        <div class="mr-actions">
+          <button type="button" class="btn-ico" title="Lên" onclick="moveM(${i},-1)" ${i===0?'disabled':''}>↑</button>
+          <button type="button" class="btn-ico" title="Xuống" onclick="moveM(${i},1)" ${i===modules.length-1?'disabled':''}>↓</button>
+          <button type="button" class="btn-ico" title="Chỉnh sửa" onclick="toggleEdit('${m.id}')">✏️</button>
+          <button type="button" class="btn-ico danger" title="Xoá" onclick="deleteM('${m.id}')">🗑</button>
+        </div>
+      </div>
+      <div class="mod-edit" id="edit-${m.id}">
+        <div class="edit-grid">
+          <div class="edit-field">
+            <label>Tên danh mục</label>
+            <input type="text" id="ename-${m.id}" value="${escapeTplLit(m.name)}" />
+          </div>
+          <div class="edit-field">
+            <label>Badge</label>
+            <input type="text" id="ebadge-${m.id}" value="${escapeTplLit(m.badge||'')}" maxlength="6" />
+          </div>
+          <div class="edit-field">
+            <label>Icon (emoji)</label>
+            <input type="text" id="eicon-${m.id}" value="${escapeTplLit(clipIcon(m.icon))}" maxlength="8" />
+          </div>
+        </div>
+        <div class="edit-field" style="margin-bottom:10px">
+          <label>Mô tả báo giá (thẻ chọn)</label>
+          <textarea id="edesc-${m.id}" rows="2" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12.5px;font-family:inherit;resize:vertical">${escapeTplLit(m.desc||'')}</textarea>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--text2);margin:0 0 5px">
+          ${m.hasFile?'Thay file HTML <span style="font-weight:400;color:var(--text3)">(giữ file cũ nếu không chọn)</span>':'Chọn file HTML <span style="color:var(--red)">*</span>'}
+        </div>
+        <div class="edit-upload-zone" id="edit-uz-${m.id}"
+          ondragover="dragOver(event,'edit-uz-${m.id}')"
+          ondragleave="dragLeave('edit-uz-${m.id}')"
+          ondrop="dropFile(event,'${m.id}')">
+          <input type="file" class="euz-input" accept=".html" onchange="fileChosen(this,'${m.id}')" />
+          <div class="euz-text">${m.hasFile?'🔄 Kéo thả / nhấn để <strong>thay file mới</strong>':'📂 Kéo thả / nhấn để <strong>chọn file HTML</strong>'}</div>
+          <div class="euz-fn" id="edit-fn-${m.id}"></div>
+        </div>
+        <div class="edit-btns">
+          <button type="button" class="btn-save" onclick="saveEdit('${m.id}')">💾 Lưu thay đổi</button>
+          <button type="button" class="btn-cancel" onclick="toggleEdit('${m.id}')">Huỷ</button>
+        </div>
+      </div>
+    `;
+    list.appendChild(row);
+    if(!editState[m.id])editState[m.id]={};
+  });
+}
+
+function toggleEdit(id){
+  document.getElementById('edit-'+id)?.classList.toggle('open');
+}
+
+async function saveEdit(id){
+  const m=modules.find(x=>x.id===id);
+  if(!m) return;
+  const name=document.getElementById('ename-'+id).value.trim();
+  const badge=document.getElementById('ebadge-'+id).value.trim();
+  const icon=clipIcon(document.getElementById('eicon-'+id).value);
+  const desc=document.getElementById('edesc-'+id).value.trim();
+  const es=editState[id]||{};
+  if(!name){showToast('⚠️ Tên không được để trống');return;}
+  if(!m.hasFile && !es.newFile){showToast('⚠️ Module này chưa có file. Vui lòng chọn file HTML.');return;}
+  if(es.newFile){
+    await dbPut(id,es.newFile.content);
+    m.hasFile=true; m.fileName=es.newFile.name;
+    delete es.newFile;
+  }
+  m.name=name; m.badge=badge; m.icon=icon; m.desc=desc;
+  saveAppState(); renderTabBar(); renderModList();
+  // reload nếu đang mở
+  if(currentId===id) loadModule(id);
+  // đóng edit panel
+  document.getElementById('edit-'+id)?.classList.remove('open');
+  showToast('✅ Đã lưu: '+name);
+}
+
+function moveM(index,dir){
+  const ni=index+dir;
+  if(ni<0||ni>=modules.length) return;
+  [modules[index],modules[ni]]=[modules[ni],modules[index]];
+  saveAppState(); renderTabBar(); renderModList();
+}
+
+async function deleteM(id){
+  const m=modules.find(x=>x.id===id);
+  if(!m) return;
+  if(!confirm(`Xoá "${m.name}" khỏi danh sách?\nFile HTML đã lưu cũng sẽ bị xoá.`)) return;
+  await dbDel(id);
+  modules=modules.filter(x=>x.id!==id);
+  if(currentId===id){
+    currentId=null;
+    if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null;}
+    document.getElementById('iframe-wrapper').classList.remove('visible');
+    document.getElementById('welcome-screen').style.display='';
+  }
+  saveAppState(); renderTabBar(); renderModList();
+  showToast('🗑 Đã xoá: '+m.name);
+}
+
+function fillBrandFields(){
+  const bn=document.getElementById('inp-brand-name');
+  const sg=document.getElementById('inp-slogan');
+  const ht=document.getElementById('inp-header-title');
+  const wt=document.getElementById('inp-welcome-title');
+  const ws=document.getElementById('inp-welcome-sub');
+  if(bn) bn.value=appBrand.brandName||'';
+  if(sg) sg.value=appBrand.slogan||'';
+  if(ht) ht.value=appBrand.headerTitle||'';
+  if(wt) wt.value=appBrand.welcomeTitle||'';
+  if(ws) ws.value=appBrand.welcomeSub||'';
+  const pn=document.getElementById('inp-set-pass-new');
+  const pc=document.getElementById('inp-set-pass-confirm');
+  if(pn) pn.value='';
+  if(pc) pc.value='';
+  const pe=document.getElementById('pass-set-err');
+  if(pe){ pe.textContent=''; pe.style.display='none'; }
+}
+function applyBrandUI(){
+  const b=document.getElementById('hdr-brand');
+  const t=document.getElementById('hdr-slogan');
+  const ht=document.getElementById('hdr-title');
+  const DEF_SLOGAN='Hệ thống báo giá tự động';
+  const DEF_HDR_TITLE='BÁO GIÁ NHANH — ĐỒNG HÀNH CÙNG XƯỞNG IN';
+  if(b) b.textContent=(appBrand.brandName||'RIRO PRINT').trim()||'RIRO PRINT';
+  if(t){
+    const s=(appBrand.slogan||'').trim();
+    t.textContent=s||DEF_SLOGAN;
+    t.style.opacity=s?'.95':'.55';
+  }
+  if(ht){
+    const h=(appBrand.headerTitle||'').trim();
+    ht.textContent=h||DEF_HDR_TITLE;
+  }
+  // Cập nhật tiêu đề trang chủ
+  const wt=document.getElementById('welcome-title-el');
+  const ws=document.getElementById('welcome-sub-el');
+  const DEF_TITLE='IN ẤN RIRO — BÁO GIÁ NHANH — ĐỒNG HÀNH CÙNG XƯỞNG IN';
+  const DEF_SUB='Chọn module báo giá';
+  if(wt) wt.textContent=(appBrand.welcomeTitle||DEF_TITLE).trim()||DEF_TITLE;
+  if(ws) ws.textContent=(appBrand.welcomeSub||DEF_SUB).trim()||DEF_SUB;
+}
+function saveHeaderTitle(){
+  const DEF='BÁO GIÁ NHANH — ĐỒNG HÀNH CÙNG XƯỞNG IN';
+  appBrand.headerTitle=document.getElementById('inp-header-title').value.trim()||DEF;
+  saveAppState();
+  applyBrandUI();
+  showToast('✅ Đã lưu khẩu hiệu header');
+}
+function saveWelcomeText(){
+  const DEF_TITLE='IN ẤN RIRO — BÁO GIÁ NHANH — ĐỒNG HÀNH CÙNG XƯỞNG IN';
+  const DEF_SUB='Chọn module báo giá';
+  appBrand.welcomeTitle=document.getElementById('inp-welcome-title').value.trim()||DEF_TITLE;
+  appBrand.welcomeSub=document.getElementById('inp-welcome-sub').value.trim()||DEF_SUB;
+  saveAppState();
+  applyBrandUI();
+  showToast('✅ Đã lưu tiêu đề trang chủ');
+}
+function saveBrand(){
+  appBrand.brandName=document.getElementById('inp-brand-name').value.trim()||'RIRO PRINT';
+  appBrand.slogan=document.getElementById('inp-slogan').value.trim();
+  saveAppState();
+  applyBrandUI();
+  showToast('✅ Đã lưu thương hiệu');
+}
+function showPassSetErr(msg){
+  const el=document.getElementById('pass-set-err');
+  if(!el){ showToast(msg); return; }
+  el.textContent=msg;
+  el.style.display='block';
+}
+function saveSettingsPassword(){
+  const a=document.getElementById('inp-set-pass-new').value;
+  const b=document.getElementById('inp-set-pass-confirm').value;
+  const errEl=document.getElementById('pass-set-err');
+  if(errEl){ errEl.textContent=''; errEl.style.display='none'; }
+  if(!a.trim()){ showPassSetErr('Nhập mật khẩu mới.'); return; }
+  if(a!==b){ showPassSetErr('Hai lần nhập không khớp.'); return; }
+  if(a.trim().length<4){ showPassSetErr('Mật khẩu tối thiểu 4 ký tự.'); return; }
+  appSettingsPass=a.trim();
+  saveAppState();
+  document.getElementById('inp-set-pass-new').value='';
+  document.getElementById('inp-set-pass-confirm').value='';
+  sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+  showToast('✅ Đã đổi mật khẩu cài đặt');
+}
+async function exportFullHtml(){
+  const userList=loadUsers();
+  const bundle={
+    version:2,
+    exportedAt:new Date().toISOString(),
+    usersVer:USERS_VER,
+    settingsPass:getEffectiveSettingsPass(),
+    settingsPassword:getEffectiveSettingsPass(),
+    brandName:appBrand.brandName,
+    slogan:appBrand.slogan,
+    headerTitle:appBrand.headerTitle,
+    welcomeTitle:appBrand.welcomeTitle,
+    welcomeSub:appBrand.welcomeSub,
+    // ── Nhúng danh sách người dùng vào HTML ──
+    users:userList.map(u=>({
+      id:u.id,
+      username:u.username,
+      password:u.password,
+      displayName:u.displayName,
+      role:u.role
+    })),
+    modules:modules.map(m=>({
+      id:m.id,
+      name:m.name,
+      badge:m.badge||'',
+      hasFile:!!m.hasFile,
+      fileName:m.fileName||'',
+      icon:clipIcon(m.icon),
+      desc:m.desc||''
+    }))
+  };
+  const json=JSON.stringify(bundle).replace(/</g,'\\u003c');
+  const embedTag='<script type="application/json" id="riro-embedded-app">'+json+'<\/script>';
+  let html=null;
+  /* file:// không cho fetch cùng file — lấy luôn DOM hiện tại */
+  if(location.protocol!=='file:'){
+    try{
+      const path=(location.pathname.split('/').pop())||'index.html';
+      const res=await fetch(path+'?export='+Date.now(),{cache:'no-store'});
+      if(res.ok) html=await res.text();
+    }catch(e){}
+  }
+  if(!html) html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  const re=/<script\s+type="application\/json"\s+id="riro-embedded-app"\s*>[\s\S]*?<\/script>/i;
+  if(re.test(html)) html=html.replace(re,embedTag);
+  else html=html.replace(/<\/body>/i,embedTag+'\n</body>');
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='RIRO-bao-gia-'+new Date().toISOString().slice(0,10)+'.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4e3);
+  showToast('✅ Đã xuất file HTML — '+userList.length+' tài khoản + cấu hình nhúng sẵn. Upload lên GitHub là xong!');
+}
+
+let toastTimer=null;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ── localStorage proxy — nhận message từ iframe ──────
+window.addEventListener('message', async function(e){
+  const d = e.data;
+  if(!d || !d.type || !d.id) return;
+  const prefix = d.id + ':';
+
+  if(d.type === 'LS_GET_ALL'){
+    // Gửi toàn bộ data của module này xuống iframe
+    const data = {};
+    for(let i=0;i<localStorage.length;i++){
+      const k = localStorage.key(i);
+      if(k && k.startsWith(prefix)){
+        data[k.slice(prefix.length)] = localStorage.getItem(k);
+      }
+    }
+    const frame = document.getElementById('module-frame');
+    try{ frame.contentWindow.postMessage({type:'LS_INIT',id:d.id,data},'*'); }catch(err){}
+  }
+  else if(d.type === 'LS_SET'){
+    localStorage.setItem(prefix + d.k, d.v);
+  }
+  else if(d.type === 'LS_DEL'){
+    localStorage.removeItem(prefix + d.k);
+  }
+  else if(d.type === 'LS_CLEAR'){
+    // Chỉ xoá key của module này
+    const keys = [];
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(k && k.startsWith(prefix)) keys.push(k);
+    }
+    keys.forEach(k=>localStorage.removeItem(k));
+  }
+});
+
+// ── Init ──────────────────────────────────────────────
+// Xoá cache module cũ trong IndexedDB khi mở trang
+// Đảm bảo luôn fetch file mới nhất từ server (GitHub Pages)
+// Tránh tình trạng load module cũ từ lần upload trước
+openDB().then(async ()=>{
+  // Clear stale: d1-d6 luôn lấy từ server, không cần IndexedDB
+  for(const id of Object.keys(SERVER_URLS)){
+    try{ await dbDel(id); }catch(e){}
+  }
+  loadAppState();
+  applyBrandUI();
+  fillBrandFields();
+  renderTabBar();
+  updateTabCount();
+  checkLoginOnLoad();
+});
+</script>
+<!-- RIRO QUICK WIN: register Service Worker — cache 7 file để load instant lần sau -->
+<script>
+if('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+</script>
+
+
+
+<!-- ════════════════════════════════════════════════════════════
+     TRỢ LÝ BÁO GIÁ NHANH — RIRO  (v1: module Decal)
+     Icon nổi → khung chat → gõ tự do, thiếu gì hỏi thêm →
+     gọi engine Decal thật qua iframe ẩn → giá khớp 100% module.
+════════════════════════════════════════════════════════════ -->
+<style>
+.asst-fab{
+  position:fixed;right:22px;bottom:22px;z-index:70;
+  width:58px;height:58px;border:none;border-radius:50%;cursor:pointer;
+  background:linear-gradient(135deg,var(--brand),var(--brand-light));
+  box-shadow:0 8px 24px rgba(13,59,110,.38);
+  display:grid;place-items:center;font-size:25px;color:#fff;
+  transition:transform .18s cubic-bezier(.4,0,.2,1),box-shadow .18s;
+}
+.asst-fab:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 12px 30px rgba(13,59,110,.46);}
+.asst-fab .dot{position:absolute;top:10px;right:11px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid #fff;}
+.asst-fab.hidden{display:none;}
+
+.asst-panel{
+  position:fixed;right:22px;bottom:90px;z-index:72;
+  width:390px;max-width:calc(100vw - 28px);height:min(640px,80vh);
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  box-shadow:0 18px 50px rgba(13,59,110,.30);
+  display:none;flex-direction:column;overflow:hidden;
+  transform:translateY(14px) scale(.98);opacity:0;
+  transition:transform .2s cubic-bezier(.4,0,.2,1),opacity .2s;
+}
+.asst-panel.open{display:flex;transform:none;opacity:1;}
+.asst-hdr{
+  background:linear-gradient(135deg,var(--brand),var(--brand-mid));
+  color:#fff;padding:13px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+.asst-hdr .ico{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:17px;}
+.asst-hdr .ttl{flex:1;line-height:1.25;}
+.asst-hdr .ttl b{font-size:14px;font-weight:800;letter-spacing:.02em;}
+.asst-hdr .ttl span{display:block;font-size:10.5px;color:rgba(255,255,255,.72);font-weight:500;}
+.asst-hdr .hb{width:30px;height:30px;border:none;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;cursor:pointer;font-size:14px;transition:background .15s;}
+.asst-hdr .hb:hover{background:rgba(255,255,255,.26);}
+
+.asst-msgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:12px;background:var(--surface2);}
+.asst-msgs::-webkit-scrollbar{width:7px;}
+.asst-msgs::-webkit-scrollbar-thumb{background:var(--border2);border-radius:6px;}
+
+.am{display:flex;gap:8px;max-width:90%;animation:amIn .2s ease;}
+@keyframes amIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.am.bot{align-self:flex-start;}
+.am.user{align-self:flex-end;flex-direction:row-reverse;}
+.am .av{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:14px;}
+.am.bot .av{background:linear-gradient(135deg,var(--brand),var(--brand-light));color:#fff;}
+.am.user .av{background:var(--accent);color:#fff;}
+.am .bub{padding:9px 12px;border-radius:13px;font-size:13px;line-height:1.5;color:var(--text1);}
+.am.bot .bub{background:var(--surface);border:1px solid var(--border);border-top-left-radius:4px;}
+.am.user .bub{background:linear-gradient(135deg,var(--brand),var(--brand-mid));color:#fff;border-top-right-radius:4px;}
+.am .bub b{font-weight:700;}
+
+.asst-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;}
+.chip{
+  font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;
+  padding:6px 12px;border-radius:20px;border:1.5px solid var(--border2);
+  background:var(--surface);color:var(--brand);transition:all .15s;white-space:nowrap;
+}
+.chip:hover{border-color:var(--brand-light);background:#eef4fc;}
+.chip.sel{background:var(--brand);color:#fff;border-color:var(--brand);}
+
+/* Thẻ kết quả báo giá */
+.q-card{border:1.5px solid var(--border2);border-radius:14px;overflow:hidden;background:var(--surface);margin-top:2px;}
+.q-card .qc-top{background:linear-gradient(135deg,#0d3b6e0d,#2e7dd60d);padding:11px 13px;border-bottom:1px dashed var(--border2);}
+.q-card .qc-spec{font-size:11.5px;color:var(--text2);line-height:1.6;}
+.q-card .qc-spec b{color:var(--text1);}
+.q-card .qc-price{display:flex;gap:10px;padding:12px 13px;align-items:stretch;}
+.q-card .qp{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;text-align:center;}
+.q-card .qp .l{font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--text3);font-weight:700;}
+.q-card .qp .v{font-size:16px;font-weight:800;color:var(--brand);margin-top:2px;}
+.q-card .qp.tot .v{color:var(--accent);}
+.q-card .qc-meta{padding:0 13px 10px;font-size:10.5px;color:var(--text3);}
+.q-card .qc-ref{padding:0 13px 12px;}
+.q-card .qc-ref table{width:100%;border-collapse:collapse;font-size:11px;}
+.q-card .qc-ref th{font-size:9.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--text3);text-align:right;padding:3px 6px;font-weight:700;}
+.q-card .qc-ref th:first-child{text-align:left;}
+.q-card .qc-ref td{padding:4px 6px;text-align:right;border-top:1px solid var(--border);color:var(--text2);}
+.q-card .qc-ref td:first-child{text-align:left;font-weight:600;color:var(--text1);}
+.q-card .qc-ref tr.cur td{background:#eef4fc;color:var(--brand);font-weight:700;}
+.btn-open-mod{
+  display:block;width:100%;border:none;border-radius:0;cursor:pointer;font-family:inherit;
+  padding:11px;font-size:12.5px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand-light));transition:filter .15s;
+}
+.btn-open-mod:hover{filter:brightness(1.08);}
+
+.asst-input{display:flex;gap:8px;padding:11px 12px;border-top:1px solid var(--border);background:var(--surface);flex-shrink:0;}
+.asst-input input{flex:1;border:1.5px solid var(--border);border-radius:22px;padding:9px 14px;font-size:13px;font-family:inherit;outline:none;background:var(--surface2);color:var(--text1);transition:border-color .15s;}
+.asst-input input:focus{border-color:var(--brand-light);background:var(--surface);}
+.asst-input .snd{width:40px;height:40px;border:none;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,var(--brand),var(--brand-light));color:#fff;font-size:16px;flex-shrink:0;display:grid;place-items:center;transition:filter .15s;}
+.asst-input .snd:hover{filter:brightness(1.1);}
+.asst-typing{display:flex;gap:4px;padding:4px 2px;}
+.asst-typing i{width:6px;height:6px;border-radius:50%;background:var(--text3);animation:tp 1s infinite;}
+.asst-typing i:nth-child(2){animation-delay:.15s;}
+.asst-typing i:nth-child(3){animation-delay:.3s;}
+@keyframes tp{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+@media(max-width:480px){
+  .asst-panel{right:8px;left:8px;bottom:80px;width:auto;height:78vh;}
+  .asst-fab{right:16px;bottom:16px;}
+}
+</style>
+
+<button class="asst-fab" id="asstFab" title="Trợ lý báo giá nhanh" aria-label="Mở trợ lý báo giá">💬<span class="dot"></span></button>
+
+<div class="asst-panel" id="asstPanel" role="dialog" aria-label="Trợ lý báo giá">
+  <div class="asst-hdr">
+    <div class="ico">🤖</div>
+    <div class="ttl"><b>Trợ Lý Báo Giá</b><span>Gõ nhanh — tự tra giá tức thì</span></div>
+    <button class="hb" id="asstReset" title="Báo giá mới">🔄</button>
+    <button class="hb" id="asstClose" title="Đóng">✕</button>
+  </div>
+  <div class="asst-msgs" id="asstMsgs"><div class="am bot"><div class="av">🤖</div><div class="bub">Chào sếp 👋 Mình là trợ lý báo giá <b>Decal – Tem Nhãn</b>. Gõ một câu là mình tra giá ngay, thiếu gì mình hỏi thêm.</div></div><div class="am bot"><div class="av">🤖</div><div class="bub">Ví dụ: <b>"decal 5x3cm 1000 cái cán mờ"</b> hoặc <b>"tem nhựa bóng 4x4 2000 đại lý"</b><div class="asst-chips"><button class="chip">🏷️ Decal giấy 5x3cm 1000c</button><button class="chip">✨ Nhựa bóng 4x4 2000 cán bóng</button><button class="chip">🔖 Tem bể 3x2 500c</button></div></div></div><div class="am user"><div class="av">🙂</div><div class="bub">decal giay 5x3cm 1000 cai</div></div><div class="am bot"><div class="av">🤖</div><div class="bub">✏️ Ghi nhận kích thước: <b>5×3 cm = 50×30 mm</b></div></div><div class="am bot"><div class="av">🤖</div><div class="bub">⚠️ Chưa nạp được bảng giá Decal. Sếp thử mở module Decal một lần rồi quay lại, hoặc kiểm tra mạng.</div></div></div>
+  <div class="asst-input">
+    <input id="asstInput" type="text" autocomplete="off" placeholder="VD: decal 5x3cm 1000 cái cán mờ">
+    <button class="snd" id="asstSend" title="Gửi">➤</button>
+  </div>
+</div>
+
+<script>
+/* ════════ TRỢ LÝ BÁO GIÁ — orchestrator ════════ */
+(function(){
+  'use strict';
+  const PANEL=document.getElementById('asstPanel');
+  const FAB=document.getElementById('asstFab');
+  const MSGS=document.getElementById('asstMsgs');
+  const INPUT=document.getElementById('asstInput');
+  const MODULE_ID='d1', MODULE_FILE='DECAL_RIRO_2026.html', MODULE_NAME='Decal – Tem Nhãn';
+
+  /* ── Bộ nhớ phiên báo giá hiện tại ── */
+  function freshSlots(){return{w:null,h:null,qty:null,mat:'paper',lam:'none',proc:'none',shape:'rect',agency:false,unit:null};}
+  let S=freshSlots();
+  let started=false, engineReady=false, frame=null;
+
+  /* ── Tiện ích ── */
+  function noAccent(s){return (s||'').toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/đ/g,'d');}
+  function fmtVND(n){return (Math.round(n)||0).toLocaleString('vi-VN')+'đ';}
+
+  /* ── Nhãn hiển thị (đồng bộ với option của Decal) ── */
+  const LBL={
+    mat:{paper:'Giấy thường',kraft:'Giấy Kraft',matte:'Nhựa mờ (PP)',glossy:'Nhựa bóng (PVC)',clear:'Trong suốt',silver:'Bạc (Silver)','7color':'7 màu Hologram',destroy:'Tem bể (Bảo hành)'},
+    lam:{none:'Không cán',matte_lam:'Cán mờ',glossy_lam:'Cán bóng'},
+    proc:{none:'Không',foil:'Ép kim',vardata1:'Data biến đổi 1 vị trí',vardata2:'Data biến đổi 2 vị trí',vardataM:'Data biến đổi nhiều vị trí'},
+    shape:{circle:'Tròn / Đặc biệt',rect:'Vuông / Chữ nhật'},
+    cust:{false:'Khách thường',true:'Khách đại lý'}
+  };
+  const OPTS={
+    mat:['paper','kraft','matte','glossy','clear','silver','7color','destroy'],
+    lam:['none','matte_lam','glossy_lam'],
+    proc:['none','foil','vardata1','vardata2','vardataM'],
+    shape:['rect','circle'],
+    cust:['false','true']
+  };
+
+  /* ════════ PARSER tiếng Việt ════════ */
+  function parseInput(text){
+    const note={};
+    let raw=text||'', t=noAccent(raw);
+
+    /* 1) KÍCH THƯỚC: WxH (x, ×, *) */
+    let work=t;
+    const szRe=/(\d+(?:[.,]\d+)?)\s*(?:x|×|\*)\s*(\d+(?:[.,]\d+)?)\s*(cm|mm|m)?/;
+    let m=szRe.exec(t);
+    if(!m){
+      const m2=/rong\s*(\d+(?:[.,]\d+)?)[^\d]+(?:cao|dai)\s*(\d+(?:[.,]\d+)?)\s*(cm|mm)?/.exec(t);
+      if(m2) m={1:m2[1],2:m2[2],3:m2[3],index:m2.index,0:m2[0]};
+    }
+    if(m){
+      let n1=parseFloat(String(m[1]).replace(',','.'));
+      let n2=parseFloat(String(m[2]).replace(',','.'));
+      let unit=m[3];
+      if(!unit){ unit=(Math.max(n1,n2)<=20)?'cm':'mm'; note.unitGuess=unit; }
+      const toMm=(n)=>unit==='cm'?Math.round(n*10):(unit==='m'?Math.round(n*1000):Math.round(n));
+      S.w=toMm(n1); S.h=toMm(n2);
+      note.size=(unit==='cm')?(n1+'×'+n2+' cm = '+S.w+'×'+S.h+' mm'):(S.w+'×'+S.h+' mm');
+      work=t.replace(m[0],' ');
+    }
+
+    /* 2) SỐ LƯỢNG (sau khi loại kích thước) */
+    const parseQ=(numStr,kFlag)=>{
+      let v=parseInt(String(numStr).replace(/[.,]/g,''),10);
+      if(isNaN(v)) return null;
+      if(kFlag) v*=1000;
+      return v;
+    };
+    let q=null;
+    let qm=/(?:so luong|sl|so lg|dat|in|khoang)\s*[:\-]?\s*(\d[\d.,]*)\s*(k|nghin|ngan)?/.exec(work);
+    if(qm) q=parseQ(qm[1], !!qm[2]);
+    if(q==null){ const km=/(\d[\d.,]*)\s*(k|nghin|ngan)\b/.exec(work); if(km) q=parseQ(km[1],true); }
+    if(q==null){ const nm=/(\d[\d.,]*)\s*(cai|con|tem|chiec|mieng|pcs|sticker|nhan|to|cap|bo|c)\b/.exec(work); if(nm) q=parseQ(nm[1], false); }
+    if(q==null){
+      const bare=work.match(/\d[\d.,]*/g);
+      if(bare && bare.length===1){ q=parseQ(bare[0],false); }
+    }
+    if(q!=null && q>0){ S.qty=q; note.qty=q; }
+
+    /* 3) CÁN MÀNG (anchor "can") */
+    if(/can\s*mo|can\s*mang\s*mo/.test(t)) S.lam='matte_lam';
+    else if(/can\s*bong|can\s*mang\s*bong/.test(t)) S.lam='glossy_lam';
+    else if(/khong\s*can|ko\s*can|k\s*can|0\s*can/.test(t)) S.lam='none';
+
+    /* 4) VẬT LIỆU (anchor để tránh đụng "cán mờ/bóng") */
+    if(/\bkraft\b/.test(t)) S.mat='kraft';
+    else if(/nhua\s*mo|giay\s*mo|\bpp\b/.test(t)) S.mat='matte';
+    else if(/nhua\s*bong|\bpvc\b/.test(t)) S.mat='glossy';
+    else if(/trong\s*suot|\btrong\b/.test(t)) S.mat='clear';
+    else if(/\bbac\b|silver/.test(t)) S.mat='silver';
+    else if(/7\s*mau|bay\s*mau|hologram/.test(t)) S.mat='7color';
+    else if(/tem\s*be|bao\s*hanh|de\s*vo/.test(t)) S.mat='destroy';
+    else if(/giay\s*thuong|decal\s*giay|\bgiay\b/.test(t)) S.mat='paper';
+
+    /* 5) GIA CÔNG */
+    if(/ep\s*kim|hot\s*foil|\bfoil\b/.test(t)) S.proc='foil';
+    else if(/data\s*bien\s*doi|variable\s*data|vardata|data\s*bd/.test(t)){
+      if(/2\s*vi\s*tri|hai\s*vi\s*tri/.test(t)) S.proc='vardata2';
+      else if(/nhieu\s*vi\s*tri|nhieu\s*vitri/.test(t)) S.proc='vardataM';
+      else S.proc='vardata1';
+    }
+
+    /* 6) HÌNH DẠNG */
+    if(/\btron\b|oval|hinh\s*dac\s*biet|dac\s*biet/.test(t)) S.shape='circle';
+    else if(/vuong|chu\s*nhat|\bhcn\b/.test(t)) S.shape='rect';
+
+    /* 7) NHÓM KHÁCH */
+    if(/dai\s*ly|ban\s*si|gia\s*si|agency/.test(t)) S.agency=true;
+    else if(/khach\s*le|khach\s*thuong/.test(t)) S.agency=false;
+
+    return note;
+  }
+
+  /* ════════ ENGINE BRIDGE (iframe Decal ẩn) ════════ */
+  function ensureFrame(){
+    if(frame) return;
+    frame=document.createElement('iframe');
+    frame.id='riro-asst-frame';
+    frame.setAttribute('aria-hidden','true');
+    frame.style.cssText='position:absolute;width:1024px;height:900px;left:-99999px;top:0;border:0;visibility:hidden;';
+    frame.src=MODULE_FILE;
+    document.body.appendChild(frame);
+  }
+  function getDC(){ try{ return frame && frame.contentWindow && frame.contentWindow.DC; }catch(e){ return null; } }
+  function ensureEngine(){
+    ensureFrame();
+    return new Promise((resolve,reject)=>{
+      let tries=0;
+      (function poll(){
+        const dc=getDC();
+        if(dc && typeof dc.headlessQuote==='function'){ engineReady=true; resolve(dc); return; }
+        if(++tries>120){ reject(new Error('engine-timeout')); return; } // ~10s
+        setTimeout(poll,80);
+      })();
+    });
+  }
+
+  /* ════════ RENDER tin nhắn ════════ */
+  function scrollBottom(){ MSGS.scrollTop=MSGS.scrollHeight; }
+  function addMsg(role,html){
+    const wrap=document.createElement('div');
+    wrap.className='am '+role;
+    wrap.innerHTML='<div class="av">'+(role==='bot'?'🤖':'🙂')+'</div><div class="bub">'+html+'</div>';
+    MSGS.appendChild(wrap); scrollBottom();
+    return wrap;
+  }
+  function addChips(items, onPick){
+    const last=MSGS.querySelector('.am.bot:last-child .bub');
+    const row=document.createElement('div'); row.className='asst-chips';
+    items.forEach(it=>{
+      const b=document.createElement('button'); b.className='chip'+(it.sel?' sel':''); b.textContent=it.label;
+      b.onclick=()=>onPick(it.val,b);
+      row.appendChild(b);
+    });
+    (last||MSGS).appendChild(row); scrollBottom();
+    return row;
+  }
+  let typingEl=null;
+  function showTyping(){ typingEl=addMsg('bot','<div class="asst-typing"><i></i><i></i><i></i></div>'); }
+  function hideTyping(){ if(typingEl){ typingEl.remove(); typingEl=null; } }
+
+  /* ════════ LUỒNG HỘI THOẠI ════════ */
+  function greet(){
+    addMsg('bot','Chào sếp 👋 Mình là trợ lý báo giá <b>'+MODULE_NAME+'</b>. Gõ một câu là mình tra giá ngay, thiếu gì mình hỏi thêm.');
+    addMsg('bot','Ví dụ: <b>"decal 5x3cm 1000 cái cán mờ"</b> hoặc <b>"tem nhựa bóng 4x4 2000 đại lý"</b>');
+    addChips([
+      {label:'🏷️ Decal giấy 5x3cm 1000c',val:'decal giay 5x3cm 1000 cai'},
+      {label:'✨ Nhựa bóng 4x4 2000 cán bóng',val:'decal nhua bong 4x4cm 2000 cai can bong'},
+      {label:'🔖 Tem bể 3x2 500c',val:'tem be 3x2cm 500 cai'}
+    ], v=>handleUser(v));
+  }
+
+  function ask(field){
+    if(field==='size'){
+      addMsg('bot','Cho mình <b>kích thước tem</b> nhé (ngang × cao). VD: <b>5x3cm</b> hoặc <b>50x30mm</b>.');
+      addChips([
+        {label:'3×2 cm',val:'3x2cm'},{label:'5×3 cm',val:'5x3cm'},
+        {label:'5×5 cm',val:'5x5cm'},{label:'9×5 cm',val:'9x5cm'},
+        {label:'10×15 cm',val:'10x15cm'}
+      ], v=>handleUser(v));
+    }else if(field==='qty'){
+      addMsg('bot','<b>Số lượng</b> bao nhiêu tem?');
+      addChips([
+        {label:'100',val:'100 cai'},{label:'500',val:'500 cai'},
+        {label:'1.000',val:'1000 cai'},{label:'2.000',val:'2000 cai'},
+        {label:'5.000',val:'5000 cai'}
+      ], v=>handleUser(v));
+    }
+  }
+
+  function missing(){
+    if(S.w==null||S.h==null) return 'size';
+    if(S.qty==null) return 'qty';
+    return null;
+  }
+
+  async function handleUser(text){
+    text=(text||'').trim(); if(!text) return;
+    addMsg('user', text.replace(/</g,'&lt;'));
+    const note=parseInput(text);
+
+    if(note.size) addMsg('bot','✏️ Ghi nhận kích thước: <b>'+note.size+'</b>'+(note.unitGuess?(' <span style="color:var(--text3)">(mình hiểu là '+note.unitGuess+', sai thì gõ kèm cm/mm nhé)</span>'):''));
+
+    const miss=missing();
+    if(miss){ ask(miss); return; }
+    await computeAndShow();
+  }
+
+  async function computeAndShow(){
+    showTyping();
+    let dc;
+    try{ dc=await ensureEngine(); }
+    catch(e){ hideTyping(); addMsg('bot','⚠️ Chưa nạp được bảng giá Decal. Sếp thử mở module Decal một lần rồi quay lại, hoặc kiểm tra mạng.'); return; }
+
+    const refList=[100,500,1000,2000,5000].filter(q=>q!==S.qty);
+    let r;
+    try{ r=dc.headlessQuote({w:S.w,h:S.h,qty:S.qty,mat:S.mat,lam:S.lam,proc:S.proc,shape:S.shape,agency:S.agency,refList:refList}); }
+    catch(e){ r={ok:false,reason:'Lỗi engine: '+e.message}; }
+    hideTyping();
+
+    if(!r || !r.ok){
+      addMsg('bot','😕 '+((r&&r.reason)||'Chưa tính được giá.')+'<br>Sếp chỉnh lại kích thước hoặc số lượng giúp mình.');
+      return;
+    }
+    S.unit=r.unitPrice;
+    renderQuoteCard(r);
+    renderEditChips();
+  }
+
+  function renderQuoteCard(r){
+    const specs=[
+      'Kích thước: <b>'+r.w+'×'+r.h+' mm</b>',
+      'Số lượng: <b>'+r.qty.toLocaleString('vi-VN')+' tem</b>',
+      'Vật liệu: <b>'+(LBL.mat[r.mat]||r.matName)+'</b>',
+      'Hình dạng: <b>'+(LBL.shape[r.shape]||r.shapeName)+'</b>',
+      r.lam!=='none'?('Cán màng: <b>'+(LBL.lam[r.lam]||r.lamName)+'</b>'):null,
+      r.proc!=='none'?('Gia công: <b>'+(LBL.proc[r.proc]||r.procName)+'</b>'):null,
+      r.agency?'Nhóm: <b>Đại lý'+(r.discPct?(' (−'+r.discPct+'%)'):'')+'</b>':null
+    ].filter(Boolean).join(' · ');
+
+    let refRows='';
+    const refs=(r.refs||[]).slice().sort((a,b)=>a.qty-b.qty);
+    if(refs.length){
+      refRows='<div class="qc-ref"><table><thead><tr><th>SL (tem)</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead><tbody>';
+      refs.forEach(x=>{ refRows+='<tr><td>'+x.qty.toLocaleString('vi-VN')+'</td><td>'+fmtVND(x.unit)+'</td><td>'+fmtVND(x.total)+'</td></tr>'; });
+      refRows+='</tbody></table></div>';
+    }
+
+    const html=
+      '<div class="q-card">'
+      +'<div class="qc-top"><div class="qc-spec">🏷️ <b>Báo giá Decal</b><br>'+specs+'</div></div>'
+      +'<div class="qc-price">'
+        +'<div class="qp"><div class="l">Đơn giá</div><div class="v">'+fmtVND(r.unitPrice)+'</div></div>'
+        +'<div class="qp tot"><div class="l">Thành tiền</div><div class="v">'+fmtVND(r.total)+'</div></div>'
+      +'</div>'
+      +'<div class="qc-meta">📐 '+r.labelsPerSheet+' tem/tờ · '+r.sheets.toLocaleString('vi-VN')+' tờ in · đã gồm VAT '+r.vatPct+'%</div>'
+      +refRows
+      +'<button class="btn-open-mod" id="openMod_'+Date.now()+'">📄 Mở module Decal để xuất phiếu báo giá</button>'
+      +'</div>';
+    const wrap=addMsg('bot',html);
+    const btn=wrap.querySelector('.btn-open-mod');
+    if(btn) btn.onclick=()=>{ closePanel(); if(typeof loadModule==='function') loadModule(MODULE_ID); };
+  }
+
+  /* Chip sửa nhanh các tuỳ chọn */
+  function renderEditChips(){
+    const wrap=addMsg('bot','✏️ Muốn đổi gì thì bấm nhanh:');
+    const row=document.createElement('div'); row.className='asst-chips';
+    const fields=[
+      {k:'mat',label:'Vật liệu: '+LBL.mat[S.mat]},
+      {k:'lam',label:'Cán: '+LBL.lam[S.lam]},
+      {k:'proc',label:'Gia công: '+LBL.proc[S.proc]},
+      {k:'shape',label:'Hình: '+LBL.shape[S.shape]},
+      {k:'cust',label:LBL.cust[String(S.agency)]}
+    ];
+    fields.forEach(f=>{
+      const b=document.createElement('button'); b.className='chip'; b.textContent=f.label+' ▾';
+      b.onclick=()=>openFieldPicker(f.k);
+      row.appendChild(b);
+    });
+    wrap.querySelector('.bub').appendChild(row);
+    scrollBottom();
+  }
+
+  function openFieldPicker(field){
+    const titleMap={mat:'Chọn vật liệu',lam:'Chọn cán màng',proc:'Chọn gia công',shape:'Chọn hình dạng',cust:'Nhóm khách'};
+    addMsg('bot','<b>'+titleMap[field]+':</b>');
+    const cur=field==='cust'?String(S.agency):S[field];
+    const items=OPTS[field].map(v=>({
+      label:(field==='cust'?LBL.cust[v]:LBL[field][v]),
+      val:v, sel:(v===cur)
+    }));
+    addChips(items,(v)=>{
+      if(field==='cust') S.agency=(v==='true');
+      else S[field]=v;
+      computeAndShow();
+    });
+  }
+
+  /* ════════ Mở / đóng panel ════════ */
+  function openPanel(){
+    PANEL.classList.add('open');
+    FAB.classList.add('hidden');
+    ensureFrame();           // warm engine
+    if(!started){ started=true; greet(); }
+    setTimeout(()=>INPUT.focus(),120);
+  }
+  function closePanel(){ PANEL.classList.remove('open'); FAB.classList.remove('hidden'); }
+  function resetChat(){ S=freshSlots(); MSGS.innerHTML=''; started=true; greet(); }
+
+  FAB.addEventListener('click',openPanel);
+  document.getElementById('asstClose').addEventListener('click',closePanel);
+  document.getElementById('asstReset').addEventListener('click',resetChat);
+  document.getElementById('asstSend').addEventListener('click',()=>{ const v=INPUT.value; INPUT.value=''; handleUser(v); });
+  INPUT.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const v=INPUT.value; INPUT.value=''; handleUser(v); } });
+})();
+</script>
+<iframe id="riro-asst-frame" aria-hidden="true" src="DECAL_RIRO_2026.html" style="position: absolute; width: 1024px; height: 900px; left: -99999px; top: 0px; border: 0px; visibility: hidden;"></iframe></body></html>
